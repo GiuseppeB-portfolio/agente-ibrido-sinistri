@@ -1,0 +1,25 @@
+# Segreti: MAI nel repository
+.env
+.env.*
+!.env.example
+
+# Node / React
+node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Dati generati a runtime
+chroma_data/
+data_agent/charts/*
+!data_agent/charts/.gitkeep
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+*.log

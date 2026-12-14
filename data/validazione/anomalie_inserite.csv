@@ -1,0 +1,2116 @@
+id_sinistro,colonna,tipo_anomalia,valore_corretto,valore_sporco
+SIN-2024-013766,data_accadimento,formato_data,2024-09-16,2024/09/16
+SIN-2025-021362,data_accadimento,formato_data,2025-08-28,28/08/2025
+SIN-2026-025256,data_accadimento,formato_data,2026-02-26,2026/02/26
+SIN-2024-012796,data_accadimento,formato_data,2024-07-24,24/07/2024
+SIN-2025-019799,data_accadimento,formato_data,2025-06-23,23/06/2025
+SIN-2024-008855,data_accadimento,formato_data,2024-01-21,2024/01/21
+SIN-2025-023232,data_accadimento,formato_data,2025-11-20,20/11/2025
+SIN-2026-025060,data_accadimento,formato_data,2026-02-15,15/02/2026
+SIN-2024-013685,data_accadimento,formato_data,2024-09-12,12/09/2024
+SIN-2025-021481,data_accadimento,formato_data,2025-09-06,06/09/2025
+SIN-2024-010551,data_accadimento,formato_data,2024-04-18,18/04/2024
+SIN-2025-019843,data_accadimento,formato_data,2025-06-28,28/06/2025
+SIN-2025-017095,data_accadimento,formato_data,2025-02-15,15/02/2025
+SIN-2025-019327,data_accadimento,formato_data,2025-06-08,08/06/2025
+SIN-2023-003536,data_accadimento,formato_data,2023-07-08,08/07/2023
+SIN-2025-022383,data_accadimento,formato_data,2025-10-17,2025/10/17
+SIN-2023-006893,data_accadimento,formato_data,2023-10-18,2023/10/18
+SIN-2026-026481,data_accadimento,formato_data,2026-04-14,14/04/2026
+SIN-2025-020594,data_accadimento,formato_data,2025-07-31,2025/07/31
+SIN-2023-002326,data_accadimento,formato_data,2023-05-12,12/05/2023
+SIN-2023-002958,data_accadimento,formato_data,2023-06-12,12/06/2023
+SIN-2023-003545,data_accadimento,formato_data,2023-07-09,09/07/2023
+SIN-2025-020670,data_accadimento,formato_data,2025-07-29,29/07/2025
+SIN-2023-006555,data_accadimento,formato_data,2023-09-28,28/09/2023
+SIN-2026-027976,data_accadimento,formato_data,2026-06-22,22/06/2026
+SIN-2025-023618,data_accadimento,formato_data,2025-12-09,09/12/2025
+SIN-2025-020448,data_accadimento,formato_data,2025-07-24,24/07/2025
+SIN-2026-025920,data_accadimento,formato_data,2026-03-28,28/03/2026
+SIN-2023-008412,data_accadimento,formato_data,2023-12-26,26/12/2023
+SIN-2025-016621,data_accadimento,formato_data,2025-01-24,2025/01/24
+SIN-2025-016292,data_accadimento,formato_data,2025-01-10,10/01/2025
+SIN-2026-024211,data_accadimento,formato_data,2026-01-03,03/01/2026
+SIN-2024-010636,data_accadimento,formato_data,2024-04-21,21/04/2024
+SIN-2025-018970,data_accadimento,formato_data,2025-05-22,22/05/2025
+SIN-2023-006157,data_accadimento,formato_data,2023-09-11,11/09/2023
+SIN-2023-000947,data_accadimento,formato_data,2023-02-25,2023/02/25
+SIN-2025-018054,data_accadimento,formato_data,2024-11-25,25/11/2024
+SIN-2024-013602,data_accadimento,formato_data,2024-09-08,08/09/2024
+SIN-2024-014034,data_accadimento,formato_data,2024-09-26,2024/09/26
+SIN-2023-000938,data_accadimento,formato_data,2023-02-24,24/02/2023
+SIN-2024-011629,data_accadimento,formato_data,2024-06-11,11/06/2024
+SIN-2024-008527,data_accadimento,formato_data,2024-01-02,02/01/2024
+SIN-2023-000394,data_accadimento,formato_data,2023-01-19,19/01/2023
+SIN-2026-026393,data_accadimento,formato_data,2026-04-16,16/04/2026
+SIN-2026-024704,data_accadimento,formato_data,2026-01-17,2026/01/17
+SIN-2025-016149,data_accadimento,formato_data,2025-01-03,03/01/2025
+SIN-2024-015346,data_accadimento,formato_data,2024-11-28,2024/11/28
+SIN-2025-017973,data_accadimento,formato_data,2025-04-05,2025/04/05
+SIN-2024-015577,data_accadimento,formato_data,2024-12-08,08/12/2024
+SIN-2026-025856,data_accadimento,formato_data,2026-03-16,2026/03/16
+SIN-2024-011631,data_accadimento,formato_data,2024-06-11,11/06/2024
+SIN-2025-016910,data_accadimento,formato_data,2025-02-11,11/02/2025
+SIN-2024-011131,data_accadimento,formato_data,2024-05-19,19/05/2024
+SIN-2026-026580,data_accadimento,formato_data,2026-04-26,26/04/2026
+SIN-2024-011228,data_accadimento,formato_data,2024-05-22,22/05/2024
+SIN-2024-014888,data_accadimento,formato_data,2024-11-06,2024/11/06
+SIN-2023-000561,data_accadimento,formato_data,2023-01-31,31/01/2023
+SIN-2025-019621,data_accadimento,formato_data,2025-06-19,2025/06/19
+SIN-2024-014153,data_accadimento,formato_data,2024-10-04,04/10/2024
+SIN-2025-018533,data_accadimento,formato_data,2025-04-27,27/04/2025
+SIN-2024-009584,data_accadimento,formato_data,2024-03-01,01/03/2024
+SIN-2025-020487,data_accadimento,formato_data,2025-07-27,27/07/2025
+SIN-2025-019417,data_accadimento,formato_data,2025-06-12,2025/06/12
+SIN-2023-002079,data_accadimento,formato_data,2023-04-29,2023/04/29
+SIN-2024-011197,data_accadimento,formato_data,2024-05-20,20/05/2024
+SIN-2025-020920,data_accadimento,formato_data,2025-08-12,12/08/2025
+SIN-2025-019745,data_accadimento,formato_data,2025-06-24,24/06/2025
+SIN-2026-024217,data_accadimento,formato_data,2026-01-01,01/01/2026
+SIN-2026-026753,data_accadimento,formato_data,2026-05-05,05/05/2026
+SIN-2026-027799,data_accadimento,formato_data,2026-06-17,2026/06/17
+SIN-2023-004256,data_accadimento,formato_data,2023-07-21,21/07/2023
+SIN-2025-021206,data_accadimento,formato_data,2025-08-27,27/08/2025
+SIN-2023-002323,data_accadimento,formato_data,2023-05-13,2023/05/13
+SIN-2025-018471,data_accadimento,formato_data,2025-05-01,2025/05/01
+SIN-2026-026998,data_accadimento,formato_data,2025-12-05,05/12/2025
+SIN-2023-000115,data_accadimento,formato_data,2023-01-08,08/01/2023
+SIN-2023-003573,data_accadimento,formato_data,2023-07-09,2023/07/09
+SIN-2023-007665,data_accadimento,formato_data,2023-11-20,2023/11/20
+SIN-2025-023679,data_accadimento,formato_data,2025-12-03,2025/12/03
+SIN-2023-003343,data_accadimento,formato_data,2023-06-30,2023/06/30
+SIN-2023-005805,data_accadimento,formato_data,2023-08-26,26/08/2023
+SIN-2024-008998,data_accadimento,formato_data,2024-01-29,29/01/2024
+SIN-2024-014137,data_accadimento,formato_data,2024-10-03,2024/10/03
+SIN-2024-013960,data_accadimento,formato_data,2024-09-25,2024/09/25
+SIN-2026-025254,data_accadimento,formato_data,2026-02-26,26/02/2026
+SIN-2025-016500,data_accadimento,formato_data,2025-01-18,18/01/2025
+SIN-2023-003916,data_accadimento,formato_data,2023-07-20,2023/07/20
+SIN-2023-002619,data_accadimento,formato_data,2023-05-27,27/05/2023
+SIN-2026-027321,data_accadimento,formato_data,2026-05-29,29/05/2026
+SIN-2023-007381,data_accadimento,formato_data,2023-11-10,10/11/2023
+SIN-2025-023690,data_accadimento,formato_data,2025-12-08,08/12/2025
+SIN-2023-004325,data_accadimento,formato_data,2023-07-21,21/07/2023
+SIN-2024-009577,data_accadimento,formato_data,2024-03-01,2024/03/01
+SIN-2025-019672,data_accadimento,formato_data,2025-06-20,20/06/2025
+SIN-2023-003324,data_accadimento,formato_data,2023-06-28,2023/06/28
+SIN-2024-015799,data_accadimento,formato_data,2024-12-16,2024/12/16
+SIN-2025-023320,data_accadimento,formato_data,2025-11-22,22/11/2025
+SIN-2024-013168,data_accadimento,formato_data,2024-08-15,15/08/2024
+SIN-2023-002140,data_accadimento,formato_data,2023-04-30,2023/04/30
+SIN-2025-022614,data_accadimento,formato_data,2025-10-26,26/10/2025
+SIN-2023-006289,data_accadimento,formato_data,2023-09-19,19/09/2023
+SIN-2024-011831,data_accadimento,formato_data,2024-06-19,2024/06/19
+SIN-2023-005691,data_accadimento,formato_data,2023-08-10,2023/08/10
+SIN-2024-015101,data_accadimento,formato_data,2024-11-17,17/11/2024
+SIN-2023-004661,data_accadimento,formato_data,2023-07-23,23/07/2023
+SIN-2024-010179,data_accadimento,formato_data,2024-04-01,01/04/2024
+SIN-2023-007481,data_accadimento,formato_data,2023-11-15,15/11/2023
+SIN-2025-017047,data_accadimento,formato_data,2025-02-12,12/02/2025
+SIN-2024-010347,data_accadimento,formato_data,2024-03-24,24/03/2024
+SIN-2025-017757,data_accadimento,formato_data,2025-03-25,25/03/2025
+SIN-2023-006180,data_accadimento,formato_data,2023-09-14,14/09/2023
+SIN-2025-016431,data_accadimento,formato_data,2025-01-17,17/01/2025
+SIN-2024-012783,data_accadimento,formato_data,2024-07-25,25/07/2024
+SIN-2024-012627,data_accadimento,formato_data,2024-07-24,24/07/2024
+SIN-2023-000357,data_accadimento,formato_data,2023-01-22,2023/01/22
+SIN-2024-009198,data_accadimento,formato_data,2024-02-10,10/02/2024
+SIN-2024-016052,data_accadimento,formato_data,2024-12-30,30/12/2024
+SIN-2026-026648,data_accadimento,formato_data,2026-04-30,30/04/2026
+SIN-2024-015258,data_accadimento,formato_data,2024-11-22,22/11/2024
+SIN-2023-000112,data_accadimento,formato_data,2023-01-08,08/01/2023
+SIN-2024-015643,data_accadimento,formato_data,2024-12-08,08/12/2024
+SIN-2024-010080,data_accadimento,formato_data,2024-03-26,26/03/2024
+SIN-2024-011818,data_accadimento,formato_data,2024-06-17,2024/06/17
+SIN-2025-022624,data_accadimento,formato_data,2025-10-27,27/10/2025
+SIN-2026-027965,data_accadimento,formato_data,2026-06-24,24/06/2026
+SIN-2024-014180,data_accadimento,formato_data,2024-09-30,30/09/2024
+SIN-2024-010365,data_accadimento,formato_data,2024-04-10,10/04/2024
+SIN-2026-024972,data_accadimento,formato_data,2026-02-09,09/02/2026
+SIN-2023-005446,data_accadimento,formato_data,2023-08-08,2023/08/08
+SIN-2026-027738,data_accadimento,formato_data,2026-06-16,2026/06/16
+SIN-2026-026732,data_accadimento,formato_data,2026-05-03,03/05/2026
+SIN-2025-022507,data_accadimento,formato_data,2025-10-19,2025/10/19
+SIN-2023-003450,data_accadimento,formato_data,2023-07-05,2023/07/05
+SIN-2026-024421,data_accadimento,formato_data,2026-01-15,15/01/2026
+SIN-2024-014076,data_accadimento,formato_data,2024-09-26,26/09/2024
+SIN-2024-011241,data_accadimento,formato_data,2024-05-23,2024/05/23
+SIN-2025-023882,data_accadimento,formato_data,2025-12-21,21/12/2025
+SIN-2024-011304,data_accadimento,formato_data,2024-05-24,24/05/2024
+SIN-2025-021104,data_accadimento,formato_data,2025-08-18,2025/08/18
+SIN-2023-001308,data_accadimento,formato_data,2023-03-15,15/03/2023
+SIN-2024-012647,data_accadimento,formato_data,2024-07-21,21/07/2024
+SIN-2024-013719,data_accadimento,formato_data,2024-09-12,2024/09/12
+SIN-2026-027265,data_accadimento,formato_data,2026-05-27,2026/05/27
+SIN-2026-024485,data_accadimento,formato_data,2026-01-18,18/01/2026
+SIN-2025-021042,data_accadimento,formato_data,2025-08-16,2025/08/16
+SIN-2024-011920,data_accadimento,formato_data,2024-06-22,22/06/2024
+SIN-2023-005303,data_accadimento,formato_data,2023-07-31,31/07/2023
+SIN-2025-023483,data_accadimento,formato_data,2025-11-30,30/11/2025
+SIN-2025-021443,data_accadimento,formato_data,2025-09-07,07/09/2025
+SIN-2025-023106,data_accadimento,formato_data,2025-11-18,18/11/2025
+SIN-2025-018535,data_accadimento,formato_data,2025-05-01,2025/05/01
+SIN-2024-015924,data_accadimento,formato_data,2024-12-21,2024/12/21
+SIN-2024-010891,data_accadimento,formato_data,2024-04-28,28/04/2024
+SIN-2026-024772,data_accadimento,formato_data,2026-01-20,20/01/2026
+SIN-2023-004634,data_accadimento,formato_data,2023-07-24,24/07/2023
+SIN-2026-026422,data_accadimento,formato_data,2026-04-19,19/04/2026
+SIN-2023-007961,data_accadimento,formato_data,2023-12-03,03/12/2023
+SIN-2025-017190,data_accadimento,formato_data,2025-02-26,26/02/2025
+SIN-2024-010205,data_accadimento,formato_data,2024-03-29,2024/03/29
+SIN-2025-023271,data_accadimento,formato_data,2025-11-24,2025/11/24
+SIN-2024-010922,data_accadimento,formato_data,2024-05-07,07/05/2024
+SIN-2025-017560,data_accadimento,formato_data,2025-03-17,17/03/2025
+SIN-2024-014318,data_accadimento,formato_data,2024-10-12,2024/10/12
+SIN-2024-011722,data_accadimento,formato_data,2024-06-15,15/06/2024
+SIN-2026-026745,data_accadimento,formato_data,2026-05-05,2026/05/05
+SIN-2025-018958,data_accadimento,formato_data,2025-05-24,24/05/2025
+SIN-2025-019142,data_accadimento,formato_data,2025-05-31,2025/05/31
+SIN-2023-007802,data_accadimento,formato_data,2023-11-28,28/11/2023
+SIN-2025-017988,data_accadimento,formato_data,2025-04-06,06/04/2025
+SIN-2023-001225,data_accadimento,formato_data,2023-03-13,2023/03/13
+SIN-2024-010225,data_accadimento,formato_data,2024-04-03,03/04/2024
+SIN-2023-007983,data_accadimento,formato_data,2023-12-05,2023/12/05
+SIN-2023-007800,data_accadimento,formato_data,2023-11-20,20/11/2023
+SIN-2024-014149,data_accadimento,formato_data,2024-10-02,2024/10/02
+SIN-2024-014992,data_accadimento,formato_data,2024-11-10,2024/11/10
+SIN-2023-001420,data_accadimento,formato_data,2023-03-23,23/03/2023
+SIN-2024-012909,data_accadimento,formato_data,2024-08-01,2024/08/01
+SIN-2023-007739,data_accadimento,formato_data,2023-11-27,2023/11/27
+SIN-2025-018249,data_accadimento,formato_data,2025-04-19,2025/04/19
+SIN-2026-026140,data_accadimento,formato_data,2026-04-07,07/04/2026
+SIN-2025-021337,data_accadimento,formato_data,2025-09-02,02/09/2025
+SIN-2024-011619,data_accadimento,formato_data,2024-06-08,08/06/2024
+SIN-2025-017896,data_accadimento,formato_data,2025-03-30,2025/03/30
+SIN-2025-018798,data_accadimento,formato_data,2025-05-16,16/05/2025
+SIN-2025-021750,data_accadimento,formato_data,2025-09-20,20/09/2025
+SIN-2024-015133,data_accadimento,formato_data,2024-11-15,15/11/2024
+SIN-2023-007493,data_accadimento,formato_data,2023-11-15,15/11/2023
+SIN-2023-007953,data_accadimento,formato_data,2023-12-07,2023/12/07
+SIN-2024-013984,data_accadimento,formato_data,2024-09-24,2024/09/24
+SIN-2025-023691,data_accadimento,formato_data,2025-12-12,12/12/2025
+SIN-2023-006327,data_accadimento,formato_data,2023-09-14,14/09/2023
+SIN-2023-000117,data_accadimento,formato_data,2023-01-03,03/01/2023
+SIN-2023-008162,data_accadimento,formato_data,2023-12-15,15/12/2023
+SIN-2025-019554,data_accadimento,formato_data,2025-06-17,17/06/2025
+SIN-2025-017984,data_accadimento,formato_data,2025-04-03,03/04/2025
+SIN-2024-011757,data_accadimento,formato_data,2024-03-03,2024/03/03
+SIN-2023-004905,data_accadimento,formato_data,2023-07-21,21/07/2023
+SIN-2024-012797,data_accadimento,formato_data,2024-07-31,31/07/2024
+SIN-2026-026099,data_accadimento,formato_data,2026-04-05,05/04/2026
+SIN-2025-023480,data_accadimento,formato_data,2025-12-04,04/12/2025
+SIN-2023-008108,data_accadimento,formato_data,2023-12-09,09/12/2023
+SIN-2025-019553,data_accadimento,formato_data,2025-06-15,15/06/2025
+SIN-2025-021781,data_accadimento,formato_data,2025-09-22,22/09/2025
+SIN-2025-019520,data_accadimento,formato_data,2025-06-14,2025/06/14
+SIN-2026-026554,data_accadimento,formato_data,2026-04-19,19/04/2026
+SIN-2026-026659,data_accadimento,formato_data,2026-04-28,28/04/2026
+SIN-2023-004807,data_accadimento,formato_data,2023-07-23,23/07/2023
+SIN-2024-012998,data_accadimento,formato_data,2024-08-03,2024/08/03
+SIN-2023-003703,data_accadimento,formato_data,2023-07-16,2023/07/16
+SIN-2023-007929,data_accadimento,formato_data,2023-12-05,05/12/2023
+SIN-2023-007822,data_accadimento,formato_data,2023-11-29,29/11/2023
+SIN-2025-022511,data_accadimento,formato_data,2025-10-24,24/10/2025
+SIN-2026-026295,data_accadimento,formato_data,2026-04-13,2026/04/13
+SIN-2023-004122,data_accadimento,formato_data,2023-07-22,22/07/2023
+SIN-2024-009101,data_accadimento,formato_data,2024-02-05,05/02/2024
+SIN-2025-016114,data_accadimento,formato_data,2024-12-29,29/12/2024
+SIN-2026-024796,data_accadimento,formato_data,2026-02-03,2026/02/03
+SIN-2026-028044,data_accadimento,formato_data,2026-02-05,05/02/2026
+SIN-2023-007639,data_accadimento,formato_data,2023-11-19,2023/11/19
+SIN-2024-009047,data_accadimento,formato_data,2024-01-27,27/01/2024
+SIN-2026-024812,data_accadimento,formato_data,2026-02-02,02/02/2026
+SIN-2024-015451,data_accadimento,formato_data,2024-11-30,30/11/2024
+SIN-2025-022342,data_accadimento,formato_data,2025-10-10,10/10/2025
+SIN-2024-008653,data_accadimento,formato_data,2023-12-27,27/12/2023
+SIN-2025-022779,data_accadimento,formato_data,2025-11-01,01/11/2025
+SIN-2025-016276,data_accadimento,formato_data,2025-01-10,2025/01/10
+SIN-2026-027899,data_chiusura,chiusura_prima_di_denuncia,2026-06-28,2026-05-14
+SIN-2025-023218,data_chiusura,chiusura_prima_di_denuncia,2026-01-02,2025-11-14
+SIN-2024-013273,data_chiusura,chiusura_prima_di_denuncia,2024-09-12,2024-08-16
+SIN-2026-025887,data_chiusura,chiusura_prima_di_denuncia,2026-04-01,2026-02-27
+SIN-2023-008437,data_chiusura,chiusura_prima_di_denuncia,2024-06-17,2023-12-28
+SIN-2023-000960,data_chiusura,chiusura_prima_di_denuncia,2023-03-21,2023-02-07
+SIN-2025-023186,data_chiusura,chiusura_prima_di_denuncia,2025-12-12,2025-11-06
+SIN-2024-009746,data_chiusura,chiusura_prima_di_denuncia,2024-05-05,2024-03-01
+SIN-2024-010156,data_chiusura,chiusura_prima_di_denuncia,2024-07-17,2024-02-25
+SIN-2024-010420,data_chiusura,chiusura_prima_di_denuncia,2024-08-18,2024-03-06
+SIN-2024-010994,data_chiusura,chiusura_prima_di_denuncia,2024-05-27,2024-04-25
+SIN-2023-002342,data_chiusura,chiusura_prima_di_denuncia,2023-06-29,2023-04-11
+SIN-2025-021526,data_chiusura,chiusura_prima_di_denuncia,2025-10-20,2025-09-01
+SIN-2026-024921,data_chiusura,chiusura_prima_di_denuncia,2026-02-19,2026-01-18
+SIN-2023-007309,data_chiusura,chiusura_prima_di_denuncia,2023-11-15,2023-10-28
+SIN-2024-011179,data_chiusura,chiusura_prima_di_denuncia,2024-06-08,2024-04-20
+SIN-2025-016833,data_chiusura,chiusura_prima_di_denuncia,2025-02-20,2025-02-02
+SIN-2023-007360,data_chiusura,chiusura_prima_di_denuncia,2023-11-26,2023-10-07
+SIN-2023-007287,data_chiusura,chiusura_prima_di_denuncia,2024-03-13,2023-10-26
+SIN-2023-007006,data_chiusura,chiusura_prima_di_denuncia,2024-06-20,2023-10-14
+SIN-2023-002836,data_chiusura,chiusura_prima_di_denuncia,2023-06-28,2023-05-10
+SIN-2023-007988,data_chiusura,chiusura_prima_di_denuncia,2024-01-15,2023-11-08
+SIN-2023-007919,data_chiusura,chiusura_prima_di_denuncia,2024-01-07,2023-11-20
+SIN-2023-002683,data_chiusura,chiusura_prima_di_denuncia,2023-06-11,2023-05-08
+SIN-2025-020339,data_chiusura,chiusura_prima_di_denuncia,2025-09-12,2025-06-27
+SIN-2024-013312,data_chiusura,chiusura_prima_di_denuncia,2024-09-30,2024-08-21
+SIN-2025-023523,data_chiusura,chiusura_prima_di_denuncia,2026-02-02,2025-12-02
+SIN-2023-004805,data_chiusura,chiusura_prima_di_denuncia,2023-09-01,2023-07-22
+SIN-2025-016371,data_chiusura,chiusura_prima_di_denuncia,2025-04-05,2025-01-10
+SIN-2023-000699,data_chiusura,chiusura_prima_di_denuncia,2023-03-14,2023-01-11
+SIN-2025-017448,data_chiusura,chiusura_prima_di_denuncia,2025-04-28,2025-03-04
+SIN-2023-002254,data_chiusura,chiusura_prima_di_denuncia,2023-06-28,2023-04-28
+SIN-2025-017496,data_chiusura,chiusura_prima_di_denuncia,2025-04-14,2025-02-03
+SIN-2025-016874,data_chiusura,chiusura_prima_di_denuncia,2025-04-11,2025-01-06
+SIN-2024-011690,data_chiusura,chiusura_prima_di_denuncia,2024-07-17,2024-06-01
+SIN-2023-001896,data_chiusura,chiusura_prima_di_denuncia,2023-05-30,2023-03-24
+SIN-2024-011220,data_chiusura,chiusura_prima_di_denuncia,2024-08-30,2024-04-28
+SIN-2023-006824,data_chiusura,chiusura_prima_di_denuncia,2023-11-06,2023-09-09
+SIN-2023-003308,data_chiusura,chiusura_prima_di_denuncia,2023-08-25,2023-06-04
+SIN-2023-004510,data_chiusura,chiusura_prima_di_denuncia,2023-08-26,2023-07-02
+SIN-2024-014799,data_chiusura,chiusura_prima_di_denuncia,2025-02-02,2024-09-28
+SIN-2025-023684,data_chiusura,chiusura_prima_di_denuncia,2026-01-21,2025-11-04
+SIN-2025-017879,data_chiusura,chiusura_prima_di_denuncia,2025-05-11,2025-03-24
+SIN-2023-000572,data_chiusura,chiusura_prima_di_denuncia,2023-04-05,2023-02-02
+SIN-2026-027127,data_chiusura,chiusura_prima_di_denuncia,2026-06-12,2026-05-15
+SIN-2024-012018,data_chiusura,chiusura_prima_di_denuncia,2024-08-03,2024-06-02
+SIN-2023-008052,data_chiusura,chiusura_prima_di_denuncia,2024-01-01,2023-11-20
+SIN-2024-012295,data_chiusura,chiusura_prima_di_denuncia,2024-08-20,2024-06-26
+SIN-2024-012994,data_chiusura,chiusura_prima_di_denuncia,2024-10-26,2024-07-04
+SIN-2023-005557,data_chiusura,chiusura_prima_di_denuncia,2023-10-10,2023-07-27
+SIN-2023-002178,data_chiusura,chiusura_prima_di_denuncia,2023-06-01,2023-04-09
+SIN-2023-006489,data_chiusura,chiusura_prima_di_denuncia,2023-11-26,2023-09-06
+SIN-2025-016593,data_chiusura,chiusura_prima_di_denuncia,2025-02-21,2024-12-23
+SIN-2023-000373,data_chiusura,chiusura_prima_di_denuncia,2023-02-20,2022-12-28
+SIN-2023-001759,data_chiusura,chiusura_prima_di_denuncia,2023-05-04,2023-03-30
+SIN-2024-011095,data_chiusura,chiusura_prima_di_denuncia,2024-06-22,2024-05-10
+SIN-2024-015299,data_chiusura,chiusura_prima_di_denuncia,2025-01-18,2024-10-30
+SIN-2026-025274,data_chiusura,chiusura_prima_di_denuncia,2026-04-04,2026-02-06
+SIN-2024-013658,data_chiusura,chiusura_prima_di_denuncia,2024-10-14,2024-08-29
+SIN-2023-005262,data_chiusura,chiusura_prima_di_denuncia,2023-08-19,2023-07-05
+SIN-2023-000236,data_chiusura,chiusura_prima_di_denuncia,2023-02-01,2023-01-08
+SIN-2023-005371,data_chiusura,chiusura_prima_di_denuncia,2023-09-02,2023-07-30
+SIN-2023-001714,data_chiusura,chiusura_prima_di_denuncia,2023-04-17,2023-03-29
+SIN-2025-018557,data_chiusura,chiusura_prima_di_denuncia,2025-07-04,2025-05-02
+SIN-2023-004484,data_chiusura,chiusura_prima_di_denuncia,2023-08-24,2023-06-18
+SIN-2025-019308,data_chiusura,chiusura_prima_di_denuncia,2025-07-11,2025-05-05
+SIN-2023-005767,data_chiusura,chiusura_prima_di_denuncia,2023-09-15,2023-08-04
+SIN-2024-014166,data_chiusura,chiusura_prima_di_denuncia,2024-11-04,2024-09-22
+SIN-2023-008358,data_chiusura,chiusura_prima_di_denuncia,2024-01-13,2023-11-17
+SIN-2025-019758,data_chiusura,chiusura_prima_di_denuncia,2025-07-25,2025-06-16
+SIN-2024-008556,data_chiusura,chiusura_prima_di_denuncia,2024-01-17,2023-12-02
+SIN-2023-000208,data_chiusura,chiusura_prima_di_denuncia,2023-02-05,2023-01-03
+SIN-2024-009205,data_chiusura,chiusura_prima_di_denuncia,2024-03-04,2024-02-06
+SIN-2025-020232,data_chiusura,chiusura_prima_di_denuncia,2025-08-04,2025-06-10
+SIN-2025-023623,data_chiusura,chiusura_prima_di_denuncia,2026-02-11,2025-11-27
+SIN-2025-020590,data_chiusura,chiusura_prima_di_denuncia,2025-09-15,2025-07-05
+SIN-2024-011304,data_chiusura,chiusura_prima_di_denuncia,2024-06-05,2024-05-02
+SIN-2024-008943,data_chiusura,chiusura_prima_di_denuncia,2024-03-18,2023-12-20
+SIN-2024-008558,data_chiusura,chiusura_prima_di_denuncia,2024-03-16,2023-12-18
+SIN-2026-027026,data_chiusura,chiusura_prima_di_denuncia,2026-06-04,2026-04-16
+SIN-2025-022119,data_chiusura,chiusura_prima_di_denuncia,2025-12-19,2025-10-01
+SIN-2025-022655,data_chiusura,chiusura_prima_di_denuncia,2025-12-12,2025-09-26
+SIN-2023-008286,data_chiusura,chiusura_prima_di_denuncia,2024-01-24,2023-12-05
+SIN-2024-009587,data_chiusura,chiusura_prima_di_denuncia,2024-05-09,2024-02-27
+SIN-2023-003220,data_chiusura,chiusura_prima_di_denuncia,2023-07-27,2023-06-24
+SIN-2026-025355,data_denuncia,denuncia_prima_di_accadimento,2026-03-03,2026-02-22
+SIN-2023-001795,data_denuncia,denuncia_prima_di_accadimento,2023-04-14,2023-04-06
+SIN-2025-016469,data_denuncia,denuncia_prima_di_accadimento,2025-01-19,2025-01-13
+SIN-2023-003157,data_denuncia,denuncia_prima_di_accadimento,2023-06-21,2023-06-15
+SIN-2023-003999,data_denuncia,denuncia_prima_di_accadimento,2023-07-21,2023-07-06
+SIN-2024-012726,data_denuncia,denuncia_prima_di_accadimento,2024-07-28,2024-07-22
+SIN-2023-006269,data_denuncia,denuncia_prima_di_accadimento,2023-09-18,2023-09-06
+SIN-2024-012172,data_denuncia,denuncia_prima_di_accadimento,2024-07-05,2024-06-23
+SIN-2024-012049,data_denuncia,denuncia_prima_di_accadimento,2024-06-30,2024-06-17
+SIN-2025-020173,data_denuncia,denuncia_prima_di_accadimento,2025-07-14,2025-07-02
+SIN-2025-017978,data_denuncia,denuncia_prima_di_accadimento,2025-04-05,2025-03-28
+SIN-2023-006220,data_denuncia,denuncia_prima_di_accadimento,2023-09-15,2023-08-31
+SIN-2024-010055,data_denuncia,denuncia_prima_di_accadimento,2024-03-25,2024-03-20
+SIN-2026-026882,data_denuncia,denuncia_prima_di_accadimento,2026-05-12,2026-05-02
+SIN-2024-011015,data_denuncia,denuncia_prima_di_accadimento,2024-05-12,2024-04-25
+SIN-2025-017944,data_denuncia,denuncia_prima_di_accadimento,2025-04-04,2025-04-03
+SIN-2025-016463,data_denuncia,denuncia_prima_di_accadimento,2025-01-19,2025-01-06
+SIN-2024-010503,data_denuncia,denuncia_prima_di_accadimento,2024-04-17,2024-04-05
+SIN-2026-025784,data_denuncia,denuncia_prima_di_accadimento,2026-03-22,2026-03-15
+SIN-2025-021428,data_denuncia,denuncia_prima_di_accadimento,2025-09-06,2025-08-28
+SIN-2024-013909,data_denuncia,denuncia_prima_di_accadimento,2024-09-22,2024-09-01
+SIN-2025-017803,data_denuncia,denuncia_prima_di_accadimento,2025-03-28,2025-03-20
+SIN-2024-013624,data_denuncia,denuncia_prima_di_accadimento,2024-09-09,2024-09-08
+SIN-2024-009272,data_denuncia,denuncia_prima_di_accadimento,2024-02-14,2024-02-04
+SIN-2023-002886,data_denuncia,denuncia_prima_di_accadimento,2023-06-10,2023-06-02
+SIN-2025-021870,data_denuncia,denuncia_prima_di_accadimento,2025-09-26,2025-09-15
+SIN-2023-002534,data_denuncia,denuncia_prima_di_accadimento,2023-05-24,2023-05-12
+SIN-2025-017431,data_denuncia,denuncia_prima_di_accadimento,2025-03-11,2025-03-03
+SIN-2024-014898,data_denuncia,denuncia_prima_di_accadimento,2024-11-07,2024-10-30
+SIN-2023-004486,data_denuncia,denuncia_prima_di_accadimento,2023-07-24,2023-07-17
+SIN-2025-019773,data_denuncia,denuncia_prima_di_accadimento,2025-06-27,2025-06-13
+SIN-2023-007734,data_denuncia,denuncia_prima_di_accadimento,2023-11-27,2023-11-14
+SIN-2025-018679,data_denuncia,denuncia_prima_di_accadimento,2025-05-12,2025-05-06
+SIN-2024-015994,data_denuncia,denuncia_prima_di_accadimento,2024-12-27,2024-12-21
+SIN-2024-009364,data_denuncia,denuncia_prima_di_accadimento,2024-02-18,2024-02-01
+SIN-2024-015144,data_denuncia,denuncia_prima_di_accadimento,2024-11-19,2024-11-17
+SIN-2024-013866,data_denuncia,denuncia_prima_di_accadimento,2024-09-21,2024-09-09
+SIN-2023-004872,data_denuncia,denuncia_prima_di_accadimento,2023-07-26,2023-07-12
+SIN-2025-020948,data_denuncia,denuncia_prima_di_accadimento,2025-08-14,2025-08-04
+SIN-2026-026991,data_denuncia,denuncia_prima_di_accadimento,2026-05-16,2026-05-15
+SIN-2025-019010,data_denuncia,denuncia_prima_di_accadimento,2025-05-26,2025-05-13
+SIN-2024-012288,data_denuncia,denuncia_prima_di_accadimento,2024-07-10,2024-06-26
+SIN-2026-026634,data_denuncia,denuncia_prima_di_accadimento,2026-04-30,2026-04-21
+SIN-2024-014360,data_denuncia,denuncia_prima_di_accadimento,2024-10-13,2024-10-07
+SIN-2025-023916,data_denuncia,denuncia_prima_di_accadimento,2025-12-23,2025-12-17
+SIN-2025-023760,data_denuncia,denuncia_prima_di_accadimento,2025-12-16,2025-12-04
+SIN-2024-015895,data_denuncia,denuncia_prima_di_accadimento,2024-12-21,2024-12-13
+SIN-2023-007781,data_denuncia,denuncia_prima_di_accadimento,2023-11-29,2023-11-19
+SIN-2025-021855,data_denuncia,denuncia_prima_di_accadimento,2025-09-26,2025-09-09
+SIN-2024-012480,data_denuncia,denuncia_prima_di_accadimento,2024-07-18,2024-07-17
+SIN-2024-015705,data_denuncia,denuncia_prima_di_accadimento,2024-12-14,2024-12-10
+SIN-2025-017626,data_denuncia,denuncia_prima_di_accadimento,2025-03-20,2025-03-13
+SIN-2024-014492,data_denuncia,denuncia_prima_di_accadimento,2024-10-20,2024-10-06
+SIN-2025-017882,data_denuncia,denuncia_prima_di_accadimento,2025-03-31,2025-03-21
+SIN-2025-023743,data_denuncia,denuncia_prima_di_accadimento,2025-12-15,2025-06-23
+SIN-2023-006246,data_denuncia,denuncia_prima_di_accadimento,2023-09-17,2023-09-03
+SIN-2024-015745,provincia,provincia_incoerente,FI, FI
+SIN-2026-027316,provincia,provincia_incoerente,FI,firenze
+SIN-2023-004040,provincia,provincia_incoerente,VR,vr
+SIN-2023-007355,provincia,provincia_incoerente,FI,fi
+SIN-2025-023812,provincia,provincia_incoerente,BG, BG
+SIN-2023-007500,provincia,provincia_incoerente,MI,MI 
+SIN-2023-003971,provincia,provincia_incoerente,MI,MI 
+SIN-2026-026712,provincia,provincia_incoerente,TA, TA
+SIN-2023-000503,provincia,provincia_incoerente,VR,Verona
+SIN-2024-014320,provincia,provincia_incoerente,PD,padova
+SIN-2025-017399,provincia,provincia_incoerente,NA, NA
+SIN-2025-017439,provincia,provincia_incoerente,NA,Napoli
+SIN-2026-027638,provincia,provincia_incoerente,PU,PU 
+SIN-2025-021797,provincia,provincia_incoerente,AN, AN
+SIN-2023-004567,provincia,provincia_incoerente,BS,BS 
+SIN-2023-001790,provincia,provincia_incoerente,SA, SA
+SIN-2024-013914,provincia,provincia_incoerente,LE,lecce
+SIN-2023-007272,provincia,provincia_incoerente,RM,roma
+SIN-2024-010101,provincia,provincia_incoerente,LT,lt
+SIN-2023-006618,provincia,provincia_incoerente,MI, MI
+SIN-2025-017205,provincia,provincia_incoerente,AN, AN
+SIN-2023-008248,provincia,provincia_incoerente,CZ, CZ
+SIN-2024-013979,provincia,provincia_incoerente,VE,ve
+SIN-2025-021173,provincia,provincia_incoerente,NA,Napoli
+SIN-2025-022192,provincia,provincia_incoerente,TA,TA 
+SIN-2024-012789,provincia,provincia_incoerente,TA,TA 
+SIN-2026-027542,provincia,provincia_incoerente,FI,firenze
+SIN-2023-001402,provincia,provincia_incoerente,NA, NA
+SIN-2023-002367,provincia,provincia_incoerente,PD,Padova
+SIN-2024-013386,provincia,provincia_incoerente,BS, BS
+SIN-2024-009271,provincia,provincia_incoerente,VR, VR
+SIN-2023-007235,provincia,provincia_incoerente,LE,Lecce
+SIN-2026-027840,provincia,provincia_incoerente,BO,BO 
+SIN-2025-018255,provincia,provincia_incoerente,MI, MI
+SIN-2024-008902,provincia,provincia_incoerente,VE,VE 
+SIN-2024-012122,provincia,provincia_incoerente,NA,Napoli
+SIN-2023-008307,provincia,provincia_incoerente,BG,Bergamo
+SIN-2023-005000,provincia,provincia_incoerente,PD,padova
+SIN-2024-008771,provincia,provincia_incoerente,RM,Roma
+SIN-2025-021633,provincia,provincia_incoerente,VE, VE
+SIN-2023-001170,provincia,provincia_incoerente,VR,verona
+SIN-2025-018885,provincia,provincia_incoerente,NA,Napoli
+SIN-2024-009703,provincia,provincia_incoerente,RC,rc
+SIN-2025-018718,provincia,provincia_incoerente,VE,VE 
+SIN-2025-023453,provincia,provincia_incoerente,MI,milano
+SIN-2024-015866,provincia,provincia_incoerente,RA,ra
+SIN-2025-022180,provincia,provincia_incoerente,AN,Ancona
+SIN-2026-027665,provincia,provincia_incoerente,BS,bs
+SIN-2024-010331,provincia,provincia_incoerente,BG, BG
+SIN-2026-026599,provincia,provincia_incoerente,AN,ancona
+SIN-2026-025431,provincia,provincia_incoerente,AN,an
+SIN-2023-002812,provincia,provincia_incoerente,FI,firenze
+SIN-2024-009239,provincia,provincia_incoerente,VE, VE
+SIN-2023-007990,provincia,provincia_incoerente,RM,Roma
+SIN-2025-021862,provincia,provincia_incoerente,TA,Taranto
+SIN-2024-014847,provincia,provincia_incoerente,PR,PR 
+SIN-2026-026741,provincia,provincia_incoerente,PI, PI
+SIN-2026-026811,provincia,provincia_incoerente,MI, MI
+SIN-2023-001582,provincia,provincia_incoerente,MI, MI
+SIN-2025-021415,provincia,provincia_incoerente,FI,Firenze
+SIN-2025-017338,provincia,provincia_incoerente,BS,BS 
+SIN-2023-000095,provincia,provincia_incoerente,RM,Roma
+SIN-2025-021688,provincia,provincia_incoerente,VE,VE 
+SIN-2025-023601,provincia,provincia_incoerente,CZ,CZ 
+SIN-2023-003459,provincia,provincia_incoerente,LT,Latina
+SIN-2024-013336,provincia,provincia_incoerente,VE,VE 
+SIN-2024-009523,provincia,provincia_incoerente,NA,napoli
+SIN-2023-001904,provincia,provincia_incoerente,SA, SA
+SIN-2025-016279,provincia,provincia_incoerente,VE,VE 
+SIN-2025-023323,provincia,provincia_incoerente,CZ,CZ 
+SIN-2024-010464,provincia,provincia_incoerente,VE, VE
+SIN-2026-024658,provincia,provincia_incoerente,PI,PI 
+SIN-2024-008727,provincia,provincia_incoerente,AN,Ancona
+SIN-2025-018052,provincia,provincia_incoerente,CE,CE 
+SIN-2024-009880,provincia,provincia_incoerente,BS,bs
+SIN-2023-003980,provincia,provincia_incoerente,MI, MI
+SIN-2025-017891,provincia,provincia_incoerente,LT, LT
+SIN-2025-020041,provincia,provincia_incoerente,BG,bergamo
+SIN-2025-019318,provincia,provincia_incoerente,RM,rm
+SIN-2024-012097,provincia,provincia_incoerente,VE,venezia
+SIN-2024-008816,provincia,provincia_incoerente,BO,BO 
+SIN-2026-025387,provincia,provincia_incoerente,MI, MI
+SIN-2024-009698,provincia,provincia_incoerente,VR,vr
+SIN-2024-008680,provincia,provincia_incoerente,AN,Ancona
+SIN-2024-011054,provincia,provincia_incoerente,TV, TV
+SIN-2023-001103,provincia,provincia_incoerente,AN,an
+SIN-2023-006634,provincia,provincia_incoerente,RM, RM
+SIN-2025-020085,provincia,provincia_incoerente,BS,bs
+SIN-2025-022849,provincia,provincia_incoerente,PD,padova
+SIN-2023-000173,provincia,provincia_incoerente,NA,napoli
+SIN-2023-000091,provincia,provincia_incoerente,MI,milano
+SIN-2023-001985,provincia,provincia_incoerente,RC, RC
+SIN-2026-026678,provincia,provincia_incoerente,PD,padova
+SIN-2025-016177,provincia,provincia_incoerente,CE,Caserta
+SIN-2026-025837,provincia,provincia_incoerente,PU,pu
+SIN-2024-009554,provincia,provincia_incoerente,NA,Napoli
+SIN-2024-010173,provincia,provincia_incoerente,NA,NA 
+SIN-2024-009804,provincia,provincia_incoerente,CZ,cz
+SIN-2023-008048,provincia,provincia_incoerente,MC, MC
+SIN-2024-015675,provincia,provincia_incoerente,PD,PD 
+SIN-2025-021345,provincia,provincia_incoerente,BG,BG 
+SIN-2025-023918,provincia,provincia_incoerente,CS,cosenza
+SIN-2024-014274,provincia,provincia_incoerente,NA,Napoli
+SIN-2025-020874,provincia,provincia_incoerente,LE,Lecce
+SIN-2025-023253,provincia,provincia_incoerente,VA,VA 
+SIN-2024-014228,provincia,provincia_incoerente,VE,Venezia
+SIN-2024-014629,provincia,provincia_incoerente,CS,Cosenza
+SIN-2024-011145,provincia,provincia_incoerente,AN,an
+SIN-2026-026227,provincia,provincia_incoerente,TV,Treviso
+SIN-2024-013308,provincia,provincia_incoerente,RM,rm
+SIN-2023-004031,provincia,provincia_incoerente,VR,vr
+SIN-2025-023968,provincia,provincia_incoerente,BA,bari
+SIN-2024-014365,provincia,provincia_incoerente,BA,ba
+SIN-2024-008694,provincia,provincia_incoerente,NA,Napoli
+SIN-2025-018600,provincia,provincia_incoerente,NA,Napoli
+SIN-2024-010250,provincia,provincia_incoerente,MO,mo
+SIN-2024-010120,provincia,provincia_incoerente,VA, VA
+SIN-2026-025372,provincia,provincia_incoerente,SA,SA 
+SIN-2024-010247,provincia,provincia_incoerente,PI,pi
+SIN-2025-016853,provincia,provincia_incoerente,NA,NA 
+SIN-2025-016729,provincia,provincia_incoerente,SA,salerno
+SIN-2024-009694,provincia,provincia_incoerente,RM,roma
+SIN-2026-024404,provincia,provincia_incoerente,VA,VA 
+SIN-2026-025916,provincia,provincia_incoerente,MI,Milano
+SIN-2026-024154,provincia,provincia_incoerente,MI, MI
+SIN-2024-012559,provincia,provincia_incoerente,VR,vr
+SIN-2023-000484,provincia,provincia_incoerente,RM,RM 
+SIN-2025-020685,provincia,provincia_incoerente,FR,fr
+SIN-2025-016557,provincia,provincia_incoerente,BG,Bergamo
+SIN-2024-011835,provincia,provincia_incoerente,RM, RM
+SIN-2025-020316,provincia,provincia_incoerente,LE,LE 
+SIN-2023-003331,provincia,provincia_incoerente,CE,caserta
+SIN-2024-015777,provincia,provincia_incoerente,FI,fi
+SIN-2025-018672,provincia,provincia_incoerente,RM,Roma
+SIN-2024-010484,provincia,provincia_incoerente,MI,milano
+SIN-2025-019354,provincia,provincia_incoerente,RM,RM 
+SIN-2025-023595,provincia,provincia_incoerente,BA,Bari
+SIN-2025-019696,provincia,provincia_incoerente,LI,li
+SIN-2024-013601,provincia,provincia_incoerente,BG,Bergamo
+SIN-2024-009961,provincia,provincia_incoerente,VR,vr
+SIN-2024-011055,provincia,provincia_incoerente,MI,MI 
+SIN-2023-006551,provincia,provincia_incoerente,CS,Cosenza
+SIN-2023-003674,provincia,provincia_incoerente,VE,VE 
+SIN-2024-008900,provincia,provincia_incoerente,MO,MO 
+SIN-2024-009769,provincia,provincia_incoerente,TV,tv
+SIN-2025-019493,provincia,provincia_incoerente,MI,MI 
+SIN-2025-019159,provincia,provincia_incoerente,PD,PD 
+SIN-2026-026520,provincia,provincia_incoerente,VE,VE 
+SIN-2025-018772,provincia,provincia_incoerente,BA, BA
+SIN-2023-001042,provincia,provincia_incoerente,BO,bo
+SIN-2024-010568,provincia,provincia_incoerente,LE, LE
+SIN-2026-027741,provincia,provincia_incoerente,VE,venezia
+SIN-2023-005984,provincia,provincia_incoerente,VR,vr
+SIN-2024-011378,provincia,provincia_incoerente,VA,Varese
+SIN-2023-002625,provincia,provincia_incoerente,MC, MC
+SIN-2023-006501,provincia,provincia_incoerente,MI,MI 
+SIN-2026-025452,provincia,provincia_incoerente,BO,bologna
+SIN-2025-022752,provincia,provincia_incoerente,PI,Pisa
+SIN-2023-005663,provincia,provincia_incoerente,NA, NA
+SIN-2025-018902,provincia,provincia_incoerente,RC,rc
+SIN-2025-023890,provincia,provincia_incoerente,MI,Milano
+SIN-2023-007477,provincia,provincia_incoerente,MI,MI 
+SIN-2026-024168,provincia,provincia_incoerente,FI,firenze
+SIN-2025-020684,provincia,provincia_incoerente,MC,macerata
+SIN-2025-017975,provincia,provincia_incoerente,PU,Pesaro e Urbino
+SIN-2025-020212,provincia,provincia_incoerente,FI,firenze
+SIN-2025-019422,provincia,provincia_incoerente,LI,LI 
+SIN-2024-013974,provincia,provincia_incoerente,TV,treviso
+SIN-2025-016259,provincia,provincia_incoerente,RM,RM 
+SIN-2023-007512,provincia,provincia_incoerente,PI,PI 
+SIN-2024-011785,provincia,provincia_incoerente,VE,ve
+SIN-2025-019602,provincia,provincia_incoerente,MI, MI
+SIN-2023-003613,provincia,provincia_incoerente,VE,ve
+SIN-2023-001599,provincia,provincia_incoerente,RM,roma
+SIN-2025-021383,provincia,provincia_incoerente,BG,BG 
+SIN-2023-004302,provincia,provincia_incoerente,MI,Milano
+SIN-2025-020687,provincia,provincia_incoerente,MI,Milano
+SIN-2023-005557,provincia,provincia_incoerente,BA,ba
+SIN-2023-004607,provincia,provincia_incoerente,MI,mi
+SIN-2023-004404,provincia,provincia_incoerente,MI,Milano
+SIN-2026-027541,provincia,provincia_incoerente,BA,BA 
+SIN-2025-018710,provincia,provincia_incoerente,AN,AN 
+SIN-2026-024857,provincia,provincia_incoerente,FI,FI 
+SIN-2023-006216,provincia,provincia_incoerente,BO,BO 
+SIN-2025-019071,provincia,provincia_incoerente,LI,livorno
+SIN-2025-020710,provincia,provincia_incoerente,RM,RM 
+SIN-2025-019924,provincia,provincia_incoerente,VE, VE
+SIN-2026-026662,provincia,provincia_incoerente,NA,na
+SIN-2026-024881,provincia,provincia_incoerente,MC, MC
+SIN-2023-000651,provincia,provincia_incoerente,NA,na
+SIN-2025-023554,provincia,provincia_incoerente,MI,mi
+SIN-2025-020503,provincia,provincia_incoerente,RM, RM
+SIN-2023-007957,provincia,provincia_incoerente,VE,ve
+SIN-2025-023862,provincia,provincia_incoerente,RM,RM 
+SIN-2024-012002,provincia,provincia_incoerente,BO,bologna
+SIN-2023-003767,provincia,provincia_incoerente,VA,Varese
+SIN-2023-005563,provincia,provincia_incoerente,BG, BG
+SIN-2023-008344,provincia,provincia_incoerente,BG,BG 
+SIN-2024-009873,provincia,provincia_incoerente,NA,na
+SIN-2024-010266,provincia,provincia_incoerente,MI, MI
+SIN-2023-004733,provincia,provincia_incoerente,TV,Treviso
+SIN-2024-012412,provincia,provincia_incoerente,MI, MI
+SIN-2025-022231,provincia,provincia_incoerente,CS, CS
+SIN-2023-008057,provincia,provincia_incoerente,CZ,cz
+SIN-2025-016484,provincia,provincia_incoerente,MI,Milano
+SIN-2023-005386,provincia,provincia_incoerente,BS,BS 
+SIN-2026-027744,provincia,provincia_incoerente,RM,roma
+SIN-2025-017758,provincia,provincia_incoerente,PD,padova
+SIN-2024-012252,provincia,provincia_incoerente,FI,Firenze
+SIN-2023-005108,provincia,provincia_incoerente,MI,milano
+SIN-2025-021426,provincia,provincia_incoerente,TA,TA 
+SIN-2025-017806,provincia,provincia_incoerente,PI,Pisa
+SIN-2025-021191,provincia,provincia_incoerente,RM,roma
+SIN-2023-001472,provincia,provincia_incoerente,TA,TA 
+SIN-2025-018194,provincia,provincia_incoerente,MI,milano
+SIN-2024-011248,provincia,provincia_incoerente,MO,Modena
+SIN-2024-010330,provincia,provincia_incoerente,MI,Milano
+SIN-2023-003357,provincia,provincia_incoerente,FI,FI 
+SIN-2023-002935,provincia,provincia_incoerente,BS,bs
+SIN-2024-011140,provincia,provincia_incoerente,BG,bg
+SIN-2023-002336,provincia,provincia_incoerente,RC,reggio calabria
+SIN-2024-014613,provincia,provincia_incoerente,AN,Ancona
+SIN-2024-013209,provincia,provincia_incoerente,MI, MI
+SIN-2025-019540,provincia,provincia_incoerente,VA,VA 
+SIN-2024-009071,provincia,provincia_incoerente,BS,bs
+SIN-2024-014182,provincia,provincia_incoerente,VR, VR
+SIN-2024-011550,provincia,provincia_incoerente,PD,pd
+SIN-2026-027448,provincia,provincia_incoerente,BO,Bologna
+SIN-2024-008988,provincia,provincia_incoerente,MO,MO 
+SIN-2024-013951,provincia,provincia_incoerente,RC, RC
+SIN-2025-021071,provincia,provincia_incoerente,BA, BA
+SIN-2026-024564,provincia,provincia_incoerente,NA,na
+SIN-2023-002768,provincia,provincia_incoerente,FI,fi
+SIN-2025-020215,provincia,provincia_incoerente,MI,milano
+SIN-2024-009294,provincia,provincia_incoerente,RC,RC 
+SIN-2023-007555,provincia,provincia_incoerente,AN, AN
+SIN-2025-022287,provincia,provincia_incoerente,NA,Napoli
+SIN-2025-022411,provincia,provincia_incoerente,LI,li
+SIN-2023-002268,provincia,provincia_incoerente,RC,reggio calabria
+SIN-2025-023891,provincia,provincia_incoerente,FI,fi
+SIN-2023-000475,provincia,provincia_incoerente,VE,VE 
+SIN-2025-021653,provincia,provincia_incoerente,TV,tv
+SIN-2025-020520,provincia,provincia_incoerente,RM,roma
+SIN-2024-013088,provincia,provincia_incoerente,MI,mi
+SIN-2025-021806,provincia,provincia_incoerente,LI,livorno
+SIN-2024-014621,provincia,provincia_incoerente,MI,mi
+SIN-2023-008132,provincia,provincia_incoerente,NA,Napoli
+SIN-2024-013889,provincia,provincia_incoerente,BS,brescia
+SIN-2023-003589,provincia,provincia_incoerente,RA,Ravenna
+SIN-2023-000881,provincia,provincia_incoerente,PU,pesaro e urbino
+SIN-2023-004734,provincia,provincia_incoerente,PD,Padova
+SIN-2025-017532,provincia,provincia_incoerente,PD, PD
+SIN-2026-024854,provincia,provincia_incoerente,BS,BS 
+SIN-2025-018510,provincia,provincia_incoerente,PI,pisa
+SIN-2024-012448,provincia,provincia_incoerente,RM, RM
+SIN-2026-025913,provincia,provincia_incoerente,BA,Bari
+SIN-2025-023676,provincia,provincia_incoerente,RM,RM 
+SIN-2024-013433,provincia,provincia_incoerente,PR,Parma
+SIN-2023-002089,provincia,provincia_incoerente,VE,venezia
+SIN-2024-008689,provincia,provincia_incoerente,PR,pr
+SIN-2023-006292,provincia,provincia_incoerente,RM,RM 
+SIN-2023-000462,provincia,provincia_incoerente,SA,sa
+SIN-2023-001564,provincia,provincia_incoerente,CS,cs
+SIN-2025-023875,provincia,provincia_incoerente,PU,pesaro e urbino
+SIN-2023-006201,provincia,provincia_incoerente,FI,firenze
+SIN-2024-014086,provincia,provincia_incoerente,MI,Milano
+SIN-2025-019712,provincia,provincia_incoerente,LI, LI
+SIN-2026-025593,provincia,provincia_incoerente,MI,Milano
+SIN-2025-022522,provincia,provincia_incoerente,VR,vr
+SIN-2023-006620,provincia,provincia_incoerente,BG,bergamo
+SIN-2025-021258,provincia,provincia_incoerente,TA,TA 
+SIN-2024-016010,provincia,provincia_incoerente,PU,PU 
+SIN-2024-013927,provincia,provincia_incoerente,FI,fi
+SIN-2024-011793,provincia,provincia_incoerente,VE,Venezia
+SIN-2026-024777,provincia,provincia_incoerente,BS,Brescia
+SIN-2023-003413,provincia,provincia_incoerente,RM, RM
+SIN-2026-027447,provincia,provincia_incoerente,TA,Taranto
+SIN-2023-000537,provincia,provincia_incoerente,RA,ra
+SIN-2024-015059,provincia,provincia_incoerente,BA,Bari
+SIN-2024-009616,provincia,provincia_incoerente,RM,roma
+SIN-2024-009774,provincia,provincia_incoerente,BA, BA
+SIN-2025-019715,provincia,provincia_incoerente,RM,rm
+SIN-2024-013906,garanzia,categoria_incoerente,Eventi atmosferici,Ev. atmosferici
+SIN-2023-000336,garanzia,categoria_incoerente,Cristalli,Cristalli 
+SIN-2026-024695,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2023-003607,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2023-007167,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2026-026949,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2023-002528,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2025-023155,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2023-006988,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2026-024639,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-021299,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-016794,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-019688,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2025-021131,garanzia,categoria_incoerente,Eventi atmosferici,Ev. atmosferici
+SIN-2026-025586,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2023-001680,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-021805,garanzia,categoria_incoerente,Cristalli,CRISTALLI
+SIN-2025-020718,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2023-006771,garanzia,categoria_incoerente,Danni da acqua,Danni acqua
+SIN-2025-020756,garanzia,categoria_incoerente,Danni da acqua,Danni acqua
+SIN-2026-026284,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-021315,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2024-015293,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2026-027195,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2025-018074,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2026-025887,garanzia,categoria_incoerente,Cristalli,CRISTALLI
+SIN-2025-019678,garanzia,categoria_incoerente,Danni da acqua,danni da acqua
+SIN-2023-002359,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2024-015830,garanzia,categoria_incoerente,Danni da acqua,Danni acqua
+SIN-2025-018636,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2024-010672,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2025-022299,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2023-001060,garanzia,categoria_incoerente,Cristalli,CRISTALLI
+SIN-2023-004019,garanzia,categoria_incoerente,Eventi atmosferici,Ev. atmosferici
+SIN-2025-019053,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2024-011088,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2024-009334,garanzia,categoria_incoerente,Cristalli,cristalli
+SIN-2025-023636,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2024-015510,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2025-016405,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2023-002056,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2025-019615,garanzia,categoria_incoerente,Cristalli,Cristalli 
+SIN-2024-013791,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2023-006019,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2026-024185,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2026-025376,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-022010,garanzia,categoria_incoerente,Danni da acqua,danni da acqua
+SIN-2024-010444,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2023-001276,garanzia,categoria_incoerente,Cristalli,cristalli
+SIN-2023-002197,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2025-017514,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2025-019769,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2025-018929,garanzia,categoria_incoerente,Cristalli,cristalli
+SIN-2025-019765,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2025-023428,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2026-027274,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2024-011052,garanzia,categoria_incoerente,Danni da acqua,danni da acqua
+SIN-2023-000769,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2025-019195,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2024-013275,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2026-026660,garanzia,categoria_incoerente,Cristalli,Cristalli 
+SIN-2024-008890,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2025-020399,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2023-003960,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2023-002065,garanzia,categoria_incoerente,Cristalli,Cristalli 
+SIN-2026-027827,garanzia,categoria_incoerente,Cristalli,cristalli
+SIN-2023-001025,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2023-000856,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2026-026697,garanzia,categoria_incoerente,Cristalli,CRISTALLI
+SIN-2023-003286,garanzia,categoria_incoerente,Cristalli,Cristalli 
+SIN-2024-008650,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2025-018905,garanzia,categoria_incoerente,Eventi atmosferici,Ev. atmosferici
+SIN-2023-006075,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2023-003417,garanzia,categoria_incoerente,Cristalli,Cristalli 
+SIN-2025-021345,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2025-018668,garanzia,categoria_incoerente,Cristalli,cristalli
+SIN-2023-002870,garanzia,categoria_incoerente,Eventi atmosferici,Ev. atmosferici
+SIN-2026-024731,garanzia,categoria_incoerente,Danni da acqua,Danni acqua
+SIN-2025-019084,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2025-020566,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2026-024931,garanzia,categoria_incoerente,Danni da acqua,danni da acqua
+SIN-2025-019488,garanzia,categoria_incoerente,Danni da acqua,danni da acqua
+SIN-2023-006617,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2025-017991,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2023-001673,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2023-007310,garanzia,categoria_incoerente,Danni da acqua,Danni acqua
+SIN-2023-001102,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2024-011748,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2023-005311,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2024-015693,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2023-003200,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2025-020075,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2023-004066,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2025-017562,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2023-005257,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2024-011962,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2024-011691,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2024-014835,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2023-005174,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2025-016437,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2025-020060,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2024-014086,garanzia,categoria_incoerente,Danni da acqua,danni da acqua
+SIN-2023-003061,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-023339,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2026-024174,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2023-001004,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2023-002728,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2024-013516,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2025-018768,garanzia,categoria_incoerente,Danni da acqua,Danni acqua
+SIN-2026-026364,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2024-014504,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2026-025984,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2026-026174,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2023-001430,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-016726,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2024-015768,garanzia,categoria_incoerente,Cristalli,cristalli
+SIN-2024-013026,garanzia,categoria_incoerente,Danni da acqua,Danni acqua
+SIN-2023-002272,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2025-022648,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2026-027630,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2024-010778,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2026-027509,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2025-019049,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2024-014407,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2025-020884,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2023-003987,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2026-024462,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2023-007701,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2023-001123,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2025-020236,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2025-022184,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2024-008566,garanzia,categoria_incoerente,Cristalli,cristalli
+SIN-2024-015449,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2023-002112,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2024-014742,garanzia,categoria_incoerente,Danni da acqua,Danni acqua
+SIN-2024-009267,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2026-025209,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2025-022018,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2025-020785,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2023-004522,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2023-005041,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2024-009127,garanzia,categoria_incoerente,Cristalli,CRISTALLI
+SIN-2023-004297,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2023-001107,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2023-006601,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2025-019121,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2024-012660,garanzia,categoria_incoerente,Cristalli,CRISTALLI
+SIN-2025-018902,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-017950,garanzia,categoria_incoerente,Cristalli,cristalli
+SIN-2025-018709,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2024-011659,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2023-005806,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2024-015520,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2025-022989,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2025-019634,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2023-000577,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2023-003884,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2023-007821,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2024-008948,garanzia,categoria_incoerente,Danni da acqua,Danni acqua
+SIN-2025-017178,garanzia,categoria_incoerente,Cristalli,CRISTALLI
+SIN-2024-009626,garanzia,categoria_incoerente,Eventi atmosferici,Ev. atmosferici
+SIN-2025-020688,garanzia,categoria_incoerente,Cristalli,Cristalli 
+SIN-2026-024986,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2023-003608,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2023-001646,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2026-025706,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-018959,garanzia,categoria_incoerente,Cristalli,Cristalli 
+SIN-2024-010046,garanzia,categoria_incoerente,Danni da acqua,danni da acqua
+SIN-2025-023801,garanzia,categoria_incoerente,Danni da acqua,Danni acqua
+SIN-2025-019103,garanzia,categoria_incoerente,Cristalli,Cristalli 
+SIN-2023-007489,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2025-021520,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2026-026240,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2024-012285,garanzia,categoria_incoerente,Danni da acqua,Danni acqua
+SIN-2025-018454,garanzia,categoria_incoerente,Cristalli,Cristalli 
+SIN-2026-026050,garanzia,categoria_incoerente,Cristalli,cristalli
+SIN-2026-027925,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2026-028088,garanzia,categoria_incoerente,Danni da acqua,danni da acqua
+SIN-2024-011525,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2025-023566,garanzia,categoria_incoerente,Cristalli,cristalli
+SIN-2026-026647,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2025-017928,garanzia,categoria_incoerente,Cristalli,CRISTALLI
+SIN-2023-004323,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2024-011502,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2025-018308,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-017922,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2023-003065,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-019202,garanzia,categoria_incoerente,Cristalli,CRISTALLI
+SIN-2023-001238,garanzia,categoria_incoerente,Danni da acqua,danni da acqua
+SIN-2026-026803,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2025-019940,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2023-004932,garanzia,categoria_incoerente,Eventi atmosferici,Ev. atmosferici
+SIN-2024-009773,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2023-001214,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2024-011801,garanzia,categoria_incoerente,RC Auto,RC auto
+SIN-2024-009394,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2023-004549,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2025-019666,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2023-000034,garanzia,categoria_incoerente,Eventi atmosferici,Ev. atmosferici
+SIN-2024-013541,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2024-009859,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2023-003962,garanzia,categoria_incoerente,Eventi atmosferici,Ev. atmosferici
+SIN-2024-014858,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2026-025254,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2024-012378,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2023-004931,garanzia,categoria_incoerente,Eventi atmosferici,Ev. atmosferici
+SIN-2025-019893,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2025-022931,garanzia,categoria_incoerente,Cristalli,Cristalli 
+SIN-2024-014936,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2026-025844,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2026-024582,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2024-013050,garanzia,categoria_incoerente,RC Auto,rc auto
+SIN-2023-000609,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2025-019208,garanzia,categoria_incoerente,RC Auto,RCA
+SIN-2023-004494,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2024-013941,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2023-004565,garanzia,categoria_incoerente,Eventi atmosferici,Ev. atmosferici
+SIN-2023-003171,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2026-025277,garanzia,categoria_incoerente,Danni da acqua,Danni acqua
+SIN-2023-004122,garanzia,categoria_incoerente,Eventi atmosferici,Eventi Atmosferici
+SIN-2024-010880,garanzia,categoria_incoerente,Eventi atmosferici,eventi atmosferici
+SIN-2023-006370,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2026-028092,garanzia,categoria_incoerente,RC Auto,R.C. Auto
+SIN-2023-003363,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2023-007413,garanzia,categoria_incoerente,Danni da acqua,Danno da acqua
+SIN-2025-022442,garanzia,categoria_incoerente,Eventi atmosferici,Ev. atmosferici
+SIN-2026-026991,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2025-019038,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2026-024474,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2023-001312,stato,categoria_incoerente,Respinto,Respinto 
+SIN-2023-005374,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2025-020353,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2024-009763,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2024-014607,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2025-019329,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2023-001129,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2024-013375,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2024-010202,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2025-018066,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2026-026359,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2024-010579,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2023-004929,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2026-025000,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2025-016642,stato,categoria_incoerente,Respinto,respinto
+SIN-2026-024942,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2026-027329,stato,categoria_incoerente,Aperto,APERTO
+SIN-2024-012416,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2024-014241,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2024-012559,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2025-023765,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2025-021468,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2024-011717,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2023-001994,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2026-027200,stato,categoria_incoerente,Respinto,RESPINTO
+SIN-2023-001055,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2023-003483,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2023-008069,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2026-024883,stato,categoria_incoerente,Aperto,aperto
+SIN-2026-024427,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2024-010301,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2024-010960,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2026-026690,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2023-004686,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2024-009260,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2025-019936,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2025-022012,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2024-011328,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2025-017161,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2023-002500,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2023-006490,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2025-022171,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2026-024294,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2024-009401,stato,categoria_incoerente,Senza seguito,Senza seguito 
+SIN-2024-014824,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2023-004822,stato,categoria_incoerente,Respinto,Respinto 
+SIN-2024-009400,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2025-017766,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2026-026744,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2023-003588,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2025-021996,stato,categoria_incoerente,Respinto,RESPINTO
+SIN-2023-008092,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2025-018560,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2025-020164,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2023-007223,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2025-019224,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2026-024656,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2023-006262,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2025-016437,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2026-024506,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2025-018059,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2024-010827,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2024-011523,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2025-019303,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2025-024051,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2023-001059,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2025-021636,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2025-019142,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2025-020817,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2023-000919,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2023-004777,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2026-027835,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2023-006440,stato,categoria_incoerente,Respinto,Respinto 
+SIN-2024-010427,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2025-018996,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2024-008634,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2024-009879,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2025-020377,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2025-018130,stato,categoria_incoerente,Liquidato,liquidato
+SIN-2023-000325,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2023-001773,stato,categoria_incoerente,Liquidato,LIQUIDATO
+SIN-2023-002495,stato,categoria_incoerente,Liquidato,Liquidato 
+SIN-2024-008757,importo_liquidato,importo_negativo,1790.52,-1790.52
+SIN-2024-016025,importo_liquidato,importo_negativo,3706.51,-3706.51
+SIN-2023-003049,importo_liquidato,importo_negativo,530.11,-530.11
+SIN-2023-004321,importo_liquidato,importo_negativo,2366.89,-2366.89
+SIN-2026-027279,importo_liquidato,importo_negativo,2083.08,-2083.08
+SIN-2024-012128,importo_liquidato,importo_negativo,1045.04,-1045.04
+SIN-2024-013529,importo_liquidato,importo_negativo,13894.12,-13894.12
+SIN-2024-013314,importo_liquidato,importo_negativo,769.42,-769.42
+SIN-2025-023178,importo_liquidato,importo_negativo,1940.81,-1940.81
+SIN-2023-003021,importo_liquidato,importo_negativo,3669.06,-3669.06
+SIN-2023-000583,importo_liquidato,importo_negativo,1167.92,-1167.92
+SIN-2023-005823,importo_liquidato,importo_negativo,1296.83,-1296.83
+SIN-2023-003088,importo_liquidato,importo_negativo,5416.53,-5416.53
+SIN-2023-007225,importo_liquidato,importo_negativo,609.58,-609.58
+SIN-2023-000424,importo_liquidato,importo_negativo,4014.74,-4014.74
+SIN-2024-012943,importo_liquidato,importo_negativo,1093.77,-1093.77
+SIN-2024-009843,importo_liquidato,importo_negativo,1141.39,-1141.39
+SIN-2025-016974,importo_liquidato,importo_negativo,1831.71,-1831.71
+SIN-2025-023267,importo_liquidato,importo_negativo,4265.21,-4265.21
+SIN-2024-008675,importo_liquidato,importo_negativo,11288.88,-11288.88
+SIN-2024-009168,importo_liquidato,importo_negativo,1039.62,-1039.62
+SIN-2025-016735,importo_liquidato,importo_negativo,2658.8,-2658.8
+SIN-2026-025107,importo_liquidato,importo_negativo,19192.45,-19192.45
+SIN-2024-011766,importo_liquidato,importo_negativo,1467.23,-1467.23
+SIN-2025-016423,importo_liquidato,importo_negativo,1724.54,-1724.54
+SIN-2025-023655,importo_liquidato,importo_negativo,2796.36,-2796.36
+SIN-2024-009644,importo_liquidato,importo_negativo,767.41,-767.41
+SIN-2024-013312,importo_liquidato,importo_negativo,2512.59,-2512.59
+SIN-2023-003104,importo_liquidato,importo_negativo,1784.59,-1784.59
+SIN-2023-003700,importo_liquidato,importo_negativo,2672.9,-2672.9
+SIN-2025-022237,importo_liquidato,importo_negativo,4092.94,-4092.94
+SIN-2026-026950,importo_liquidato,importo_negativo,2543.56,-2543.56
+SIN-2024-008924,importo_liquidato,importo_negativo,2756.8,-2756.8
+SIN-2025-017049,importo_liquidato,importo_negativo,2436.94,-2436.94
+SIN-2023-002446,importo_liquidato,importo_negativo,471.56,-471.56
+SIN-2023-007636,importo_liquidato,importo_negativo,5001.0,-5001.0
+SIN-2024-011811,importo_liquidato,importo_negativo,260.34,-260.34
+SIN-2023-004682,importo_liquidato,importo_negativo,2123.24,-2123.24
+SIN-2024-012478,importo_liquidato,importo_negativo,369.93,-369.93
+SIN-2025-021092,importo_liquidato,importo_negativo,474.25,-474.25
+SIN-2024-010650,importo_liquidato,importo_negativo,601.02,-601.02
+SIN-2024-012166,importo_liquidato,importo_negativo,3338.33,-3338.33
+SIN-2024-012017,importo_liquidato,importo_negativo,37226.8,-37226.8
+SIN-2023-008147,importo_liquidato,importo_negativo,1195.3,-1195.3
+SIN-2023-005245,importo_liquidato,importo_negativo,632.25,-632.25
+SIN-2023-003463,importo_liquidato,importo_negativo,474.25,-474.25
+SIN-2023-003837,importo_liquidato,importo_negativo,2066.05,-2066.05
+SIN-2023-004020,importo_liquidato,importo_negativo,1708.85,-1708.85
+SIN-2024-011130,importo_liquidato,importo_negativo,1167.71,-1167.71
+SIN-2025-020203,importo_liquidato,importo_negativo,1434.15,-1434.15
+SIN-2023-008257,importo_liquidato,importo_negativo,1111.32,-1111.32
+SIN-2026-026586,importo_liquidato,importo_negativo,1642.97,-1642.97
+SIN-2025-023128,importo_liquidato,importo_negativo,9126.6,-9126.6
+SIN-2025-019061,importo_liquidato,importo_negativo,4201.94,-4201.94
+SIN-2023-007725,importo_liquidato,importo_negativo,2175.58,-2175.58
+SIN-2024-011247,importo_liquidato,importo_negativo,2379.77,-2379.77
+SIN-2026-026284,importo_riservato,valore_fuori_scala,811.54,81154.0
+SIN-2026-025862,importo_riservato,valore_fuori_scala,382.42,38242.0
+SIN-2023-007928,importo_riservato,valore_fuori_scala,5049.06,504906.0
+SIN-2025-021003,importo_riservato,valore_fuori_scala,821.76,82176.0
+SIN-2024-009548,importo_riservato,valore_fuori_scala,7334.89,733489.0
+SIN-2023-002611,importo_riservato,valore_fuori_scala,2500.36,250036.0
+SIN-2025-018993,importo_riservato,valore_fuori_scala,17296.64,1729664.0
+SIN-2023-002815,importo_riservato,valore_fuori_scala,2209.87,220987.0
+SIN-2023-005230,importo_riservato,valore_fuori_scala,389.27,38927.0
+SIN-2023-007141,importo_riservato,valore_fuori_scala,1405.07,140507.0
+SIN-2024-011544,importo_riservato,valore_fuori_scala,2099.16,209916.0
+SIN-2024-009431,importo_riservato,valore_fuori_scala,1724.62,172462.0
+SIN-2025-022369,importo_riservato,valore_fuori_scala,5258.57,525857.0
+SIN-2025-018759,importo_riservato,valore_fuori_scala,6483.78,648378.0
+SIN-2025-020879,importo_riservato,valore_fuori_scala,446.36,44636.0
+SIN-2026-024420,importo_riservato,valore_fuori_scala,301.98,30198.0
+SIN-2023-002793,importo_riservato,valore_fuori_scala,873.29,87329.0
+SIN-2026-027311,importo_riservato,valore_fuori_scala,865.86,86586.0
+SIN-2025-023901,importo_riservato,valore_fuori_scala,2563.87,256387.0
+SIN-2024-009767,importo_riservato,valore_fuori_scala,608.15,60815.0
+SIN-2023-007710,importo_riservato,valore_fuori_scala,759.74,75974.0
+SIN-2026-027756,importo_riservato,valore_fuori_scala,16148.1,1614810.0
+SIN-2023-000373,importo_riservato,valore_fuori_scala,2687.46,268746.0
+SIN-2025-021976,importo_riservato,valore_fuori_scala,4586.72,458672.0
+SIN-2024-009676,importo_riservato,valore_fuori_scala,2019.61,201961.0
+SIN-2024-012393,importo_riservato,valore_fuori_scala,381.54,38154.0
+SIN-2025-016268,importo_riservato,valore_fuori_scala,361.07,36107.0
+SIN-2026-027811,importo_riservato,valore_fuori_scala,2806.63,280663.0
+SIN-2025-020400,importo_riservato,valore_fuori_scala,854.25,85425.0
+SIN-2025-018407,importo_riservato,valore_fuori_scala,5984.51,598451.0
+SIN-2023-004640,importo_riservato,valore_fuori_scala,1662.75,166275.0
+SIN-2025-022069,importo_riservato,valore_fuori_scala,2434.39,243439.0
+SIN-2024-013159,importo_riservato,valore_fuori_scala,1181.42,118142.0
+SIN-2025-022700,importo_riservato,valore_fuori_scala,5005.05,500505.0
+SIN-2025-023760,importo_riservato,valore_fuori_scala,7076.17,707617.0
+SIN-2025-021650,importo_riservato,valore_fuori_scala,991.8,99180.0
+SIN-2023-007108,importo_riservato,valore_fuori_scala,1371.22,137122.0
+SIN-2023-005232,importo_riservato,valore_fuori_scala,2099.15,209915.0
+SIN-2023-004119,importo_riservato,valore_fuori_scala,5243.66,524366.0
+SIN-2026-024595,importo_riservato,valore_fuori_scala,2062.51,206251.0
+SIN-2025-021178,importo_riservato,valore_fuori_scala,81949.91,8194991.0
+SIN-2026-025929,importo_riservato,valore_fuori_scala,2700.2,270020.0
+SIN-2025-023212,importo_riservato,valore_fuori_scala,1217.37,121737.0
+SIN-2026-025036,importo_riservato,valore_fuori_scala,622.25,62225.0
+SIN-2023-005677,importo_riservato,valore_fuori_scala,2586.49,258649.0
+SIN-2026-026518,importo_riservato,valore_fuori_scala,578.61,57861.0
+SIN-2025-023151,importo_riservato,valore_fuori_scala,1944.35,194435.0
+SIN-2024-010325,importo_riservato,valore_fuori_scala,568.95,56895.0
+SIN-2025-023233,importo_riservato,valore_fuori_scala,9037.99,903799.0
+SIN-2026-026754,importo_riservato,valore_fuori_scala,4625.86,462586.0
+SIN-2025-018086,importo_riservato,valore_fuori_scala,5799.44,579944.0
+SIN-2025-017822,importo_riservato,valore_fuori_scala,2734.66,273466.0
+SIN-2023-005808,importo_riservato,valore_fuori_scala,967.64,96764.0
+SIN-2024-010983,importo_riservato,valore_fuori_scala,468.54,46854.0
+SIN-2025-021659,importo_riservato,valore_fuori_scala,1971.53,197153.0
+SIN-2025-022760,importo_riservato,valore_fuori_scala,362.41,36241.0
+SIN-2025-019877,importo_liquidato,formato_numerico,2207.95,"2.207,95"
+SIN-2026-026660,importo_liquidato,formato_numerico,396.2,"396,20"
+SIN-2026-025738,importo_liquidato,formato_numerico,519.77,"519,77"
+SIN-2026-026216,importo_liquidato,formato_numerico,2989.63,"2.989,63"
+SIN-2024-010130,importo_liquidato,formato_numerico,8241.76,"8.241,76"
+SIN-2025-017550,importo_liquidato,formato_numerico,414.88,"414,88"
+SIN-2025-021023,importo_liquidato,formato_numerico,14663.61,"14.663,61"
+SIN-2025-022598,importo_liquidato,formato_numerico,12072.06,"12.072,06"
+SIN-2024-014080,importo_liquidato,formato_numerico,16652.84,"16.652,84"
+SIN-2024-015804,importo_liquidato,formato_numerico,1333.74,"1.333,74"
+SIN-2025-017408,importo_liquidato,formato_numerico,4455.99,"4.455,99"
+SIN-2025-023563,importo_liquidato,formato_numerico,377.44,"377,44"
+SIN-2024-010948,importo_liquidato,formato_numerico,3087.21,"3.087,21"
+SIN-2025-019816,importo_liquidato,formato_numerico,2928.52,"2.928,52"
+SIN-2025-016554,importo_liquidato,formato_numerico,544.32,"544,32"
+SIN-2025-022006,importo_liquidato,formato_numerico,1472.06,"1.472,06"
+SIN-2023-000095,importo_liquidato,formato_numerico,582.62,"582,62"
+SIN-2025-021045,importo_liquidato,formato_numerico,3458.96,"3.458,96"
+SIN-2024-010951,importo_liquidato,formato_numerico,672.43,"672,43"
+SIN-2026-026545,importo_liquidato,formato_numerico,1128.29,"1.128,29"
+SIN-2025-017536,importo_liquidato,formato_numerico,14972.9,"14.972,90"
+SIN-2024-011786,importo_liquidato,formato_numerico,1954.47,"1.954,47"
+SIN-2023-003822,importo_liquidato,formato_numerico,7114.85,"7.114,85"
+SIN-2026-025649,importo_liquidato,formato_numerico,2131.45,"2.131,45"
+SIN-2023-006826,importo_liquidato,formato_numerico,1633.87,"1.633,87"
+SIN-2023-007667,importo_liquidato,formato_numerico,4275.69,"4.275,69"
+SIN-2025-017237,importo_liquidato,formato_numerico,654.7,"654,70"
+SIN-2025-020445,importo_liquidato,formato_numerico,3451.72,"3.451,72"
+SIN-2026-026077,importo_liquidato,formato_numerico,787.44,"787,44"
+SIN-2025-021384,importo_liquidato,formato_numerico,855.96,"855,96"
+SIN-2025-022497,importo_liquidato,formato_numerico,3458.15,"3.458,15"
+SIN-2024-015650,importo_liquidato,formato_numerico,865.66,"865,66"
+SIN-2024-010209,importo_liquidato,formato_numerico,1652.0,"1.652,00"
+SIN-2023-004462,importo_liquidato,formato_numerico,42168.09,"42.168,09"
+SIN-2023-004426,importo_liquidato,formato_numerico,896.04,"896,04"
+SIN-2024-014293,importo_liquidato,formato_numerico,2030.38,"2.030,38"
+SIN-2024-012732,importo_liquidato,formato_numerico,1242.83,"1.242,83"
+SIN-2023-000023,importo_liquidato,formato_numerico,45550.85,"45.550,85"
+SIN-2024-013513,importo_liquidato,formato_numerico,3242.51,"3.242,51"
+SIN-2023-000164,importo_liquidato,formato_numerico,2536.05,"2.536,05"
+SIN-2024-013568,importo_liquidato,formato_numerico,4995.29,"4.995,29"
+SIN-2025-021293,importo_liquidato,formato_numerico,2188.33,"2.188,33"
+SIN-2023-004660,importo_liquidato,formato_numerico,8089.12,"8.089,12"
+SIN-2024-011966,importo_liquidato,formato_numerico,875.61,"875,61"
+SIN-2023-003177,importo_liquidato,formato_numerico,2691.96,"2.691,96"
+SIN-2026-024368,importo_liquidato,formato_numerico,3071.22,"3.071,22"
+SIN-2026-025828,importo_liquidato,formato_numerico,2708.95,"2.708,95"
+SIN-2026-024263,importo_liquidato,formato_numerico,6742.36,"6.742,36"
+SIN-2023-008006,importo_liquidato,formato_numerico,1493.64,"1.493,64"
+SIN-2025-016576,importo_liquidato,formato_numerico,8573.57,"8.573,57"
+SIN-2025-022054,importo_liquidato,formato_numerico,14723.27,"14.723,27"
+SIN-2026-026292,importo_liquidato,formato_numerico,2526.31,"2.526,31"
+SIN-2023-006534,importo_liquidato,formato_numerico,1214.32,"1.214,32"
+SIN-2025-017541,importo_liquidato,formato_numerico,2104.5,"2.104,50"
+SIN-2023-000554,importo_liquidato,formato_numerico,3085.95,"3.085,95"
+SIN-2025-018341,importo_liquidato,formato_numerico,3154.17,"3.154,17"
+SIN-2026-025975,importo_liquidato,formato_numerico,1731.06,"1.731,06"
+SIN-2024-015440,importo_liquidato,formato_numerico,1555.68,"1.555,68"
+SIN-2023-003812,importo_liquidato,formato_numerico,1454.59,"1.454,59"
+SIN-2026-027401,importo_liquidato,formato_numerico,1184.82,"1.184,82"
+SIN-2023-002321,importo_liquidato,formato_numerico,4322.85,"4.322,85"
+SIN-2024-012240,importo_liquidato,formato_numerico,6347.31,"6.347,31"
+SIN-2024-015318,importo_liquidato,formato_numerico,3675.5,"3.675,50"
+SIN-2025-018446,importo_liquidato,formato_numerico,1647.39,"1.647,39"
+SIN-2024-014577,importo_liquidato,formato_numerico,2377.19,"2.377,19"
+SIN-2025-017419,importo_liquidato,formato_numerico,1915.83,"1.915,83"
+SIN-2024-013786,importo_liquidato,formato_numerico,529.17,"529,17"
+SIN-2026-025697,importo_liquidato,formato_numerico,2953.03,"2.953,03"
+SIN-2023-005721,importo_liquidato,formato_numerico,475.42,"475,42"
+SIN-2025-021776,importo_liquidato,formato_numerico,728.97,"728,97"
+SIN-2024-008866,importo_liquidato,formato_numerico,466.38,"466,38"
+SIN-2024-015024,importo_liquidato,formato_numerico,6172.4,"6.172,40"
+SIN-2023-000993,importo_liquidato,formato_numerico,11331.52,"11.331,52"
+SIN-2025-017175,importo_liquidato,formato_numerico,2592.21,"2.592,21"
+SIN-2023-002418,importo_liquidato,formato_numerico,767.45,"767,45"
+SIN-2025-019946,importo_liquidato,formato_numerico,8900.72,"8.900,72"
+SIN-2024-013579,importo_liquidato,formato_numerico,2391.54,"2.391,54"
+SIN-2025-018787,importo_liquidato,formato_numerico,1221.17,"1.221,17"
+SIN-2026-024609,importo_liquidato,formato_numerico,690.5,"690,50"
+SIN-2025-018760,importo_liquidato,formato_numerico,1751.57,"1.751,57"
+SIN-2023-000186,importo_liquidato,formato_numerico,7422.26,"7.422,26"
+SIN-2025-016753,importo_liquidato,formato_numerico,1735.53,"1.735,53"
+SIN-2024-013466,importo_liquidato,formato_numerico,273.86,"273,86"
+SIN-2023-007388,importo_liquidato,formato_numerico,515.14,"515,14"
+SIN-2025-021748,importo_liquidato,formato_numerico,323.92,"323,92"
+SIN-2023-001193,importo_liquidato,formato_numerico,2404.32,"2.404,32"
+SIN-2025-019858,importo_liquidato,formato_numerico,209.18,"209,18"
+SIN-2023-006161,importo_liquidato,formato_numerico,2455.1,"2.455,10"
+SIN-2024-015905,importo_liquidato,formato_numerico,1348.77,"1.348,77"
+SIN-2023-005272,importo_liquidato,formato_numerico,2047.81,"2.047,81"
+SIN-2024-011574,importo_liquidato,formato_numerico,498.24,"498,24"
+SIN-2026-025517,importo_liquidato,formato_numerico,1584.76,"1.584,76"
+SIN-2025-020939,importo_liquidato,formato_numerico,5374.42,"5.374,42"
+SIN-2024-009614,importo_liquidato,formato_numerico,1708.46,"1.708,46"
+SIN-2024-010906,importo_liquidato,formato_numerico,1186.79,"1.186,79"
+SIN-2026-026863,importo_liquidato,formato_numerico,477.69,"477,69"
+SIN-2025-020920,importo_liquidato,formato_numerico,1681.23,"1.681,23"
+SIN-2024-009814,importo_liquidato,formato_numerico,524.87,"524,87"
+SIN-2025-021109,importo_liquidato,formato_numerico,688.65,"688,65"
+SIN-2025-016274,importo_liquidato,formato_numerico,6977.78,"6.977,78"
+SIN-2026-026653,importo_liquidato,formato_numerico,896.17,"896,17"
+SIN-2025-022101,importo_liquidato,formato_numerico,5638.95,"5.638,95"
+SIN-2026-025938,importo_liquidato,formato_numerico,1684.73,"1.684,73"
+SIN-2024-015531,importo_liquidato,formato_numerico,4612.0,"4.612,00"
+SIN-2025-017074,importo_liquidato,formato_numerico,9447.89,"9.447,89"
+SIN-2024-013855,importo_liquidato,formato_numerico,1760.95,"1.760,95"
+SIN-2025-021329,importo_liquidato,formato_numerico,8823.07,"8.823,07"
+SIN-2026-025746,importo_liquidato,formato_numerico,4544.46,"4.544,46"
+SIN-2023-006500,importo_liquidato,formato_numerico,682.69,"682,69"
+SIN-2025-016454,importo_liquidato,formato_numerico,73196.22,"73.196,22"
+SIN-2025-023239,importo_liquidato,formato_numerico,2166.77,"2.166,77"
+SIN-2023-008229,importo_liquidato,formato_numerico,2711.03,"2.711,03"
+SIN-2026-024875,importo_liquidato,formato_numerico,2137.74,"2.137,74"
+SIN-2023-004855,importo_liquidato,formato_numerico,4376.58,"4.376,58"
+SIN-2026-024656,importo_liquidato,formato_numerico,1094.29,"1.094,29"
+SIN-2026-026078,importo_liquidato,formato_numerico,11189.6,"11.189,60"
+SIN-2023-002056,importo_liquidato,formato_numerico,1952.95,"1.952,95"
+SIN-2025-022963,importo_liquidato,formato_numerico,1890.43,"1.890,43"
+SIN-2024-015420,importo_liquidato,formato_numerico,14314.46,"14.314,46"
+SIN-2023-001585,importo_liquidato,formato_numerico,239.28,"239,28"
+SIN-2023-005658,importo_liquidato,formato_numerico,9531.52,"9.531,52"
+SIN-2023-002733,importo_liquidato,formato_numerico,2781.07,"2.781,07"
+SIN-2024-014199,importo_liquidato,formato_numerico,2111.63,"2.111,63"
+SIN-2024-012129,importo_liquidato,formato_numerico,10431.79,"10.431,79"
+SIN-2024-009373,importo_liquidato,formato_numerico,2689.91,"2.689,91"
+SIN-2025-018363,importo_liquidato,formato_numerico,5256.32,"5.256,32"
+SIN-2024-015885,importo_liquidato,formato_numerico,762.63,"762,63"
+SIN-2026-024243,importo_liquidato,formato_numerico,7253.22,"7.253,22"
+SIN-2023-004634,importo_liquidato,formato_numerico,4223.75,"4.223,75"
+SIN-2026-026986,importo_liquidato,formato_numerico,744.24,"744,24"
+SIN-2023-004448,importo_liquidato,formato_numerico,1048.49,"1.048,49"
+SIN-2024-009705,importo_liquidato,formato_numerico,5820.78,"5.820,78"
+SIN-2024-012455,importo_liquidato,formato_numerico,3466.79,"3.466,79"
+SIN-2025-022455,importo_liquidato,formato_numerico,3492.84,"3.492,84"
+SIN-2024-009412,importo_liquidato,formato_numerico,1484.2,"1.484,20"
+SIN-2023-002465,importo_liquidato,formato_numerico,1306.77,"1.306,77"
+SIN-2023-005255,importo_liquidato,formato_numerico,1711.19,"1.711,19"
+SIN-2024-008546,importo_liquidato,formato_numerico,1457.39,"1.457,39"
+SIN-2025-018543,importo_liquidato,formato_numerico,3787.93,"3.787,93"
+SIN-2023-004155,importo_liquidato,formato_numerico,1163.17,"1.163,17"
+SIN-2026-027260,importo_liquidato,formato_numerico,590.03,"590,03"
+SIN-2023-006828,importo_liquidato,formato_numerico,1384.97,"1.384,97"
+SIN-2025-022602,importo_liquidato,formato_numerico,4808.08,"4.808,08"
+SIN-2025-022756,importo_liquidato,formato_numerico,7787.79,"7.787,79"
+SIN-2024-012998,importo_liquidato,formato_numerico,4431.55,"4.431,55"
+SIN-2024-010396,importo_liquidato,formato_numerico,853.85,"853,85"
+SIN-2023-000408,importo_liquidato,formato_numerico,16845.61,"16.845,61"
+SIN-2023-007139,importo_liquidato,formato_numerico,5071.81,"5.071,81"
+SIN-2023-008403,importo_liquidato,formato_numerico,471.0,"471,00"
+SIN-2024-012858,importo_liquidato,formato_numerico,3029.26,"3.029,26"
+SIN-2025-016902,importo_liquidato,formato_numerico,3112.07,"3.112,07"
+SIN-2025-023837,importo_liquidato,formato_numerico,3980.29,"3.980,29"
+SIN-2026-027479,importo_liquidato,formato_numerico,1135.11,"1.135,11"
+SIN-2023-001341,importo_liquidato,formato_numerico,3188.57,"3.188,57"
+SIN-2025-017802,importo_liquidato,formato_numerico,1458.96,"1.458,96"
+SIN-2023-002024,importo_liquidato,formato_numerico,959.46,"959,46"
+SIN-2024-012761,importo_liquidato,formato_numerico,1841.61,"1.841,61"
+SIN-2023-004032,importo_liquidato,formato_numerico,3281.59,"3.281,59"
+SIN-2025-018620,importo_liquidato,formato_numerico,90902.96,"90.902,96"
+SIN-2024-011366,importo_liquidato,formato_numerico,493.59,"493,59"
+SIN-2025-018574,importo_liquidato,formato_numerico,8098.68,"8.098,68"
+SIN-2023-007514,importo_liquidato,formato_numerico,13067.42,"13.067,42"
+SIN-2025-017058,importo_liquidato,formato_numerico,5512.96,"5.512,96"
+SIN-2024-013876,importo_liquidato,formato_numerico,1742.28,"1.742,28"
+SIN-2023-008380,importo_liquidato,formato_numerico,2464.3,"2.464,30"
+SIN-2023-000514,importo_liquidato,formato_numerico,620.4,"620,40"
+SIN-2023-003233,importo_liquidato,formato_numerico,348.44,"348,44"
+SIN-2026-025675,importo_liquidato,formato_numerico,1724.22,"1.724,22"
+SIN-2023-005556,importo_riservato,valore_mancante,3341.05,
+SIN-2025-022514,importo_riservato,valore_mancante,1050.64,
+SIN-2025-019823,importo_riservato,valore_mancante,3182.04,
+SIN-2024-015889,importo_riservato,valore_mancante,6510.97,
+SIN-2025-019216,importo_riservato,valore_mancante,3341.09,
+SIN-2023-000129,importo_riservato,valore_mancante,6234.28,
+SIN-2026-024531,importo_riservato,valore_mancante,1763.84,
+SIN-2026-025212,importo_riservato,valore_mancante,936.94,
+SIN-2024-010337,importo_riservato,valore_mancante,2697.23,
+SIN-2023-006693,importo_riservato,valore_mancante,3305.52,
+SIN-2024-012500,importo_riservato,valore_mancante,9159.59,
+SIN-2023-000751,importo_riservato,valore_mancante,1654.62,
+SIN-2025-024106,importo_riservato,valore_mancante,1231.11,
+SIN-2023-002006,importo_riservato,valore_mancante,3120.42,
+SIN-2023-001484,importo_riservato,valore_mancante,1747.27,
+SIN-2024-010694,importo_riservato,valore_mancante,1477.77,
+SIN-2025-018391,importo_riservato,valore_mancante,2794.12,
+SIN-2025-022104,importo_riservato,valore_mancante,1306.75,
+SIN-2023-002536,importo_riservato,valore_mancante,2782.57,
+SIN-2023-004514,importo_riservato,valore_mancante,766.45,
+SIN-2024-012009,importo_riservato,valore_mancante,8379.12,
+SIN-2025-022068,importo_riservato,valore_mancante,929.51,
+SIN-2024-012493,importo_riservato,valore_mancante,1842.99,
+SIN-2024-010286,importo_riservato,valore_mancante,2585.55,
+SIN-2024-009433,importo_riservato,valore_mancante,1627.51,
+SIN-2025-020972,importo_riservato,valore_mancante,1695.76,
+SIN-2025-020147,importo_riservato,valore_mancante,2132.48,
+SIN-2025-018079,importo_riservato,valore_mancante,5950.77,
+SIN-2023-003582,importo_riservato,valore_mancante,6193.94,
+SIN-2023-005088,importo_riservato,valore_mancante,1904.74,
+SIN-2023-001300,importo_riservato,valore_mancante,553.08,
+SIN-2023-008240,importo_riservato,valore_mancante,3988.42,
+SIN-2024-010527,importo_riservato,valore_mancante,1946.55,
+SIN-2023-001903,importo_riservato,valore_mancante,652.07,
+SIN-2024-010504,importo_riservato,valore_mancante,502.62,
+SIN-2023-004976,importo_riservato,valore_mancante,4536.0,
+SIN-2025-016272,importo_riservato,valore_mancante,490.35,
+SIN-2023-007215,importo_riservato,valore_mancante,548.55,
+SIN-2025-021493,importo_riservato,valore_mancante,3818.68,
+SIN-2024-009584,importo_riservato,valore_mancante,1669.03,
+SIN-2024-010293,importo_riservato,valore_mancante,462.24,
+SIN-2023-000685,importo_riservato,valore_mancante,6919.2,
+SIN-2024-011636,importo_riservato,valore_mancante,2755.67,
+SIN-2026-025449,importo_riservato,valore_mancante,3359.14,
+SIN-2025-018949,importo_riservato,valore_mancante,3140.21,
+SIN-2025-018282,importo_riservato,valore_mancante,3995.53,
+SIN-2025-020278,importo_riservato,valore_mancante,2409.84,
+SIN-2023-006196,importo_riservato,valore_mancante,6028.93,
+SIN-2023-000542,importo_riservato,valore_mancante,9204.07,
+SIN-2026-027665,importo_riservato,valore_mancante,1239.88,
+SIN-2024-013949,importo_riservato,valore_mancante,810.97,
+SIN-2026-026651,importo_riservato,valore_mancante,525.57,
+SIN-2025-017418,importo_riservato,valore_mancante,559.06,
+SIN-2023-003661,importo_riservato,valore_mancante,887.18,
+SIN-2025-023815,importo_riservato,valore_mancante,1144.63,
+SIN-2023-007376,importo_riservato,valore_mancante,1310.82,
+SIN-2024-013564,importo_riservato,valore_mancante,2103.49,
+SIN-2023-005186,importo_riservato,valore_mancante,760.43,
+SIN-2023-007453,importo_riservato,valore_mancante,2652.26,
+SIN-2025-023473,importo_riservato,valore_mancante,571.65,
+SIN-2025-017120,importo_riservato,valore_mancante,1229.98,
+SIN-2023-003500,importo_riservato,valore_mancante,1199.13,
+SIN-2023-001064,importo_riservato,valore_mancante,6024.33,
+SIN-2024-014497,importo_riservato,valore_mancante,8133.2,
+SIN-2025-017308,importo_riservato,valore_mancante,1212.14,
+SIN-2024-013854,importo_riservato,valore_mancante,9895.12,
+SIN-2023-000811,importo_riservato,valore_mancante,1761.57,
+SIN-2025-022201,importo_riservato,valore_mancante,1816.27,
+SIN-2026-028068,importo_riservato,valore_mancante,1019.83,
+SIN-2024-011973,importo_riservato,valore_mancante,1223.1,
+SIN-2026-027977,importo_riservato,valore_mancante,382.61,
+SIN-2023-001835,importo_riservato,valore_mancante,2059.2,
+SIN-2024-014432,importo_riservato,valore_mancante,6805.31,
+SIN-2023-007045,importo_riservato,valore_mancante,451.1,
+SIN-2025-019781,importo_riservato,valore_mancante,2708.01,
+SIN-2024-013620,importo_riservato,valore_mancante,2837.94,
+SIN-2024-015156,importo_riservato,valore_mancante,957.83,
+SIN-2026-025739,importo_riservato,valore_mancante,3249.71,
+SIN-2025-021030,importo_riservato,valore_mancante,1382.15,
+SIN-2023-006283,importo_riservato,valore_mancante,1913.39,
+SIN-2023-006320,importo_riservato,valore_mancante,854.41,
+SIN-2024-009667,importo_riservato,valore_mancante,2249.21,
+SIN-2023-003190,importo_riservato,valore_mancante,861.3,
+SIN-2026-025045,importo_riservato,valore_mancante,2246.3,
+SIN-2023-005152,importo_riservato,valore_mancante,4354.87,
+SIN-2024-015060,importo_riservato,valore_mancante,344.97,
+SIN-2025-023110,importo_riservato,valore_mancante,732.5,
+SIN-2024-012903,importo_riservato,valore_mancante,4101.07,
+SIN-2026-026891,importo_riservato,valore_mancante,3210.81,
+SIN-2024-010768,importo_riservato,valore_mancante,1674.91,
+SIN-2025-017794,importo_riservato,valore_mancante,458.64,
+SIN-2026-027399,importo_riservato,valore_mancante,737.57,
+SIN-2026-027675,importo_riservato,valore_mancante,6601.25,
+SIN-2025-019061,importo_riservato,valore_mancante,4509.74,
+SIN-2023-002258,importo_riservato,valore_mancante,1740.09,
+SIN-2023-002083,importo_riservato,valore_mancante,2496.47,
+SIN-2025-018340,importo_riservato,valore_mancante,6535.3,
+SIN-2023-001908,importo_riservato,valore_mancante,1055.8,
+SIN-2024-011321,importo_riservato,valore_mancante,2461.71,
+SIN-2024-015593,importo_riservato,valore_mancante,2105.1,
+SIN-2025-021749,importo_riservato,valore_mancante,193.32,
+SIN-2026-026622,importo_riservato,valore_mancante,9044.41,
+SIN-2023-007015,importo_riservato,valore_mancante,1071.46,
+SIN-2023-005823,importo_riservato,valore_mancante,995.14,
+SIN-2025-019070,importo_riservato,valore_mancante,2812.02,
+SIN-2025-023309,importo_riservato,valore_mancante,563.69,
+SIN-2026-027553,importo_riservato,valore_mancante,2637.18,
+SIN-2025-022589,importo_riservato,valore_mancante,1812.7,
+SIN-2024-010815,importo_riservato,valore_mancante,563.45,
+SIN-2025-022785,importo_riservato,valore_mancante,1988.23,
+SIN-2025-019860,importo_riservato,valore_mancante,1524.93,
+SIN-2025-022861,importo_riservato,valore_mancante,2526.33,
+SIN-2023-006940,importo_riservato,valore_mancante,729.81,
+SIN-2023-006592,importo_riservato,valore_mancante,2944.63,
+SIN-2025-019953,importo_riservato,valore_mancante,3767.14,
+SIN-2024-008894,importo_riservato,valore_mancante,864.53,
+SIN-2025-021708,importo_riservato,valore_mancante,5615.53,
+SIN-2025-016424,importo_riservato,valore_mancante,3414.38,
+SIN-2025-021850,importo_riservato,valore_mancante,3412.21,
+SIN-2024-013072,importo_riservato,valore_mancante,7394.56,
+SIN-2025-020141,importo_riservato,valore_mancante,2140.26,
+SIN-2026-026428,importo_riservato,valore_mancante,852.66,
+SIN-2024-013846,importo_riservato,valore_mancante,720.1,
+SIN-2023-002125,importo_riservato,valore_mancante,1046.48,
+SIN-2023-005588,importo_riservato,valore_mancante,1105.23,
+SIN-2023-003282,importo_riservato,valore_mancante,697.99,
+SIN-2026-026246,importo_riservato,valore_mancante,1025.73,
+SIN-2024-012037,importo_riservato,valore_mancante,940.79,
+SIN-2025-017709,importo_riservato,valore_mancante,2081.75,
+SIN-2024-015646,importo_riservato,valore_mancante,1358.37,
+SIN-2024-009639,importo_riservato,valore_mancante,683.75,
+SIN-2025-023773,importo_riservato,valore_mancante,548.11,
+SIN-2026-026641,importo_riservato,valore_mancante,2196.59,
+SIN-2024-012993,importo_riservato,valore_mancante,2985.83,
+SIN-2026-027764,importo_riservato,valore_mancante,2053.7,
+SIN-2026-026421,importo_riservato,valore_mancante,5144.35,
+SIN-2025-016986,importo_riservato,valore_mancante,1527.88,
+SIN-2024-010244,importo_riservato,valore_mancante,2092.76,
+SIN-2024-010230,importo_riservato,valore_mancante,1609.98,
+SIN-2025-021785,importo_riservato,valore_mancante,4185.64,
+SIN-2026-026801,importo_riservato,valore_mancante,921.09,
+SIN-2025-017335,importo_riservato,valore_mancante,569.07,
+SIN-2024-008560,importo_riservato,valore_mancante,707.89,
+SIN-2024-009490,importo_riservato,valore_mancante,317.95,
+SIN-2025-021690,importo_riservato,valore_mancante,2522.72,
+SIN-2025-022735,importo_riservato,valore_mancante,4223.39,
+SIN-2024-008957,importo_riservato,valore_mancante,2878.35,
+SIN-2026-027554,importo_riservato,valore_mancante,849.75,
+SIN-2025-020786,importo_riservato,valore_mancante,2884.89,
+SIN-2026-028032,importo_riservato,valore_mancante,1108.54,
+SIN-2023-000805,importo_riservato,valore_mancante,517.25,
+SIN-2023-002993,importo_riservato,valore_mancante,2947.75,
+SIN-2024-015205,importo_riservato,valore_mancante,549.68,
+SIN-2024-009576,importo_riservato,valore_mancante,1013.03,
+SIN-2026-027071,importo_riservato,valore_mancante,2990.77,
+SIN-2025-023484,importo_riservato,valore_mancante,2271.48,
+SIN-2025-019590,importo_riservato,valore_mancante,29885.43,
+SIN-2025-022554,importo_riservato,valore_mancante,4443.06,
+SIN-2026-027936,importo_riservato,valore_mancante,2329.82,
+SIN-2024-014300,importo_riservato,valore_mancante,1891.34,
+SIN-2024-011675,importo_riservato,valore_mancante,2801.38,
+SIN-2024-013936,importo_riservato,valore_mancante,9797.3,
+SIN-2025-020010,importo_riservato,valore_mancante,4600.14,
+SIN-2023-002715,importo_riservato,valore_mancante,2568.32,
+SIN-2025-023054,importo_riservato,valore_mancante,2009.23,
+SIN-2025-020705,importo_riservato,valore_mancante,1061.33,
+SIN-2025-022119,importo_riservato,valore_mancante,3608.63,
+SIN-2024-015041,importo_riservato,valore_mancante,824.69,
+SIN-2024-013318,importo_riservato,valore_mancante,3408.8,
+SIN-2023-001660,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-000902,canale_denuncia,valore_mancante,Agenzia,
+SIN-2024-013281,canale_denuncia,valore_mancante,Agenzia,
+SIN-2026-027251,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-001508,canale_denuncia,valore_mancante,Agenzia,
+SIN-2024-013468,canale_denuncia,valore_mancante,Call center,
+SIN-2025-022357,canale_denuncia,valore_mancante,Call center,
+SIN-2023-001977,canale_denuncia,valore_mancante,App,
+SIN-2025-020295,canale_denuncia,valore_mancante,App,
+SIN-2026-026276,canale_denuncia,valore_mancante,Call center,
+SIN-2023-002622,canale_denuncia,valore_mancante,Call center,
+SIN-2024-010465,canale_denuncia,valore_mancante,Agenzia,
+SIN-2026-024802,canale_denuncia,valore_mancante,Agenzia,
+SIN-2026-025323,canale_denuncia,valore_mancante,Call center,
+SIN-2025-018862,canale_denuncia,valore_mancante,Agenzia,
+SIN-2024-011128,canale_denuncia,valore_mancante,Agenzia,
+SIN-2026-027167,canale_denuncia,valore_mancante,Call center,
+SIN-2023-004638,canale_denuncia,valore_mancante,Email,
+SIN-2023-000959,canale_denuncia,valore_mancante,Agenzia,
+SIN-2026-024296,canale_denuncia,valore_mancante,Call center,
+SIN-2025-024010,canale_denuncia,valore_mancante,App,
+SIN-2025-023750,canale_denuncia,valore_mancante,Call center,
+SIN-2024-008995,canale_denuncia,valore_mancante,Agenzia,
+SIN-2024-013971,canale_denuncia,valore_mancante,Call center,
+SIN-2023-008465,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-007905,canale_denuncia,valore_mancante,Call center,
+SIN-2023-002934,canale_denuncia,valore_mancante,Agenzia,
+SIN-2026-024263,canale_denuncia,valore_mancante,Call center,
+SIN-2025-022332,canale_denuncia,valore_mancante,Agenzia,
+SIN-2024-011438,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-003750,canale_denuncia,valore_mancante,Call center,
+SIN-2025-017229,canale_denuncia,valore_mancante,App,
+SIN-2025-020122,canale_denuncia,valore_mancante,App,
+SIN-2024-008969,canale_denuncia,valore_mancante,App,
+SIN-2026-025410,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-006121,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-019317,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-002455,canale_denuncia,valore_mancante,Call center,
+SIN-2026-026260,canale_denuncia,valore_mancante,App,
+SIN-2026-027086,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-023228,canale_denuncia,valore_mancante,Call center,
+SIN-2023-006676,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-019387,canale_denuncia,valore_mancante,App,
+SIN-2023-001954,canale_denuncia,valore_mancante,Agenzia,
+SIN-2026-025789,canale_denuncia,valore_mancante,Call center,
+SIN-2023-004631,canale_denuncia,valore_mancante,Email,
+SIN-2024-013310,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-004949,canale_denuncia,valore_mancante,Call center,
+SIN-2025-017353,canale_denuncia,valore_mancante,Email,
+SIN-2024-008557,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-002773,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-018174,canale_denuncia,valore_mancante,Agenzia,
+SIN-2024-012137,canale_denuncia,valore_mancante,Email,
+SIN-2026-025359,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-017345,canale_denuncia,valore_mancante,Call center,
+SIN-2025-016568,canale_denuncia,valore_mancante,Call center,
+SIN-2023-000610,canale_denuncia,valore_mancante,Agenzia,
+SIN-2024-008889,canale_denuncia,valore_mancante,Call center,
+SIN-2025-020776,canale_denuncia,valore_mancante,Agenzia,
+SIN-2024-010951,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-023770,canale_denuncia,valore_mancante,App,
+SIN-2023-005167,canale_denuncia,valore_mancante,Call center,
+SIN-2025-022487,canale_denuncia,valore_mancante,Agenzia,
+SIN-2026-027302,canale_denuncia,valore_mancante,Call center,
+SIN-2025-018758,canale_denuncia,valore_mancante,Agenzia,
+SIN-2026-025567,canale_denuncia,valore_mancante,App,
+SIN-2025-022321,canale_denuncia,valore_mancante,Call center,
+SIN-2024-010356,canale_denuncia,valore_mancante,Call center,
+SIN-2024-010084,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-023163,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-020777,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-005239,canale_denuncia,valore_mancante,Call center,
+SIN-2024-010883,canale_denuncia,valore_mancante,Email,
+SIN-2023-006865,canale_denuncia,valore_mancante,Call center,
+SIN-2025-023199,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-003253,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-001867,canale_denuncia,valore_mancante,Call center,
+SIN-2023-007654,canale_denuncia,valore_mancante,App,
+SIN-2025-022286,canale_denuncia,valore_mancante,App,
+SIN-2024-016074,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-000086,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-021563,canale_denuncia,valore_mancante,Call center,
+SIN-2026-026054,canale_denuncia,valore_mancante,App,
+SIN-2025-022079,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-000004,canale_denuncia,valore_mancante,App,
+SIN-2025-023547,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-022463,canale_denuncia,valore_mancante,Call center,
+SIN-2025-018335,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-021331,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-018308,canale_denuncia,valore_mancante,Email,
+SIN-2025-017333,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-007568,canale_denuncia,valore_mancante,Call center,
+SIN-2025-022717,canale_denuncia,valore_mancante,Call center,
+SIN-2025-018760,canale_denuncia,valore_mancante,App,
+SIN-2026-027575,canale_denuncia,valore_mancante,Email,
+SIN-2026-026171,canale_denuncia,valore_mancante,Call center,
+SIN-2025-018809,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-007801,canale_denuncia,valore_mancante,Call center,
+SIN-2024-014273,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-002859,canale_denuncia,valore_mancante,Agenzia,
+SIN-2024-015832,canale_denuncia,valore_mancante,App,
+SIN-2025-022983,canale_denuncia,valore_mancante,App,
+SIN-2025-022895,canale_denuncia,valore_mancante,Call center,
+SIN-2023-006768,canale_denuncia,valore_mancante,App,
+SIN-2025-019470,canale_denuncia,valore_mancante,Call center,
+SIN-2025-021139,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-016452,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-017988,canale_denuncia,valore_mancante,App,
+SIN-2024-016003,canale_denuncia,valore_mancante,App,
+SIN-2025-016763,canale_denuncia,valore_mancante,Agenzia,
+SIN-2026-025656,canale_denuncia,valore_mancante,App,
+SIN-2023-007144,canale_denuncia,valore_mancante,App,
+SIN-2023-007779,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-007656,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-004518,canale_denuncia,valore_mancante,App,
+SIN-2026-027499,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-006073,canale_denuncia,valore_mancante,Call center,
+SIN-2025-019012,canale_denuncia,valore_mancante,App,
+SIN-2023-006644,canale_denuncia,valore_mancante,Call center,
+SIN-2025-016196,canale_denuncia,valore_mancante,App,
+SIN-2023-005960,canale_denuncia,valore_mancante,Call center,
+SIN-2024-010936,canale_denuncia,valore_mancante,Call center,
+SIN-2026-027156,canale_denuncia,valore_mancante,Call center,
+SIN-2025-024022,canale_denuncia,valore_mancante,App,
+SIN-2026-024145,canale_denuncia,valore_mancante,Call center,
+SIN-2025-017608,canale_denuncia,valore_mancante,App,
+SIN-2025-019110,canale_denuncia,valore_mancante,Call center,
+SIN-2023-007813,canale_denuncia,valore_mancante,Call center,
+SIN-2026-025117,canale_denuncia,valore_mancante,Email,
+SIN-2023-006537,canale_denuncia,valore_mancante,Email,
+SIN-2023-005342,canale_denuncia,valore_mancante,Call center,
+SIN-2023-006800,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-019562,canale_denuncia,valore_mancante,App,
+SIN-2023-001790,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-021964,canale_denuncia,valore_mancante,App,
+SIN-2024-012833,canale_denuncia,valore_mancante,Agenzia,
+SIN-2024-014353,canale_denuncia,valore_mancante,Agenzia,
+SIN-2023-002451,canale_denuncia,valore_mancante,Agenzia,
+SIN-2025-016290,canale_denuncia,valore_mancante,Email,
+SIN-2025-020343,canale_denuncia,valore_mancante,Call center,
+SIN-2026-027216,canale_denuncia,valore_mancante,Agenzia,
+SIN-2024-015539,regione,valore_mancante,Veneto,
+SIN-2024-015520,regione,valore_mancante,Puglia,
+SIN-2023-000330,regione,valore_mancante,Marche,
+SIN-2024-015436,regione,valore_mancante,Toscana,
+SIN-2023-006995,regione,valore_mancante,Emilia-Romagna,
+SIN-2023-003345,regione,valore_mancante,Emilia-Romagna,
+SIN-2023-000248,regione,valore_mancante,Lazio,
+SIN-2025-023904,regione,valore_mancante,Campania,
+SIN-2024-012205,regione,valore_mancante,Campania,
+SIN-2024-009203,regione,valore_mancante,Puglia,
+SIN-2024-009307,regione,valore_mancante,Emilia-Romagna,
+SIN-2025-024102,regione,valore_mancante,Emilia-Romagna,
+SIN-2023-007394,regione,valore_mancante,Toscana,
+SIN-2023-002817,regione,valore_mancante,Puglia,
+SIN-2025-023811,regione,valore_mancante,Veneto,
+SIN-2024-014013,regione,valore_mancante,Lazio,
+SIN-2025-021043,regione,valore_mancante,Lombardia,
+SIN-2023-006582,regione,valore_mancante,Lazio,
+SIN-2024-010305,regione,valore_mancante,Veneto,
+SIN-2026-024627,regione,valore_mancante,Lombardia,
+SIN-2025-022216,regione,valore_mancante,Campania,
+SIN-2023-006737,regione,valore_mancante,Calabria,
+SIN-2023-003828,regione,valore_mancante,Veneto,
+SIN-2023-004131,regione,valore_mancante,Lazio,
+SIN-2023-000068,regione,valore_mancante,Lombardia,
+SIN-2024-014982,regione,valore_mancante,Lombardia,
+SIN-2023-001565,regione,valore_mancante,Puglia,
+SIN-2026-026208,regione,valore_mancante,Veneto,
+SIN-2023-002319,regione,valore_mancante,Lombardia,
+SIN-2024-013054,regione,valore_mancante,Toscana,
+SIN-2023-000942,regione,valore_mancante,Campania,
+SIN-2025-018426,regione,valore_mancante,Campania,
+SIN-2023-003354,regione,valore_mancante,Emilia-Romagna,
+SIN-2025-020103,regione,valore_mancante,Toscana,
+SIN-2026-025786,regione,valore_mancante,Campania,
+SIN-2024-015308,regione,valore_mancante,Emilia-Romagna,
+SIN-2023-004673,regione,valore_mancante,Veneto,
+SIN-2024-011808,regione,valore_mancante,Veneto,
+SIN-2024-011228,regione,valore_mancante,Campania,
+SIN-2025-020787,regione,valore_mancante,Emilia-Romagna,
+SIN-2023-004344,regione,valore_mancante,Lombardia,
+SIN-2026-024440,regione,valore_mancante,Campania,
+SIN-2026-028076,regione,valore_mancante,Campania,
+SIN-2025-019428,regione,valore_mancante,Toscana,
+SIN-2024-009045,regione,valore_mancante,Lazio,
+SIN-2025-016179,regione,valore_mancante,Lombardia,
+SIN-2023-008127,regione,valore_mancante,Emilia-Romagna,
+SIN-2026-026835,regione,valore_mancante,Campania,
+SIN-2024-011588,regione,valore_mancante,Campania,
+SIN-2023-006296,regione,valore_mancante,Lazio,
+SIN-2025-018999,regione,valore_mancante,Lazio,
+SIN-2023-001558,regione,valore_mancante,Veneto,
+SIN-2025-017335,regione,valore_mancante,Calabria,
+SIN-2023-003483,regione,valore_mancante,Marche,
+SIN-2025-016712,regione,valore_mancante,Calabria,
+SIN-2024-010390,regione,valore_mancante,Veneto,
+SIN-2024-011428,regione,valore_mancante,Lombardia,
+SIN-2023-008016,regione,valore_mancante,Marche,
+SIN-2024-014581,regione,valore_mancante,Toscana,
+SIN-2023-007155,regione,valore_mancante,Campania,
+SIN-2023-005403,regione,valore_mancante,Lombardia,
+SIN-2025-016247,regione,valore_mancante,Campania,
+SIN-2024-009064,regione,valore_mancante,Veneto,
+SIN-2025-023844,regione,valore_mancante,Lombardia,
+SIN-2025-023564,regione,valore_mancante,Puglia,
+SIN-2024-010508,regione,valore_mancante,Puglia,
+SIN-2025-021272,regione,valore_mancante,Lazio,
+SIN-2024-011927,regione,valore_mancante,Campania,
+SIN-2023-000993,regione,valore_mancante,Campania,
+SIN-2025-022021,regione,valore_mancante,Campania,
+SIN-2025-022462,regione,valore_mancante,Lombardia,
+SIN-2023-004398,regione,valore_mancante,Lombardia,
+SIN-2025-016186,regione,valore_mancante,Lazio,
+SIN-2024-013256,regione,valore_mancante,Campania,
+SIN-2024-011813,regione,valore_mancante,Lombardia,
+SIN-2025-021030,regione,valore_mancante,Lombardia,
+SIN-2025-024107,regione,valore_mancante,Campania,
+SIN-2025-022091,regione,valore_mancante,Campania,
+SIN-2024-011372,regione,valore_mancante,Campania,
+SIN-2024-011145,regione,valore_mancante,Marche,
+SIN-2025-018722,regione,valore_mancante,Veneto,
+SIN-2023-001150,regione,valore_mancante,Veneto,
+SIN-2023-004544,regione,valore_mancante,Veneto,
+SIN-2023-005425,regione,valore_mancante,Toscana,
+SIN-2023-006047,regione,valore_mancante,Emilia-Romagna,
+SIN-2023-004872,importo_liquidato,liquidato_senza_importo,3395.65,
+SIN-2024-012481,importo_liquidato,liquidato_senza_importo,2691.53,
+SIN-2024-009182,importo_liquidato,liquidato_senza_importo,679.08,
+SIN-2025-016632,importo_liquidato,liquidato_senza_importo,1664.9,
+SIN-2023-007431,importo_liquidato,liquidato_senza_importo,1422.03,
+SIN-2025-021500,importo_liquidato,liquidato_senza_importo,636.07,
+SIN-2025-020335,importo_liquidato,liquidato_senza_importo,6420.99,
+SIN-2023-007030,importo_liquidato,liquidato_senza_importo,1152.0,
+SIN-2023-002142,importo_liquidato,liquidato_senza_importo,4253.66,
+SIN-2024-015520,importo_liquidato,liquidato_senza_importo,1397.01,
+SIN-2026-026927,importo_liquidato,liquidato_senza_importo,719.15,
+SIN-2023-005019,importo_liquidato,liquidato_senza_importo,2699.01,
+SIN-2023-007502,importo_liquidato,liquidato_senza_importo,1584.2,
+SIN-2025-016162,importo_liquidato,liquidato_senza_importo,962.74,
+SIN-2025-022631,importo_liquidato,liquidato_senza_importo,1753.95,
+SIN-2024-014806,importo_liquidato,liquidato_senza_importo,10834.05,
+SIN-2026-024203,importo_liquidato,liquidato_senza_importo,3519.65,
+SIN-2024-010133,importo_liquidato,liquidato_senza_importo,825.62,
+SIN-2023-001652,importo_liquidato,liquidato_senza_importo,13242.57,
+SIN-2025-019040,importo_liquidato,liquidato_senza_importo,2076.96,
+SIN-2024-009612,importo_liquidato,liquidato_senza_importo,3451.73,
+SIN-2023-006445,importo_liquidato,liquidato_senza_importo,2579.66,
+SIN-2023-002169,importo_liquidato,liquidato_senza_importo,6903.93,
+SIN-2024-015032,importo_liquidato,liquidato_senza_importo,1364.48,
+SIN-2024-010988,importo_liquidato,liquidato_senza_importo,13780.39,
+SIN-2025-018861,importo_liquidato,liquidato_senza_importo,2347.02,
+SIN-2025-021856,importo_liquidato,liquidato_senza_importo,431.55,
+SIN-2025-020345,importo_liquidato,liquidato_senza_importo,3772.09,
+SIN-2024-015855,importo_liquidato,liquidato_senza_importo,1809.69,
+SIN-2025-019965,importo_liquidato,liquidato_senza_importo,3849.26,
+SIN-2025-022011,importo_liquidato,liquidato_senza_importo,2226.37,
+SIN-2025-023007,importo_liquidato,liquidato_senza_importo,4935.0,
+SIN-2023-005652,importo_liquidato,liquidato_senza_importo,4991.9,
+SIN-2023-001752,importo_liquidato,liquidato_senza_importo,2234.56,
+SIN-2024-011591,importo_liquidato,liquidato_senza_importo,10361.96,
+SIN-2025-019498,importo_liquidato,liquidato_senza_importo,9318.63,
+SIN-2026-025635,importo_liquidato,liquidato_senza_importo,1180.33,
+SIN-2024-013733,importo_liquidato,liquidato_senza_importo,17242.71,
+SIN-2024-012330,importo_liquidato,liquidato_senza_importo,2091.23,
+SIN-2023-001297,importo_liquidato,liquidato_senza_importo,722.85,
+SIN-2025-023695,importo_liquidato,liquidato_senza_importo,1679.26,
+SIN-2024-009360,importo_liquidato,liquidato_senza_importo,2897.96,
+SIN-2023-000186,importo_liquidato,liquidato_senza_importo,"7.422,26",
+SIN-2024-013218,importo_liquidato,liquidato_senza_importo,957.77,
+SIN-2025-016569,importo_liquidato,liquidato_senza_importo,3797.68,
+SIN-2023-001589,importo_liquidato,liquidato_senza_importo,3851.03,
+SIN-2023-001723,importo_liquidato,liquidato_senza_importo,20079.34,
+SIN-2023-006887,importo_liquidato,liquidato_senza_importo,3359.46,
+SIN-2023-003352,importo_liquidato,liquidato_senza_importo,875.76,
+SIN-2024-010003,importo_liquidato,liquidato_senza_importo,769.06,
+SIN-2026-026666,importo_liquidato,liquidato_senza_importo,8664.56,
+SIN-2024-010619,importo_liquidato,liquidato_senza_importo,638.27,
+SIN-2024-009803,importo_liquidato,liquidato_senza_importo,2571.23,
+SIN-2026-025225,importo_liquidato,liquidato_senza_importo,435.88,
+SIN-2023-003830,importo_liquidato,liquidato_senza_importo,2389.48,
+SIN-2023-001127,importo_liquidato,liquidato_senza_importo,5782.07,
+SIN-2024-008995,importo_liquidato,liquidato_senza_importo,7729.41,
+SIN-2023-005118,importo_liquidato,liquidato_senza_importo,1741.05,
+SIN-2025-022204,importo_liquidato,liquidato_senza_importo,1833.55,
+SIN-2023-001051,importo_liquidato,liquidato_senza_importo,592.47,
+SIN-2025-022562,importo_liquidato,liquidato_senza_importo,27635.71,
+SIN-2023-005752,importo_liquidato,liquidato_senza_importo,813.2,
+SIN-2023-001466,importo_liquidato,liquidato_senza_importo,14865.09,
+SIN-2023-007645,importo_liquidato,liquidato_senza_importo,2462.32,
+SIN-2025-020177,importo_liquidato,liquidato_senza_importo,5127.59,
+SIN-2025-022600,importo_liquidato,liquidato_senza_importo,14740.53,
+SIN-2024-011421,importo_liquidato,liquidato_senza_importo,1233.24,
+SIN-2024-011578,importo_liquidato,liquidato_senza_importo,8974.66,
+SIN-2025-016478,importo_liquidato,liquidato_senza_importo,896.6,
+SIN-2023-007918,importo_liquidato,liquidato_senza_importo,1107.71,
+SIN-2025-018191,importo_liquidato,liquidato_senza_importo,4056.06,
+SIN-2023-001367,importo_liquidato,liquidato_senza_importo,1843.19,
+SIN-2024-015879,importo_liquidato,liquidato_senza_importo,1762.01,
+SIN-2025-017631,importo_liquidato,liquidato_senza_importo,1379.21,
+SIN-2026-025075,importo_liquidato,liquidato_senza_importo,2572.89,
+SIN-2023-006248,importo_liquidato,liquidato_senza_importo,1022.19,
+SIN-2025-017086,importo_liquidato,liquidato_senza_importo,1390.41,
+SIN-2026-025396,importo_liquidato,liquidato_senza_importo,3773.53,
+SIN-2026-026177,importo_liquidato,liquidato_senza_importo,693.97,
+SIN-2023-003817,importo_liquidato,liquidato_senza_importo,338.63,
+SIN-2024-010078,importo_liquidato,liquidato_senza_importo,918.53,
+SIN-2024-010472,importo_liquidato,liquidato_senza_importo,4024.84,
+SIN-2024-010713,importo_liquidato,liquidato_senza_importo,2656.52,
+SIN-2025-019878,importo_liquidato,liquidato_senza_importo,1607.19,
+SIN-2024-015024,importo_liquidato,liquidato_senza_importo,"6.172,40",
+SIN-2026-024560,giorni_da_inizio_polizza,valore_fuori_range,2268,-27
+SIN-2025-017931,giorni_da_inizio_polizza,valore_fuori_range,218,-211
+SIN-2024-014999,giorni_da_inizio_polizza,valore_fuori_range,2375,99999
+SIN-2025-023060,giorni_da_inizio_polizza,valore_fuori_range,2788,-386
+SIN-2024-012827,giorni_da_inizio_polizza,valore_fuori_range,844,-201
+SIN-2025-023165,giorni_da_inizio_polizza,valore_fuori_range,2224,99999
+SIN-2025-022138,giorni_da_inizio_polizza,valore_fuori_range,6,99999
+SIN-2024-009406,giorni_da_inizio_polizza,valore_fuori_range,1445,99999
+SIN-2023-004587,giorni_da_inizio_polizza,valore_fuori_range,2136,-171
+SIN-2024-015348,giorni_da_inizio_polizza,valore_fuori_range,2060,-178
+SIN-2023-003046,giorni_da_inizio_polizza,valore_fuori_range,1898,-495
+SIN-2023-005706,giorni_da_inizio_polizza,valore_fuori_range,20,99999
+SIN-2023-000768,giorni_da_inizio_polizza,valore_fuori_range,2820,99999
+SIN-2025-018072,giorni_da_inizio_polizza,valore_fuori_range,46,-141
+SIN-2026-025459,giorni_da_inizio_polizza,valore_fuori_range,17,99999
+SIN-2024-009285,giorni_da_inizio_polizza,valore_fuori_range,1654,-113
+SIN-2025-019955,giorni_da_inizio_polizza,valore_fuori_range,3642,99999
+SIN-2023-001870,giorni_da_inizio_polizza,valore_fuori_range,2438,-324
+SIN-2023-001792,giorni_da_inizio_polizza,valore_fuori_range,2494,99999
+SIN-2023-005450,giorni_da_inizio_polizza,valore_fuori_range,1107,-394
+SIN-2026-027357,giorni_da_inizio_polizza,valore_fuori_range,445,-16
+SIN-2026-024344,giorni_da_inizio_polizza,valore_fuori_range,1899,99999
+SIN-2026-026727,giorni_da_inizio_polizza,valore_fuori_range,465,-207
+SIN-2023-001539,giorni_da_inizio_polizza,valore_fuori_range,1137,99999
+SIN-2026-028200,giorni_da_inizio_polizza,valore_fuori_range,2714,-403
+SIN-2025-022467,giorni_da_inizio_polizza,valore_fuori_range,736,-98
+SIN-2023-007563,giorni_da_inizio_polizza,valore_fuori_range,3431,-173
+SIN-2023-003286,giorni_da_inizio_polizza,valore_fuori_range,510,99999
+SIN-2024-008840,giorni_da_inizio_polizza,valore_fuori_range,3218,99999
+SIN-2026-026739,giorni_da_inizio_polizza,valore_fuori_range,2912,-264
+SIN-2026-025339,giorni_da_inizio_polizza,valore_fuori_range,16,99999
+SIN-2026-024196,giorni_da_inizio_polizza,valore_fuori_range,29,-88
+SIN-2025-017220,giorni_da_inizio_polizza,valore_fuori_range,366,-447
+SIN-2026-024378,giorni_da_inizio_polizza,valore_fuori_range,1846,99999
+SIN-2023-006132,giorni_da_inizio_polizza,valore_fuori_range,2817,-189
+SIN-2023-003260,giorni_da_inizio_polizza,valore_fuori_range,1545,-425
+SIN-2025-016296,giorni_da_inizio_polizza,valore_fuori_range,924,99999
+SIN-2024-011345,giorni_da_inizio_polizza,valore_fuori_range,3209,-271
+SIN-2026-027727,giorni_da_inizio_polizza,valore_fuori_range,1877,99999
+SIN-2024-015688,giorni_da_inizio_polizza,valore_fuori_range,822,99999
+SIN-2026-027380,giorni_da_inizio_polizza,valore_fuori_range,3053,-343
+SIN-2023-004949,giorni_da_inizio_polizza,valore_fuori_range,610,-260
+SIN-2024-013521,giorni_da_inizio_polizza,valore_fuori_range,357,-214
+SIN-2025-019890,giorni_da_inizio_polizza,valore_fuori_range,3088,99999
+SIN-2026-024444,giorni_da_inizio_polizza,valore_fuori_range,1198,99999
+SIN-2026-026197,giorni_da_inizio_polizza,valore_fuori_range,1027,99999
+SIN-2026-027047,giorni_da_inizio_polizza,valore_fuori_range,1999,99999
+SIN-2024-013820,giorni_da_inizio_polizza,valore_fuori_range,2233,-251
+SIN-2025-021198,giorni_da_inizio_polizza,valore_fuori_range,2527,99999
+SIN-2025-017049,giorni_da_inizio_polizza,valore_fuori_range,1298,-105
+SIN-2025-023581,giorni_da_inizio_polizza,valore_fuori_range,692,-68
+SIN-2024-009880,giorni_da_inizio_polizza,valore_fuori_range,2350,-211
+SIN-2025-019565,giorni_da_inizio_polizza,valore_fuori_range,68,99999
+SIN-2023-007662,giorni_da_inizio_polizza,valore_fuori_range,2534,-424
+SIN-2024-011558,giorni_da_inizio_polizza,valore_fuori_range,3340,-136
+SIN-2025-021462,giorni_da_inizio_polizza,valore_fuori_range,3270,-288
+SIN-2024-009425,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2026-026589,flag_antifrode,codifica_incoerente,0,No
+SIN-2026-024690,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-020294,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-017758,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-015314,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-019033,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-003280,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2025-022289,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-012479,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-003154,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-005304,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-019089,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-000772,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2023-003758,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2025-018803,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-018700,flag_antifrode,codifica_incoerente,1,Si
+SIN-2026-025390,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2023-007429,flag_antifrode,codifica_incoerente,1,Si
+SIN-2023-000066,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-011320,flag_antifrode,codifica_incoerente,1,Si
+SIN-2023-005729,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-022420,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-013606,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-005365,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-000941,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-011894,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-022834,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-011486,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2023-003849,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2026-025331,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-009399,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-019391,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2025-019900,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2026-026155,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-021027,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-016876,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-009873,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2023-005949,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2025-022046,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2024-009673,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-015753,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-017803,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-004689,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-011635,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2025-018332,flag_antifrode,codifica_incoerente,1,Si
+SIN-2025-024093,flag_antifrode,codifica_incoerente,0,No
+SIN-2026-027801,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-017268,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2023-008259,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2025-022747,flag_antifrode,codifica_incoerente,1,Si
+SIN-2025-021291,flag_antifrode,codifica_incoerente,0,No
+SIN-2026-025834,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2024-013958,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-011741,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-004932,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-007470,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-015846,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-006884,flag_antifrode,codifica_incoerente,1,Si
+SIN-2025-022961,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2024-009556,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-015594,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2025-023687,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-000070,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-012930,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-012886,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-010280,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-007350,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-003855,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-019483,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2023-008185,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2026-024208,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2023-008329,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-000301,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-001934,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-015786,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2025-020269,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-010744,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-015151,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-019681,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2024-010047,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2023-008006,flag_antifrode,codifica_incoerente,0,FALSE
+SIN-2025-016256,flag_antifrode,codifica_incoerente,0,No
+SIN-2023-006917,flag_antifrode,codifica_incoerente,0,No
+SIN-2025-021251,flag_antifrode,codifica_incoerente,0,No
+SIN-2024-008708,(riga intera),riga_duplicata,,
+SIN-2023-005669,(riga intera),riga_duplicata,,
+SIN-2026-026569,(riga intera),riga_duplicata,,
+SIN-2023-002495,(riga intera),riga_duplicata,,
+SIN-2026-026418,(riga intera),riga_duplicata,,
+SIN-2025-019296,(riga intera),riga_duplicata,,
+SIN-2024-008978,(riga intera),riga_duplicata,,
+SIN-2024-014776,(riga intera),riga_duplicata,,
+SIN-2023-003424,(riga intera),riga_duplicata,,
+SIN-2025-020311,(riga intera),riga_duplicata,,
+SIN-2025-019575,(riga intera),riga_duplicata,,
+SIN-2024-015045,(riga intera),riga_duplicata,,
+SIN-2024-008974,(riga intera),riga_duplicata,,
+SIN-2024-012419,(riga intera),riga_duplicata,,
+SIN-2023-004280,(riga intera),riga_duplicata,,
+SIN-2025-017885,(riga intera),riga_duplicata,,
+SIN-2023-001253,(riga intera),riga_duplicata,,
+SIN-2026-026128,(riga intera),riga_duplicata,,
+SIN-2025-016375,(riga intera),riga_duplicata,,
+SIN-2025-017179,(riga intera),riga_duplicata,,
+SIN-2023-008319,(riga intera),riga_duplicata,,
+SIN-2024-015168,(riga intera),riga_duplicata,,
+SIN-2026-026224,(riga intera),riga_duplicata,,
+SIN-2026-024284,(riga intera),riga_duplicata,,
+SIN-2024-011260,(riga intera),riga_duplicata,,
+SIN-2024-013400,(riga intera),riga_duplicata,,
+SIN-2025-019902,(riga intera),riga_duplicata,,
+SIN-2026-027926,(riga intera),riga_duplicata,,
+SIN-2023-000247,(riga intera),riga_duplicata,,
+SIN-2025-022078,(riga intera),riga_duplicata,,
+SIN-2024-010575,(riga intera),riga_duplicata,,
+SIN-2025-020865,(riga intera),riga_duplicata,,
+SIN-2024-010876,(riga intera),riga_duplicata,,
+SIN-2026-025269,(riga intera),riga_duplicata,,
+SIN-2025-022651,(riga intera),riga_duplicata,,
+SIN-2024-011843,(riga intera),riga_duplicata,,
+SIN-2025-018505,(riga intera),riga_duplicata,,
+SIN-2025-019166,(riga intera),riga_duplicata,,
+SIN-2024-010074,(riga intera),riga_duplicata,,
+SIN-2023-000300,(riga intera),riga_duplicata,,
+SIN-2025-018591,(riga intera),riga_duplicata,,
+SIN-2023-000937,(riga intera),riga_duplicata,,
+SIN-2024-012248,(riga intera),riga_duplicata,,
+SIN-2024-013398,(riga intera),riga_duplicata,,
+SIN-2025-023270,(riga intera),riga_duplicata,,
+SIN-2026-026280,(riga intera),riga_duplicata,,
+SIN-2023-004444,(riga intera),riga_duplicata,,
+SIN-2026-025476,(riga intera),riga_duplicata,,
+SIN-2024-013901,(riga intera),riga_duplicata,,
+SIN-2024-010650,(riga intera),riga_duplicata,,
+SIN-2024-010255,(riga intera),riga_duplicata,,
+SIN-2024-015587,(riga intera),riga_duplicata,,
+SIN-2026-025815,(riga intera),riga_duplicata,,
+SIN-2025-023186,(riga intera),riga_duplicata,,
+SIN-2023-002982,(riga intera),riga_duplicata,,
+SIN-2025-020244,(riga intera),riga_duplicata,,
+SIN-2024-009651,(riga intera),riga_duplicata,,
+SIN-2026-025510,(riga intera),riga_duplicata,,
+SIN-2025-016581,(riga intera),riga_duplicata,,
+SIN-2024-008548,(riga intera),riga_duplicata,,
+SIN-2025-018796,(riga intera),riga_duplicata,,
+SIN-2024-015823,(riga intera),riga_duplicata,,
+SIN-2025-021264,(riga intera),riga_duplicata,,
+SIN-2025-023083,(riga intera),riga_duplicata,,
+SIN-2024-015585,(riga intera),riga_duplicata,,
+SIN-2023-006953,(riga intera),riga_duplicata,,
+SIN-2025-017817,(riga intera),riga_duplicata,,
+SIN-2024-010729,(riga intera),riga_duplicata,,
+SIN-2023-007023,(riga intera),riga_duplicata,,
+SIN-2023-003496,(riga intera),riga_duplicata,,
+SIN-2024-013082,(riga intera),riga_duplicata,,
+SIN-2023-002527,(riga intera),riga_duplicata,,
+SIN-2024-014280,(riga intera),riga_duplicata,,
+SIN-2023-004679,(riga intera),riga_duplicata,,
+SIN-2023-002655,(riga intera),riga_duplicata,,
+SIN-2026-027060,(riga intera),riga_duplicata,,
+SIN-2025-021217,(riga intera),riga_duplicata,,
+SIN-2025-017716,(riga intera),riga_duplicata,,
+SIN-2026-028132,(riga intera),riga_duplicata,,
+SIN-2025-019942,(riga intera),riga_duplicata,,
+SIN-2026-025611,(riga intera),riga_duplicata,,
+SIN-2026-027278,(riga intera),riga_duplicata,,
+SIN-2023-005906,(riga intera),riga_duplicata,,
+SIN-2025-021016,(riga intera),riga_duplicata,,
+SIN-2023-000718,(riga intera),riga_duplicata,,
+SIN-2025-022156,(riga intera),riga_duplicata,,
+SIN-2026-025290,(riga intera),riga_duplicata,,
+SIN-2025-023383,(riga intera),riga_duplicata,,
+SIN-2023-000657,(riga intera),riga_duplicata,,
+SIN-2025-016508,(riga intera),riga_duplicata,,
+SIN-2025-017478,(riga intera),riga_duplicata,,
+SIN-2023-002485,(riga intera),riga_duplicata,,
+SIN-2025-021142,(riga intera),riga_duplicata,,
+SIN-2023-006397,(riga intera),riga_duplicata,,
+SIN-2024-012630,(riga intera),riga_duplicata,,
+SIN-2024-010487,(riga intera),riga_duplicata,,
+SIN-2023-001961,(riga intera),riga_duplicata,,
+SIN-2023-007915,(riga intera),riga_duplicata,,
+SIN-2024-014100,(riga intera),riga_duplicata,,
+SIN-2023-005633,(riga intera),riga_duplicata,,
+SIN-2024-009635,(riga intera),riga_duplicata,,
+SIN-2025-023102,(riga intera),riga_duplicata,,
+SIN-2023-001442,(riga intera),riga_duplicata,,
+SIN-2023-003990,(riga intera),riga_duplicata,,
+SIN-2024-009682,(riga intera),riga_duplicata,,
+SIN-2026-025125,(riga intera),riga_duplicata,,
+SIN-2024-013000,(riga intera),riga_duplicata,,
+SIN-2024-015520,(riga intera),riga_duplicata,,
+SIN-2023-003769,(riga intera),riga_duplicata,,
+SIN-2025-023342,(riga intera),riga_duplicata,,
+SIN-2025-023861,(riga intera),riga_duplicata,,
+SIN-2025-023925,(riga intera),riga_duplicata,,
+SIN-2025-020704,(riga intera),riga_duplicata,,
+SIN-2024-013399,(riga intera),riga_duplicata,,
+SIN-2023-005000,(riga intera),riga_duplicata,,
+SIN-2025-020356,(riga intera),riga_duplicata,,
+SIN-2024-016034,(riga intera),riga_duplicata,,
+SIN-2024-013450,(riga intera),riga_duplicata,,
+SIN-2026-025395,(riga intera),riga_duplicata,,
+SIN-2026-028020,(riga intera),riga_duplicata,,
+SIN-2025-023559,(riga intera),riga_duplicata,,
+SIN-2025-019757,(riga intera),riga_duplicata,,
+SIN-2025-019901,(riga intera),riga_duplicata,,
+SIN-2026-024154,(riga intera),riga_duplicata,,
+SIN-2026-025933,(riga intera),riga_duplicata,,
+SIN-2025-018731,(riga intera),riga_duplicata,,
+SIN-2025-019931,(riga intera),riga_duplicata,,
+SIN-2024-011165,(riga intera),riga_duplicata,,
+SIN-2025-023781,(riga intera),riga_duplicata,,
+SIN-2023-005707,(riga intera),riga_duplicata,,
+SIN-2025-018862,(riga intera),riga_duplicata,,
+SIN-2024-010328,(riga intera),riga_duplicata,,
+SIN-2024-011794,(riga intera),riga_duplicata,,
+SIN-2025-016934,(riga intera),riga_duplicata,,
+SIN-2023-006464,(riga intera),riga_duplicata,,
+SIN-2023-001211,(riga intera),riga_duplicata,,
+SIN-2024-009206,(riga intera),riga_duplicata,,
+SIN-2026-025798,(riga intera),riga_duplicata,,
+SIN-2025-022437,(riga intera),riga_duplicata,,
+SIN-2023-007922,(riga intera),riga_duplicata,,
+SIN-2023-004002,(riga intera),riga_duplicata,,
+SIN-2025-019001,(riga intera),riga_duplicata,,
+SIN-2025-023047,(riga intera),riga_duplicata,,
+SIN-2025-017845,(riga intera),riga_duplicata,,
+SIN-2023-001829,(riga intera),riga_duplicata,,
+SIN-2026-027418,(riga intera),riga_duplicata,,
+SIN-2024-013280,(riga intera),riga_duplicata,,
+SIN-2023-003331,(riga intera),riga_duplicata,,
+SIN-2023-004922,(riga intera),riga_duplicata,,
+SIN-2025-020723,(riga intera),riga_duplicata,,
+SIN-2026-027855,(riga intera),riga_duplicata,,
+SIN-2026-027610,(riga intera),riga_duplicata,,
+SIN-2024-011564,(riga intera),riga_duplicata,,
+SIN-2024-013804,(riga intera),riga_duplicata,,
+SIN-2025-020931,(riga intera),riga_duplicata,,
+SIN-2024-012288,(riga intera),riga_duplicata,,
+SIN-2024-014390,(riga intera),riga_duplicata,,
+SIN-2023-001316,(riga intera),riga_duplicata,,
+SIN-2023-005360,(riga intera),riga_duplicata,,
+SIN-2024-015323,(riga intera),riga_duplicata,,
+SIN-2023-002974,(riga intera),riga_duplicata,,
+SIN-2024-015885,(riga intera),riga_duplicata,,
+SIN-2023-001627,(riga intera),riga_duplicata,,
+SIN-2024-010000,(riga intera),riga_duplicata,,
+SIN-2024-015020,(riga intera),riga_duplicata,,
+SIN-2023-006701,(riga intera),riga_duplicata,,
+SIN-2023-007055,(riga intera),riga_duplicata,,
+SIN-2025-021186,(riga intera),riga_duplicata,,
+SIN-2025-022451,(riga intera),riga_duplicata,,
+SIN-2023-001621,(riga intera),riga_duplicata,,
+SIN-2023-003917,(riga intera),riga_duplicata,,
+SIN-2023-003064,(riga intera),riga_duplicata,,
+SIN-2023-007146,(riga intera),riga_duplicata,,
+SIN-2023-001096,(riga intera),riga_duplicata,,
+SIN-2023-000415,(riga intera),riga_duplicata,,
+SIN-2025-018820,(riga intera),riga_duplicata,,
+SIN-2023-006036,(riga intera),riga_duplicata,,
+SIN-2023-005190,(riga intera),riga_duplicata,,
+SIN-2024-013324,(riga intera),riga_duplicata,,
+SIN-2024-013008,(riga intera),riga_duplicata,,
+SIN-2023-004786,(riga intera),riga_duplicata,,
+SIN-2023-005929,(riga intera),riga_duplicata,,
+SIN-2023-001480,(riga intera),riga_duplicata,,
+SIN-2025-018646,(riga intera),riga_duplicata,,
+SIN-2023-002999,(riga intera),riga_duplicata,,
+SIN-2023-005461,(riga intera),riga_duplicata,,
+SIN-2025-021891,(riga intera),riga_duplicata,,
+SIN-2025-018757,(riga intera),riga_duplicata,,
+SIN-2023-002457,(riga intera),riga_duplicata,,
+SIN-2026-025786,(riga intera),riga_duplicata,,
+SIN-2025-020998,(riga intera),riga_duplicata,,
+SIN-2024-009980,(riga intera),riga_duplicata,,
+SIN-2023-006647,(riga intera),riga_duplicata,,
+SIN-2024-014743,(riga intera),riga_duplicata,,
+SIN-2025-017623,(riga intera),riga_duplicata,,
+SIN-2023-005097,(riga intera),riga_duplicata,,
+SIN-2024-015557,(riga intera),riga_duplicata,,
+SIN-2024-008671,(riga intera),riga_duplicata,,
+SIN-2023-005083,(riga intera),riga_duplicata,,
+SIN-2024-012765,(riga intera),riga_duplicata,,
+SIN-2026-024436,(riga intera),riga_duplicata,,
+SIN-2025-020355,(riga intera),riga_duplicata,,
+SIN-2023-007626,(riga intera),riga_duplicata,,
+SIN-2025-019284,(riga intera),riga_duplicata,,
+SIN-2024-010646,(riga intera),riga_duplicata,,
+SIN-2024-009603,(riga intera),riga_duplicata,,
+SIN-2023-004506,(riga intera),riga_duplicata,,
+SIN-2023-002200,(riga intera),riga_duplicata,,
+SIN-2024-015869,(riga intera),riga_duplicata,,
+SIN-2024-009435,(riga intera),riga_duplicata,,
+SIN-2023-003850,(riga intera),riga_duplicata,,
+SIN-2026-027661,(riga intera),riga_duplicata,,
+SIN-2024-011086,(riga intera),riga_duplicata,,
+SIN-2024-013593,(riga intera),riga_duplicata,,
+SIN-2026-027618,(riga intera),riga_duplicata,,
+SIN-2025-023769,(riga intera),riga_duplicata,,
+SIN-2024-013090,(riga intera),riga_duplicata,,
+SIN-2023-004539,(riga intera),riga_duplicata,,
+SIN-2023-006631,(riga intera),riga_duplicata,,
+SIN-2024-009849,(riga intera),riga_duplicata,,
+SIN-2025-023867,(riga intera),riga_duplicata,,
+SIN-2025-023727,(riga intera),riga_duplicata,,
+SIN-2023-006070,(riga intera),riga_duplicata,,
+SIN-2025-022871,(riga intera),riga_duplicata,,
+SIN-2024-010802,(riga intera),riga_duplicata,,
+SIN-2026-027866,(riga intera),riga_duplicata,,
+SIN-2025-021818,(riga intera),riga_duplicata,,
+SIN-2024-011249,(riga intera),riga_duplicata,,
+SIN-2024-013757,(riga intera),riga_duplicata,,
+SIN-2024-013970,(riga intera),riga_duplicata,,
+SIN-2023-004814,(riga intera),riga_duplicata,,
+SIN-2025-020886,(riga intera),riga_duplicata,,
+SIN-2025-022900,(riga intera),riga_duplicata,,
+SIN-2025-019313,(riga intera),riga_duplicata,,
+SIN-2023-001126,(riga intera),riga_duplicata,,
+SIN-2023-002884,(riga intera),riga_duplicata,,
+SIN-2025-019388,(riga intera),riga_duplicata,,
+SIN-2025-016630,(riga intera),riga_duplicata,,
+SIN-2024-012103,(riga intera),riga_duplicata,,
+SIN-2024-012388,(riga intera),riga_duplicata,,
+SIN-2023-003404,(riga intera),riga_duplicata,,
+SIN-2026-025309,(riga intera),riga_duplicata,,
+SIN-2023-008368,(riga intera),riga_duplicata,,
+SIN-2025-021132,(riga intera),riga_duplicata,,
+SIN-2025-018537,(riga intera),riga_duplicata,,
+SIN-2025-017337,(riga intera),riga_duplicata,,
+SIN-2026-027653,(riga intera),riga_duplicata,,
+SIN-2023-001479,(riga intera),riga_duplicata,,
+SIN-2025-016588,(riga intera),riga_duplicata,,
+SIN-2023-001006,(riga intera),riga_duplicata,,
+SIN-2026-026123,(riga intera),riga_duplicata,,
+SIN-2024-011412,(riga intera),riga_duplicata,,
+SIN-2024-011552,(riga intera),riga_duplicata,,
+SIN-2026-026363,(riga intera),riga_duplicata,,
