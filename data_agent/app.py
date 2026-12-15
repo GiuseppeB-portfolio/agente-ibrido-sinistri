@@ -39,7 +39,8 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [data_agent] %(messa
 log = logging.getLogger(__name__)
 
 # Il CSV viene letto UNA volta, così com'è (sporco): la pulizia è compito dell'agente.
-DF = pd.read_csv(DATASET_PATH)
+# keep_default_na=False: altrimenti pandas legge la sigla "NA" (Napoli) come valore mancante.
+DF = pd.read_csv(DATASET_PATH, keep_default_na=False, na_values=[""])
 log.info("Dataset caricato: %s (%d righe, %d colonne)", DATASET_PATH.name, *DF.shape)
 
 app = FastAPI(title="Data agent - Sinistri Penisola Assicurazioni")
