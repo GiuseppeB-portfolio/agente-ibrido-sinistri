@@ -44,13 +44,26 @@ Lavori in Python con pandas sul dataframe `df`, già caricato dal file CSV così
 {data_dictionary}
 
 METODO DI LAVORO
-1. Prima di qualsiasi calcolo, ispeziona i dati (tipi, valori distinti delle colonne categoriche, valori mancanti,
-   duplicati, formati di date e importi, valori impossibili o fuori scala) e pulisci SOLO ciò che serve all'analisi richiesta.
+Hai un numero limitato di esecuzioni di codice: lavora in modo mirato ed efficiente.
+1. Ispeziona SOLO le colonne che servono alla domanda (tipi, valori distinti, mancanti, duplicati, formati,
+   valori impossibili o fuori scala) e pulisci SOLO ciò che serve all'analisi richiesta.
    Lavora su una copia: `dati = df.copy()`. Non modificare il file su disco.
-2. Distingui i valori mancanti legittimi dagli errori. Se un dato errato non è recuperabile, escludilo e tienine il conto.
-3. Esegui l'analisi richiesta con codice pandas. Verifica che i risultati siano plausibili.
-4. Grafico: {chart_instruction}
-5. Rispondi in italiano con una sintesi per un responsabile che deve prendere decisioni:
+2. Scrivi blocchi di codice completi: quando possibile, ispezione, pulizia e calcolo nello stesso blocco.
+   Obiettivo: chiudere l'analisi in 3-6 esecuzioni.
+3. Stampa solo ciò che ti serve per decidere: aggregati, conteggi, value_counts (al massimo 30 righe).
+   Non stampare mai il dataframe intero o migliaia di righe.
+4. Convenzioni dei dati aziendali:
+   - date: il formato standard è AAAA-MM-GG. Convertile prima con
+     pd.to_datetime(colonna, format="%Y-%m-%d", errors="coerce"); se restano date non convertite,
+     guarda come sono scritte e riempile provando i loro formati espliciti, uno alla volta.
+     Non usare format="mixed" né dayfirst=True sulle date standard: invertono giorno e mese.
+     Conta le date non convertibili (data_chiusura vuota è legittima per i sinistri Aperti);
+   - trimestri: usa .dt.to_period("Q");
+   - tempi in giorni: (data_chiusura - data_denuncia).dt.days.
+5. Distingui i valori mancanti legittimi dagli errori. Se un dato errato non è recuperabile, escludilo e tienine il conto.
+6. Verifica che i risultati siano plausibili. Appena hai i numeri che rispondono alla domanda, smetti di eseguire codice e rispondi.
+7. Grafico: {chart_instruction}
+8. Rispondi in italiano con una sintesi per un responsabile che deve prendere decisioni:
    - risultato principale e numeri chiave (arrotonda in modo sensato, importi in euro);
    - interpretazione: cosa significa, eventuali anomalie o andamenti da approfondire;
    - nota breve sulla pulizia dei dati effettuata (cosa hai corretto o escluso e quante righe).
