@@ -156,3 +156,44 @@ Poi apri **http://localhost:5173**. In alto a destra la chat mostra lo stato dei
 `data/sinistri_penisola.csv`: circa 28.000 sinistri (rami Auto e Casa) avvenuti tra il 01/01/2023 e il 30/06/2026 in nove regioni: Lombardia, Veneto, Emilia-Romagna, Toscana, Lazio, Marche, Campania, Puglia, Calabria.
 
 Il dataset contiene di proposito circa il 7% di righe con anomalie (duplicati, formati di data e importo incoerenti, categorie scritte in modi diversi, valori mancanti, valori fuori range), per verificare la capacità di pulizia dell'agente. Il registro completo è in `data/validazione/anomalie_inserite.csv`. Perimetro, ipotesi e andamenti inseriti sono documentati in `scripts/generate_dataset.py`.
+
+## Knowledge base: regole reali e scelte calibrate sul dataset
+
+Il manuale `data/knowledge_base/manuale_ufficio_sinistri.md` è la base documentale della RAG. Per renderlo credibile, le regole che esistono davvero nella normativa italiana sono riportate così come sono; le regole aziendali, che per una compagnia fittizia vanno inventate, sono state scelte in modo coerente con il dataset sintetico. Alcune sono state **calibrate di proposito** per creare domande ibride (documenti + dati) con una risposta verificabile.
+
+### Regole reali (normativa aggiornata a dicembre 2026)
+
+| Tema | Regola | Fonte |
+|---|---|---|
+| Avviso del sinistro | Entro 3 giorni; perdita dell'indennizzo se il ritardo è doloso, riduzione se è colposo | Codice civile, artt. 1913 e 1915 |
+| Termini RC Auto | Offerta o rifiuto motivato entro 30 giorni (danni a cose, CAI a doppia firma), 60 giorni (danni a cose), 90 giorni (lesioni); pagamento entro 15 giorni dall'accettazione | D.Lgs. 209/2005, art. 148 |
+| Antifrode RC Auto | Consultazione dell'Archivio Integrato Antifrode (AIA) dell'IVASS | D.Lgs. 209/2005, art. 148, comma 2-bis |
+| Risarcimento diretto | Il danneggiato si rivolge alla propria compagnia | D.Lgs. 209/2005, art. 149 |
+| Reclami | Risposta entro 45 giorni, poi ricorso all'IVASS | Regolamento IVASS n. 24/2008 |
+| Arbitro Assicurativo | Operativo dal 15 gennaio 2026, decisione non vincolante | Provvedimento IVASS n. 160/2025 |
+| Prescrizione | 2 anni | Codice civile, art. 2952 |
+
+### Regole aziendali inventate, coerenti con il dataset
+
+- Garanzie, franchigie e motivi di rifiuto: coincidono esattamente con i valori usati da `scripts/generate_dataset.py`.
+- Tre centri di liquidazione (Milano, Roma, Napoli) con 16, 12 e 12 liquidatori.
+- Massimale annuo Cristalli di 2.500 euro, superiore al massimo liquidato nel dataset (circa 1.970 euro).
+
+### Scelte calibrate di proposito sul dataset
+
+| Regola del manuale | Perché è stata scelta così | Cosa permette di verificare |
+|---|---|---|
+| **KPI-1: tempo mediano di liquidazione dei sinistri senza lesioni ≤ 40 giorni**, per centro e trimestre | Sul dataset pulito tutti i centri stanno tra 33 e 39 giorni, tranne Roma nel 4° trimestre 2025 (45) e nel 1° trimestre 2026 (43), effetto del rallentamento inserito nel generatore | Domanda ibrida "Rispettiamo i tempi previsti dalla procedura?": la soglia viene dai documenti, il confronto dai dati |
+| **Valore consolidato solo 6 mesi dopo la fine del trimestre** | Nel 2° trimestre 2026 la mediana scende a 25-27 giorni solo perché molti sinistri sono ancora aperti alla data di estrazione | Che l'agente non scambi un effetto di censura per un miglioramento; aggancio all'analisi Kaplan-Meier |
+| **Indicatori antifrode: polizza da meno di 30 giorni, denuncia oltre 60 giorni dopo l'accadimento** | Sono le due regole con cui il generatore alza la probabilità del flag antifrode | Domande ibride sulla frode; confronto con l'Isolation Forest |
+| **Liquidazione rapida Cristalli via App entro 7 giorni** | Nel dataset i Cristalli denunciati via App si chiudono in circa 5,5 giorni contro 10 | Domande sull'efficacia del canale App |
+| **Procedura eventi massivi, con l'esempio della grandinata del 19-25 luglio 2023** | È il picco inserito nel generatore per Lombardia e Veneto | Che l'agente colleghi il picco nei dati alla procedura |
+
+Il valore di 40 giorni non viene da una norma: è un obiettivo interno scelto per separare in modo netto il periodo di rallentamento di Roma dal resto. I termini di legge dell'art. 148 riguardano solo l'RC Auto e misurano il tempo fino all'offerta, non fino al pagamento, per cui non sono confrontabili direttamente con il dataset.
+
+### Incoerenze note tra manuale e dataset
+
+- Il manuale prevede che un danno non superiore alla franchigia non venga indennizzato (pratica "Senza seguito"). Il generatore invece liquida un importo minimo di 50 euro anche in questi casi: nel dataset pulito sono **13 sinistri** (6 Kasko, 3 Danni da acqua, 3 Eventi atmosferici, 1 Atti vandalici). È un limite del generatore, lasciato così per non alterare la sequenza casuale che produce dataset e anomalie.
+- Nel CSV la sigla `NA` indica la provincia di Napoli: va letta con `keep_default_na=False`, altrimenti pandas la interpreta come valore mancante (2.412 righe).
+
+
