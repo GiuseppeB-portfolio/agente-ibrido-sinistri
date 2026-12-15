@@ -26,7 +26,8 @@ export async function runAgent(history, userMessage) {
   const charts = [];
 
   for (let i = 0; i < config.maxToolIterations; i++) {
-    const response = await claude.messages.create({
+        const response = await claude.messages.create({
+      cache_control: { type: "ephemeral" },
       model: config.claudeModel,
       max_tokens: config.maxTokens,
       system: SYSTEM_PROMPT,

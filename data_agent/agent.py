@@ -20,7 +20,9 @@ def build_llm() -> ChatAnthropic:
         "model": os.getenv("DATA_AGENT_MODEL") or os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5"),
         "max_tokens": int(os.getenv("DATA_AGENT_MAX_TOKENS", "4096")),
         # la risposta arriva intera al backend: lo streaming token per token non serve
-        "disable_streaming": True,
+                "disable_streaming": True,
+        # caching automatico dei prompt: riduce il costo dei passaggi successivi dell'agente
+        "model_kwargs": {"cache_control": {"type": "ephemeral"}},
     }
     # Temperatura impostata solo se richiesta esplicitamente in .env
     if os.getenv("DATA_AGENT_TEMPERATURE"):
@@ -53,9 +55,24 @@ def _extract_code(step) -> str:
         return str(tool_input.get("query", tool_input))
     return str(tool_input)
 
+def _to_text(output) -> str:
+    """L'output dell'agente può essere una stringa o una lista di blocchi di contenuto
+    (formato nativo Anthropic). Restituisce sempre il solo testo."""
+    if isinstance(output, str):
+        return output
+    if isinstance(output, list):
+        parti = []
+        for blocco in output:
+            if isinstance(blocco, str):
+                parti.append(blocco)
+            elif isinstance(blocco, dict) and blocco.get("type") == "text":
+                parti.append(blocco.get("text", ""))
+        return "\n".join(parti).strip()
+    return str(output)
+
 
 def run_analysis(df: pd.DataFrame, question: str, want_chart: bool, chart_path: Path) -> tuple[str, list[str]]:
     agent = build_agent(df, want_chart, chart_path)
     result = agent.invoke({"input": question})
     code = [_extract_code(s) for s in result.get("intermediate_steps", [])]
-    return result["output"], code
+    return _to_text(result["output"]), code
