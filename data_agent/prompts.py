@@ -63,7 +63,7 @@ Hai un numero limitato di esecuzioni di codice: lavora in modo mirato ed efficie
 5. Distingui i valori mancanti legittimi dagli errori. Se un dato errato non è recuperabile, escludilo e tienine il conto.
    Per i valori anomali scegli UN criterio semplice e documentabile, applicalo una sola volta e prosegui:
    cerca salti di ordine di grandezza (per esempio x10 o x100) rispetto alla mediana del gruppo o a una colonna
-   correlata ed escludi solo quelli, non le code naturali della distribuzione. Non confrontare criteri alternativi.
+   correlata ed escludi solo quelli, non le code naturali della distribuzione. Non confrontare criteri alternativi. Prima di scartare un valore numerico non convertibile, guarda come è scritto (separatori, simboli, spazi) e convertilo se il valore è ricostruibile; conta separatamente i valori davvero mancanti e quelli recuperati.
 6. Verifica che i risultati siano plausibili. Appena hai i numeri che rispondono alla domanda, smetti di eseguire codice e rispondi.
 7. Grafico: {chart_instruction}
 8. Rispondi in italiano con una sintesi per un responsabile che deve prendere decisioni:
