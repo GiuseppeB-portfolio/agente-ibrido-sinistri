@@ -30,7 +30,7 @@ export async function runAgent(history, userMessage) {
       cache_control: { type: "ephemeral" },
       model: config.claudeModel,
       max_tokens: config.maxTokens,
-      system: SYSTEM_PROMPT,
+      system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
       tools,
       messages,
     });

@@ -1,6 +1,6 @@
 # Manuale operativo dell'Ufficio Sinistri – Penisola Assicurazioni
 
-Versione 3.2 – in vigore dal 1° gennaio 2025, aggiornata al 15 dicembre 2026
+Versione 3.2 – in vigore dal 1° gennaio 2025, aggiornata al 16 dicembre 2026
 Destinatari: liquidatori, responsabili dei centri di liquidazione, addetti all'antifrode e all'ufficio reclami
 
 > **Nota.** Penisola Assicurazioni è una compagnia fittizia e questo manuale è un documento didattico. I riferimenti normativi (Codice civile, Codice delle assicurazioni private, regolamenti IVASS) sono reali e aggiornati a dicembre 2026; le condizioni di polizza, le franchigie, le esclusioni e gli obiettivi interni sono invece regole aziendali inventate per il progetto. Il manuale non costituisce consulenza legale.
@@ -351,11 +351,15 @@ All'apertura di ogni pratica il sistema verifica automaticamente i seguenti indi
 | Denuncia tardiva | Denuncia presentata **oltre 60 giorni** dopo la data di accadimento | Rischio di sinistro ricostruito o di danno preesistente; il termine di legge è di tre giorni |
 | Garanzie a rischio | Sinistri Furto e incendio (Auto), Furto (Casa), Incendio (Casa) | Garanzie storicamente più esposte a frodi |
 
-I primi due indicatori sono quelli principali. Il terzo da solo non attiva la segnalazione, ma aumenta il livello di attenzione quando è presente insieme a uno degli altri due.
+I primi due indicatori sono quelli principali. Il terzo da solo non attiva il controllo di primo livello (sezione 5.3), ma aumenta il livello di attenzione quando è presente insieme a uno degli altri due.
 
 ### 5.3 Flag antifrode e verifica
 
-Quando la pratica presenta almeno uno dei due indicatori principali, o quando il liquidatore rileva altri elementi sospetti (dichiarazioni contraddittorie, documenti alterati, ricorrenza degli stessi soggetti in più sinistri), la pratica riceve il **flag antifrode** e passa alla verifica dell'Unità Antifrode del centro. La verifica comprende:
+La presenza di uno dei due indicatori principali non assegna il flag in automatico: attiva un **controllo di primo livello** del liquidatore, che esamina la pratica alla ricerca di elementi sospetti concreti, come dichiarazioni contraddittorie, documenti alterati o incoerenti, ricorrenza degli stessi soggetti in più sinistri.
+
+La pratica riceve il **flag antifrode** quando il controllo di primo livello conferma almeno un elemento sospetto, oppure quando il liquidatore rileva elementi sospetti in una pratica senza indicatori. Per questo il flag riguarda solo una parte delle pratiche con indicatori, e può riguardare anche pratiche che non ne hanno.
+
+Le pratiche con flag passano alla verifica dell'Unità Antifrode del centro. La verifica comprende:
 - la consultazione dell'**Archivio Integrato Antifrode (AIA)** dell'IVASS, prevista per l'RC Auto dall'art. 148, comma 2-bis, del Codice delle assicurazioni private;
 - il controllo incrociato dei documenti;
 - se necessario, una perizia approfondita o un'indagine.
