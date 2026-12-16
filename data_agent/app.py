@@ -15,7 +15,9 @@ from pathlib import Path
 
 import matplotlib
 
-matplotlib.use("Agg")  # nessuna finestra grafica: i grafici vengono solo salvati su file
+matplotlib.use(
+    "Agg"
+)  # nessuna finestra grafica: i grafici vengono solo salvati su file
 
 import pandas as pd
 from dotenv import load_dotenv
@@ -29,7 +31,9 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT_DIR / ".env")
 
 if not os.getenv("ANTHROPIC_API_KEY"):
-    raise RuntimeError("Variabile ANTHROPIC_API_KEY mancante: controlla il file .env nella root del progetto.")
+    raise RuntimeError(
+        "Variabile ANTHROPIC_API_KEY mancante: controlla il file .env nella root del progetto."
+    )
 
 DATASET_PATH = ROOT_DIR / os.getenv("DATASET_PATH", "data/sinistri_penisola.csv")
 CHARTS_DIR = Path(__file__).resolve().parent / "charts"
@@ -69,11 +73,31 @@ async def analyze(req: AnalyzeRequest):
     log.info("Richiesta: %s (grafico: %s)", req.question, req.chart)
     try:
         # l'agente è sincrono: lo eseguiamo in un thread per non bloccare il server
-        summary, code = await run_in_threadpool(run_analysis, DF.copy(), req.question, req.chart, chart_path)
+        summary, code = await run_in_threadpool(
+            run_analysis, DF.copy(), req.question, req.chart, chart_path
+        )
     except Exception as exc:  # noqa: BLE001
         log.exception("Errore durante l'analisi")
-        raise HTTPException(status_code=500, detail=f"Errore durante l'analisi: {exc}") from exc
+        raise HTTPException(
+            status_code=500, detail=f"Errore durante l'analisi: {exc}"
+        ) from exc
 
+    # Se l'agente raggiunge il limite di passaggi, LangChain restituisce un messaggio di
+    # interruzione al posto della sintesi: lo trattiamo come errore e scartiamo il grafico,
+    # che deriva da un'analisi incompleta.
+    if summary.strip().startswith("Agent stopped"):
+        chart_path.unlink(missing_ok=True)
+        log.warning(
+            "Analisi interrotta al limite di passaggi (%d passaggi di codice)",
+            len(code),
+        )
+        raise HTTPException(
+            status_code=422,
+            detail="Analisi interrotta: raggiunto il limite di passaggi senza un risultato finale. "
+            "Semplifica la richiesta (meno dimensioni o un sottoinsieme dei dati).",
+        )
     charts = [chart_name] if chart_path.exists() else []
-    log.info("Completata: %d passaggi di codice, grafici: %s", len(code), charts or "nessuno")
+    log.info(
+        "Completata: %d passaggi di codice, grafici: %s", len(code), charts or "nessuno"
+    )
     return AnalyzeResponse(summary=summary, charts=charts, code=code)
