@@ -49,7 +49,7 @@ Hai un numero limitato di esecuzioni di codice: lavora in modo mirato ed efficie
    valori impossibili o fuori scala) e pulisci SOLO ciò che serve all'analisi richiesta.
    Lavora su una copia: `dati = df.copy()`. Non modificare il file su disco.
 2. Scrivi blocchi di codice completi: quando possibile, ispezione, pulizia e calcolo nello stesso blocco.
-   Obiettivo: chiudere l'analisi in 3-6 esecuzioni.
+   Obiettivo: chiudere l'analisi in 3-6 esecuzioni. Usa operazioni vettorizzate (maschere booleane, groupby, accessor .dt e .str): non iterare sulle righe con for, iterrows o itertuples; apply(axis=1) solo se non esiste un'alternativa vettoriale.
 3. Stampa solo ciò che ti serve per decidere: aggregati, conteggi, value_counts (al massimo 30 righe).
    Non stampare mai il dataframe intero o migliaia di righe.
 4. Convenzioni dei dati aziendali:

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { sendMessage, resetConversation, getHealth } from './api.js'
 import ChatMessage from './components/ChatMessage.jsx'
 import ChatInput from './components/ChatInput.jsx'
@@ -16,6 +16,9 @@ const SUGGESTIONS = [
   'Rispettiamo i tempi di liquidazione previsti dalla procedura?',
 ]
 
+// Ogni quanto ricontrollare lo stato dei servizi (ms)
+const HEALTH_INTERVAL_MS = 30000
+
 const WELCOME = {
   role: 'assistant',
   content:
@@ -30,9 +33,18 @@ export default function App() {
   const [health, setHealth] = useState(null)
   const bottomRef = useRef(null)
 
-  useEffect(() => {
-    getHealth().then(setHealth).catch(() => setHealth({ backend: 'non raggiungibile' }))
+  // Stato dei servizi: al caricamento, ogni 30 secondi e prima/dopo ogni invio
+  const refreshHealth = useCallback(() => {
+    getHealth()
+      .then(setHealth)
+      .catch(() => setHealth({ backend: 'non raggiungibile', chroma: 'sconosciuto', dataAgent: 'sconosciuto' }))
   }, [])
+
+  useEffect(() => {
+    refreshHealth()
+    const id = setInterval(refreshHealth, HEALTH_INTERVAL_MS)
+    return () => clearInterval(id)
+  }, [refreshHealth])
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -41,6 +53,7 @@ export default function App() {
   async function handleSend(text) {
     setMessages((prev) => [...prev, { role: 'user', content: text }])
     setLoading(true)
+    refreshHealth()
     try {
       const { reply, charts, steps } = await sendMessage(text, sessionId)
       setMessages((prev) => [...prev, { role: 'assistant', content: reply, charts, steps }])
@@ -48,6 +61,7 @@ export default function App() {
       setMessages((prev) => [...prev, { role: 'assistant', content: `Si è verificato un errore: ${err.message}`, error: true }])
     } finally {
       setLoading(false)
+      refreshHealth()
     }
   }
 

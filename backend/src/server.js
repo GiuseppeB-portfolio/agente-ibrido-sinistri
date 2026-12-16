@@ -41,7 +41,7 @@ app.get("/api/health", async (_req, res) => {
   const status = { backend: "ok", chroma: "non raggiungibile", dataAgent: "non raggiungibile" };
   try { await heartbeat(); status.chroma = "ok"; } catch { /* resta non raggiungibile */ }
   try {
-    const r = await fetch(`${config.dataAgentUrl}/health`);
+    const r = await fetch(`${config.dataAgentUrl}/health`, { signal: AbortSignal.timeout(3000) });
     if (r.ok) status.dataAgent = "ok";
   } catch { /* resta non raggiungibile */ }
   res.json(status);
