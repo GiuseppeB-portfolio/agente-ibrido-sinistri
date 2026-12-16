@@ -116,15 +116,16 @@ Servono **quattro terminali**, avviati in questo ordine. Nei terminali Python at
 | # | Servizio | Comando | Porta |
 |---|---|---|---|
 | 1 | ChromaDB | `chroma run --path ./chroma_data --port 8000` | 8000 |
-| 2 | Data agent | `cd data_agent && uvicorn app:app --port 8001` | 8001 |
+| 2 | Data agent | `cd data_agent && python -m uvicorn app:app --port 8001` | 8001 |
 | 3 | Backend | `cd backend && npm start` | 3001 |
 | 4 | Frontend | `cd frontend && npm run dev` | 5173 |
 
-Al primo avvio, e ogni volta che modifichi i documenti o il provider di embedding, indicizza la knowledge base (con ChromaDB già avviato). Con gli embedding locali, la prima esecuzione scarica il modello (circa 120 MB) e lo conserva in cache:
+> Per il data agent usa `python -m uvicorn` e non solo `uvicorn`: con l'ambiente virtuale attivo, `python` è quello del `.venv`, mentre il comando `uvicorn` da solo può partire con un'altra installazione di Python presente sul computer. Al primo avvio, e ogni volta che modifichi i documenti o il provider di embedding, indicizza la knowledge base (con ChromaDB già avviato). Con gli embedding locali, la prima esecuzione scarica il modello (circa 120 MB) e lo conserva in cache:
 
 ```bash
 cd backend && npm run ingest
 ```
+L'indicizzazione cancella e ricrea la collection, quindi si può rilanciare dopo ogni modifica ai documenti senza creare doppioni.
 
 Poi apri **http://localhost:5173**. In alto a destra la chat mostra lo stato dei tre servizi.
 
@@ -185,7 +186,7 @@ Il manuale `data/knowledge_base/manuale_ufficio_sinistri.md` è la base document
 |---|---|---|
 | **KPI-1: tempo mediano di liquidazione dei sinistri senza lesioni ≤ 40 giorni**, per centro e trimestre | Sul dataset pulito tutti i centri stanno tra 33 e 39 giorni, tranne Roma nel 4° trimestre 2025 (45) e nel 1° trimestre 2026 (43), effetto del rallentamento inserito nel generatore | Domanda ibrida "Rispettiamo i tempi previsti dalla procedura?": la soglia viene dai documenti, il confronto dai dati |
 | **Valore consolidato solo 6 mesi dopo la fine del trimestre** | Nel 2° trimestre 2026 la mediana scende a 25-27 giorni solo perché molti sinistri sono ancora aperti alla data di estrazione | Che l'agente non scambi un effetto di censura per un miglioramento; aggancio all'analisi Kaplan-Meier |
-| **Indicatori antifrode: polizza da meno di 30 giorni, denuncia oltre 60 giorni dopo l'accadimento** | Sono le due regole con cui il generatore alza la probabilità del flag antifrode | Domande ibride sulla frode; confronto con l'Isolation Forest |
+| **Indicatori antifrode: polizza da meno di 30 giorni, denuncia oltre 60 giorni dopo l'accadimento.** Gli indicatori attivano un controllo di primo livello del liquidatore; il flag si assegna solo se emergono elementi sospetti | Sono le due regole con cui il generatore alza la probabilità del flag antifrode, che resta probabilistico: tra i sinistri con almeno un indicatore è segnalato il 22,5%, contro il 2,4% degli altri | Domande ibride sulla frode; confronto con l'Isolation Forest |
 | **Liquidazione rapida Cristalli via App entro 7 giorni** | Nel dataset i Cristalli denunciati via App si chiudono in circa 5,5 giorni contro 10 | Domande sull'efficacia del canale App |
 | **Procedura eventi massivi, con l'esempio della grandinata del 19-25 luglio 2023** | È il picco inserito nel generatore per Lombardia e Veneto | Che l'agente colleghi il picco nei dati alla procedura |
 
@@ -195,5 +196,7 @@ Il valore di 40 giorni non viene da una norma: è un obiettivo interno scelto pe
 
 - Il manuale prevede che un danno non superiore alla franchigia non venga indennizzato (pratica "Senza seguito"). Il generatore invece liquida un importo minimo di 50 euro anche in questi casi: nel dataset pulito sono **13 sinistri** (6 Kasko, 3 Danni da acqua, 3 Eventi atmosferici, 1 Atti vandalici). È un limite del generatore, lasciato così per non alterare la sequenza casuale che produce dataset e anomalie.
 - Nel CSV la sigla `NA` indica la provincia di Napoli: va letta con `keep_default_na=False`, altrimenti pandas la interpreta come valore mancante (2.412 righe).
+- Nel dataset 97 sinistri risultano denunciati **dopo la data di estrazione** (30/06/2026), cosa impossibile in un'estrazione reale. Il generatore calcola la data di denuncia aggiungendo un ritardo alla data di accadimento anche per i sinistri avvenuti a ridosso della fine del periodo. Nei test l'agente li ha individuati ed esclusi da solo nelle analisi basate sulla data di denuncia.
+- **Risolta durante i test: il flag antifrode.** La prima versione del manuale (sezione 5.3) stabiliva che una pratica con almeno uno dei due indicatori principali "riceve il flag antifrode". I test hanno mostrato che nei dati è segnalato solo il 22,5% di queste pratiche. Il dataset è stato lasciato com'è ed è stato corretto il manuale (aggiornamento del 16 dicembre 2026): gli indicatori attivano un controllo di primo livello, e il flag viene assegnato solo se il controllo trova elementi sospetti. La sezione 5.2 è stata allineata di conseguenza. Dopo la correzione la knowledge base è stata indicizzata di nuovo.
 
 
