@@ -33,6 +33,14 @@ flowchart LR
 | `data_agent/` | Python, FastAPI, LangChain (agente pandas + ChatAnthropic), matplotlib/seaborn | Pulizia e analisi del CSV, generazione grafici, sintesi testuale |
 | ChromaDB | server locale (`chroma run`) | Archivio vettoriale della knowledge base |
 
+### Perché ChromaDB gira come servizio separato
+
+ChromaDB viene avviato come processo a sé (`chroma run`) e non dall'interno del backend. La scelta dipende dallo stack ed è coerente con l'architettura:
+
+- **Vincolo tecnico.** Il client JavaScript di ChromaDB (pacchetto `chromadb` su npm) funziona solo in modalità client-server: per comunicare ha bisogno di un server Chroma in esecuzione. La modalità integrata con salvataggio su disco (`PersistentClient`) esiste solo nel client Python. Un backend in Node.js deve quindi collegarsi a un'istanza server.
+- **Coerenza con i microservizi.** Il database vettoriale è un servizio indipendente: si può riavviare o aggiornare senza toccare il backend, e i dati restano su disco in `chroma_data/`.
+- **Il backend gestisce tutto il resto.** Configura la connessione (`backend/src/config.js`, letta dal `.env`), indicizza la knowledge base (`npm run ingest`, che ricrea la collection), esegue il retrieval semantico e controlla la salute del servizio con `GET /api/health`. L'interfaccia mostra lo stato di ChromaDB nell'indicatore dei servizi, aggiornato ogni 30 secondi.
+
 ## Struttura del progetto
 
 ```
