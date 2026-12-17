@@ -85,6 +85,7 @@ claims-hybrid-agent/
 ## Installazione
 
 Tutti i comandi partono dalla cartella principale del progetto.
+> **Windows.** I comandi sono scritti per PowerShell 7 o per un terminale bash (Git Bash, macOS, Linux). In Windows PowerShell 5.1 l'operatore `&&` non è supportato: esegui i comandi uno alla volta (per esempio `cd backend`, poi `npm install`, poi `cd ..`). Se `python --version` mostra una versione fuori dall'intervallo 3.11-3.13, crea l'ambiente con `py -3.12 -m venv .venv`. Se l'attivazione dell'ambiente virtuale è bloccata dai criteri di esecuzione degli script, esegui una volta `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
 **1. Variabili d'ambiente**
 
