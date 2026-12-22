@@ -1,20 +1,54 @@
-"""Creazione ed esecuzione dell'agente pandas (LangChain)."""
+"""Agente di analisi: Claude scrive codice pandas, la sandbox lo esegue, il ciclo si ripete.
 
-import os
+Sostituisce create_pandas_dataframe_agent di langchain-experimental, pacchetto in dismissione che
+eseguiva il codice nello stesso processo del servizio.
+"""
+
 import logging
-import warnings
-from pathlib import Path
+import os
+import time
+from collections.abc import Callable
+from dataclasses import dataclass, field
 
 import pandas as pd
 from langchain_anthropic import ChatAnthropic
 from langchain_core.callbacks import UsageMetadataCallbackHandler
-
-with warnings.catch_warnings():
-    # langchain-experimental segnala di essere in dismissione: vedi README, sezione "Note tecniche"
-    warnings.simplefilter("ignore", DeprecationWarning)
-    from langchain_experimental.agents import create_pandas_dataframe_agent
+from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 
 from prompts import CHART_NO, CHART_YES, DATA_DICTIONARY, PREFIX_TEMPLATE
+from sandbox import Sandbox
+
+log = logging.getLogger(__name__)
+
+# Esiti possibili di un'analisi: sostituiscono il testo "Agent stopped..." di LangChain
+COMPLETATA = "completata"
+LIMITE_PASSAGGI = "limite_passaggi"
+TEMPO_SCADUTO = "tempo_scaduto"
+TRONCATA = "troncata"
+RIFIUTATA = "rifiutata"
+
+STRUMENTO = {
+    "name": "esegui_python",
+    "description": (
+        "Esegue codice Python in un ambiente isolato, senza rete e senza accesso a file. "
+        "Il dataframe `df` è già caricato; pandas, numpy, matplotlib e seaborn sono disponibili. "
+        "Le variabili restano disponibili tra un'esecuzione e l'altra. "
+        "Restituisce ciò che il codice stampa e il valore dell'ultima espressione."
+    ),
+    "input_schema": {
+        "type": "object",
+        "properties": {"codice": {"type": "string", "description": "Codice Python da eseguire."}},
+        "required": ["codice"],
+    },
+}
+
+
+@dataclass
+class Risultato:
+    esito: str
+    testo: str = ""
+    codice: list[str] = field(default_factory=list)
+    grafico: bytes | None = None
 
 
 def build_llm() -> ChatAnthropic:
@@ -33,40 +67,19 @@ def build_llm() -> ChatAnthropic:
     return ChatAnthropic(**kwargs)
 
 
-def build_agent(
-    df: pd.DataFrame, want_chart: bool, chart_path: Path, cleaning_report: str
-):
-    path = chart_path.as_posix()
-    chart_instruction = (CHART_YES if want_chart else CHART_NO).format(path=path)
-    prefix = PREFIX_TEMPLATE.format(
+def build_prompt(df: pd.DataFrame, want_chart: bool, cleaning_report: str) -> str:
+    colonne = "\n".join(f"- {nome}: {tipo}" for nome, tipo in df.dtypes.items())
+    return PREFIX_TEMPLATE.format(
         data_dictionary=DATA_DICTIONARY,
         cleaning_report=cleaning_report,
-        chart_instruction=chart_instruction,
+        columns=colonne,
+        sample=df.head(3).to_csv(index=False),
+        chart_instruction=CHART_YES if want_chart else CHART_NO,
     )
-    return create_pandas_dataframe_agent(
-        build_llm(),
-        df,
-        agent_type="tool-calling",
-        prefix=prefix,
-        number_of_head_rows=5,
-        max_iterations=int(os.getenv("DATA_AGENT_MAX_ITERATIONS", "12")),
-        return_intermediate_steps=True,
-        verbose=os.getenv("DATA_AGENT_VERBOSE", "true").lower() == "true",
-        # L'agente esegue codice Python generato dall'LLM. Vedi README, sezione "Sicurezza".
-        allow_dangerous_code=True,
-    )
-
-
-def _extract_code(step) -> str:
-    action = step[0]
-    tool_input = getattr(action, "tool_input", "")
-    if isinstance(tool_input, dict):
-        return str(tool_input.get("query", tool_input))
-    return str(tool_input)
 
 
 def _to_text(output) -> str:
-    """L'output dell'agente può essere una stringa o una lista di blocchi di contenuto
+    """Il contenuto di un messaggio può essere una stringa o una lista di blocchi
     (formato nativo Anthropic). Restituisce sempre il solo testo."""
     if isinstance(output, str):
         return output
@@ -79,9 +92,6 @@ def _to_text(output) -> str:
                 parti.append(blocco.get("text", ""))
         return "\n".join(parti).strip()
     return str(output)
-
-
-log = logging.getLogger(__name__)
 
 
 def _log_usage(usage_by_model: dict) -> None:
@@ -105,16 +115,70 @@ def _log_usage(usage_by_model: dict) -> None:
         )
 
 
+def ciclo(
+    modello,
+    esegui: Callable[[str], tuple[bool, str]],
+    prompt: str,
+    domanda: str,
+    max_passaggi: int,
+    max_secondi: float,
+) -> Risultato:
+    """Ciclo ReAct: il modello chiede di eseguire codice finché non ha la risposta."""
+    scadenza = time.monotonic() + max_secondi
+    messaggi = [SystemMessage(prompt), HumanMessage(domanda)]
+    codice: list[str] = []
+
+    while True:
+        risposta = modello.invoke(messaggi)
+        motivo = risposta.response_metadata.get("stop_reason")
+        if motivo == "refusal":
+            return Risultato(RIFIUTATA, codice=codice)
+        if motivo == "max_tokens":
+            # testo o codice tagliati a metà: non si eseguono e non si presentano come completi
+            return Risultato(TRONCATA, codice=codice)
+        if not risposta.tool_calls:
+            return Risultato(COMPLETATA, _to_text(risposta.content), codice)
+        # Il controllo precede l'esecuzione: un risultato che il modello non leggerà non serve
+        if len(codice) + len(risposta.tool_calls) > max_passaggi:
+            return Risultato(LIMITE_PASSAGGI, codice=codice)
+
+        messaggi.append(risposta)
+        for chiamata in risposta.tool_calls:
+            blocco = str(chiamata["args"].get("codice", ""))
+            codice.append(blocco)
+            log.debug("Codice:\n%s", blocco)
+            ok, output = esegui(blocco)
+            log.debug("Output (ok: %s):\n%s", ok, output)
+            messaggi.append(
+                ToolMessage(
+                    content=output or "(nessun output: usa print)",
+                    tool_call_id=chiamata["id"],
+                    status="success" if ok else "error",
+                )
+            )
+            if time.monotonic() > scadenza:
+                return Risultato(TEMPO_SCADUTO, codice=codice)
+
+
 def run_analysis(
-    df: pd.DataFrame,
-    question: str,
-    want_chart: bool,
-    chart_path: Path,
-    cleaning_report: str,
-) -> tuple[str, list[str]]:
-    agent = build_agent(df, want_chart, chart_path, cleaning_report)
+    dati: dict, prompt: str, question: str, crea_sandbox=Sandbox
+) -> Risultato:
+    """Esegue un'analisi completa in una sandbox dedicata."""
     usage_cb = UsageMetadataCallbackHandler()
-    result = agent.invoke({"input": question}, config={"callbacks": [usage_cb]})
-    _log_usage(usage_cb.usage_metadata)
-    code = [_extract_code(s) for s in result.get("intermediate_steps", [])]
-    return _to_text(result["output"]), code
+    modello = build_llm().bind_tools([STRUMENTO]).with_config(callbacks=[usage_cb])
+    try:
+        with crea_sandbox(dati) as sandbox:
+            risultato = ciclo(
+                modello,
+                sandbox.esegui,
+                prompt,
+                question,
+                max_passaggi=int(os.getenv("DATA_AGENT_MAX_ITERATIONS", "16")),
+                max_secondi=float(os.getenv("DATA_AGENT_TIME_LIMIT_S", "150")),
+            )
+            if risultato.esito == COMPLETATA:
+                # il grafico di un'analisi incompleta non va mostrato
+                risultato.grafico = sandbox.grafico()
+    finally:
+        _log_usage(usage_cb.usage_metadata)
+    return risultato
