@@ -53,7 +53,10 @@ claims-hybrid-agent/
 │       └── components/       # messaggi, input, indicatore, badge strumenti, stato servizi
 ├── backend/                  # orchestratore Node.js
 │   └── src/
-│       ├── server.js         # API Express: /api/chat, /api/reset, /api/health, /charts
+│       ├── server.js         # avvio del server
+│       ├── app.js            # API Express: /api/chat, /api/reset, /api/health, /charts
+│       ├── errors.js         # errori mostrabili all'utente e traduzione degli errori dell'API
+│       ├── logger.js         # log strutturati con ID della richiesta
 │       ├── config.js         # lettura del file .env
 │       ├── sessions.js       # memoria conversazionale per sessione
 │       ├── agent/            # system prompt e ciclo ReAct (orchestrator.js)
@@ -156,7 +159,7 @@ Poi apri **http://localhost:5173**. In alto a destra la chat mostra lo stato dei
 2. Il backend recupera la cronologia della sessione e chiama Claude con due tool:
    - `cerca_documenti(query)`: embedding della domanda, ricerca semantica in ChromaDB, restituzione dei chunk con fonte e sezione;
    - `analizza_dati(domanda, grafico)`: inoltro al data agent Python, che restituisce sintesi e nome del grafico.
-3. Claude decide quale tool usare (`stop_reason: tool_use`), il backend esegue i tool e restituisce i risultati (`tool_result`); il ciclo continua fino alla risposta finale o a `MAX_TOOL_ITERATIONS`. Per le domande che confrontano regole e dati usa entrambi.
+3. Claude decide quale tool usare (`stop_reason: tool_use`), il backend valida i parametri con zod, esegue i tool (in parallelo se Claude ne chiede più di uno nello stesso turno) e restituisce i risultati (`tool_result`); il ciclo continua fino alla risposta finale o a `MAX_TOOL_ITERATIONS`. Per le domande che confrontano regole e dati usa entrambi.
 4. La risposta finale, i grafici e l'elenco degli strumenti usati tornano al frontend, che li visualizza.
 
 ## Esempi
@@ -200,21 +203,40 @@ Le schermate vengono dalle prove del 16 dicembre 2026. I badge colorati sopra og
 
 ## Test automatici
 
-I test del data agent non chiamano Claude, quindi non costano nulla. Quelli sull'isolamento usano il container vero e vengono saltati se Docker è spento o l'immagine manca.
+I test non chiamano Claude, quindi non costano nulla. Quelli sull'isolamento usano il container vero e vengono saltati se Docker è spento o l'immagine manca.
 
 ```bash
 pip install -r data_agent/requirements-dev.txt
 cd data_agent && python -m pytest
 ```
 
+Per il backend (test runner incluso in Node.js, nessun pacchetto in più):
+
+```bash
+cd backend && npm test
+```
+
 ## Robustezza e gestione degli errori
 
 - **Analisi incomplete:** il data agent distingue analisi completata, limite di passaggi (16, `DATA_AGENT_MAX_ITERATIONS`), tempo massimo (150 secondi, `DATA_AGENT_TIME_LIMIT_S`), risposta troncata e rifiuto del modello. Solo la prima restituisce sintesi e grafico; le altre rispondono 422 con un'indicazione per l'orchestratore.
 - **Codice bloccato o troppo pesante:** ogni blocco ha 30 secondi (`SANDBOX_EXEC_TIMEOUT_S`). Se il container esaurisce la memoria o non risponde, viene sostituito e l'agente può riprovare.
-- **Errori interni:** il dettaglio delle eccezioni resta nel log del data agent e non arriva nella risposta.
+- **Errori interni:** il dettaglio delle eccezioni resta nei log e non arriva nella risposta, che riporta invece il codice della richiesta.
+- **API di Claude sovraccarica:** su 429, 529, altri 5xx ed errori di rete l'SDK riprova con attesa crescente (`CLAUDE_MAX_RETRIES`, 4 tentativi oltre al primo). Se non basta, la risposta è un 503 con un messaggio chiaro.
+- **Risposte interrotte:** l'orchestratore controlla `stop_reason`. Con `max_tokens` il testo parziale è segnalato come incompleto e un'eventuale richiesta di tool tagliata non viene eseguita; con `refusal` l'utente riceve un messaggio e lo scambio non entra nella cronologia.
 - **Tentativi dell'orchestratore:** dopo un'analisi fallita l'orchestratore può fare al massimo un secondo tentativo, con una richiesta più semplice. Il ciclo complessivo è limitato da `MAX_TOOL_ITERATIONS`.
 - **Formato della risposta:** LangChain a volte restituisce l'output come lista di blocchi Anthropic invece che come testo. `agent.py` estrae solo i blocchi di testo, così un'analisi riuscita non va persa per un errore di validazione.
 - **Stato dei servizi:** il frontend interroga `/api/health` ogni 30 secondi e a ogni domanda. Il backend controlla ChromaDB e il data agent, con un timeout di 3 secondi su quest'ultimo, quindi un servizio spento o bloccato diventa rosso senza ricaricare la pagina.
+
+## Log
+
+Backend e data agent scrivono una riga JSON per evento, con gli stessi campi: `ts`, `livello`, `servizio`, `requestId`, `evento`. L'ID nasce nel backend, passa al data agent nell'header `X-Request-ID` e compare nei messaggi di errore della chat: cercandolo nei due log si ricostruisce l'intera richiesta.
+
+| Variabile | Valori | Predefinito |
+|---|---|---|
+| `LOG_LEVEL` | `debug`, `info`, `warn`, `error` | `info` |
+| `LOG_FORMAT` | `json`, `testo` (più leggibile nel terminale) | `json` |
+
+A livello `info` compaiono tempi, token, strumenti ed esiti, ma non il testo delle domande, che può contenere dati personali. A livello `debug` si aggiungono domande, codice generato e relativi output.
 
 ## Note tecniche
 
@@ -345,7 +367,7 @@ Sono emersi anche due problemi non voluti: la sigla `NA` di Napoli letta come va
 
 ## Costi e ottimizzazioni
 
-Il progetto usa Claude Sonnet 5.5 sia per l'orchestratore sia per il data agent. Prezzi per milione di token: 2 USD in input, 10 USD in output, 2,50 USD per la scrittura in cache e 0,10 USD per la lettura dalla cache. Ogni chiamata scrive nel terminale una riga `[token]` con input, cache e output, da cui sono ricavati i costi qui sotto.
+Il progetto usa Claude Sonnet 5.5 sia per l'orchestratore sia per il data agent. Prezzi per milione di token: 2 USD in input, 10 USD in output, 2,50 USD per la scrittura in cache e 0,10 USD per la lettura dalla cache. Ogni chiamata registra nel log un evento `token` con input, cache e output, da cui sono ricavati i costi qui sotto.
 
 | Tipo di domanda | Costo medio misurato |
 |---|---|

@@ -26,6 +26,8 @@ export const config = {
   anthropicApiKey: required("ANTHROPIC_API_KEY"),
   claudeModel: process.env.CLAUDE_MODEL || "claude-sonnet-5-5",
   maxTokens: Number(process.env.CLAUDE_MAX_TOKENS || 4096),
+  claudeMaxRetries: Number(process.env.CLAUDE_MAX_RETRIES || 4),
+  claudeTimeoutMs: Number(process.env.CLAUDE_TIMEOUT_MS || 120000),
 
   // Embedding per la RAG (Anthropic non offre un modello di embedding)
   embeddingProvider,

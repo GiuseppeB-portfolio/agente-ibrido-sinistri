@@ -7,7 +7,11 @@ export async function sendMessage(message, sessionId) {
     body: JSON.stringify({ message, sessionId }),
   })
   const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(data.error || `Errore ${res.status}`)
+  if (!res.ok) {
+    // Il codice permette di ritrovare la richiesta nei log del backend e del data agent
+    const codice = data.requestId ? ` (codice richiesta: ${data.requestId.slice(0, 8)})` : ''
+    throw new Error((data.error || `Errore ${res.status}`) + codice)
+  }
   return data // { reply, charts, steps }
 }
 

@@ -15,6 +15,7 @@ from langchain_anthropic import ChatAnthropic
 from langchain_core.callbacks import UsageMetadataCallbackHandler
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 
+from logs import evento
 from prompts import CHART_NO, CHART_YES, DATA_DICTIONARY, PREFIX_TEMPLATE
 from sandbox import Sandbox
 
@@ -58,6 +59,8 @@ def build_llm() -> ChatAnthropic:
         "max_tokens": int(os.getenv("DATA_AGENT_MAX_TOKENS", "4096")),
         # la risposta arriva intera al backend: lo streaming token per token non serve
         "disable_streaming": True,
+        # tentativi con attesa crescente su 429, 5xx ed errori di rete: li gestisce l'SDK
+        "max_retries": int(os.getenv("CLAUDE_MAX_RETRIES", "4")),
         # caching automatico dei prompt: riduce il costo dei passaggi successivi dell'agente
         "model_kwargs": {"cache_control": {"type": "ephemeral"}},
     }
@@ -95,7 +98,7 @@ def _to_text(output) -> str:
 
 
 def _log_usage(usage_by_model: dict) -> None:
-    """Stampa i token consumati dall'agente, con lo stesso formato del backend Node."""
+    """Registra i token consumati dall'agente, con gli stessi campi del backend Node."""
     for modello, u in usage_by_model.items():
         d = u.get("input_token_details") or {}
         letta = d.get("cache_read") or 0
@@ -105,13 +108,15 @@ def _log_usage(usage_by_model: dict) -> None:
             + (d.get("ephemeral_1h_input_tokens") or 0)
         )
         normali = (u.get("input_tokens") or 0) - letta - scritta
-        log.info(
-            "[token] data agent (%s) | input %d | cache scritta %d | cache letta %d | output %d",
-            modello,
-            normali,
-            scritta,
-            letta,
-            u.get("output_tokens") or 0,
+        evento(
+            log,
+            logging.INFO,
+            "token",
+            modello=modello,
+            input=normali,
+            cacheScritta=scritta,
+            cacheLetta=letta,
+            output=u.get("output_tokens") or 0,
         )
 
 
@@ -146,9 +151,8 @@ def ciclo(
         for chiamata in risposta.tool_calls:
             blocco = str(chiamata["args"].get("codice", ""))
             codice.append(blocco)
-            log.debug("Codice:\n%s", blocco)
             ok, output = esegui(blocco)
-            log.debug("Output (ok: %s):\n%s", ok, output)
+            evento(log, logging.DEBUG, "esecuzione", ok=ok, codice=blocco, output=output)
             messaggi.append(
                 ToolMessage(
                     content=output or "(nessun output: usa print)",

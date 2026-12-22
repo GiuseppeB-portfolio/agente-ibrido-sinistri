@@ -21,6 +21,8 @@ import uuid
 
 import pandas as pd
 
+from logs import evento
+
 log = logging.getLogger(__name__)
 
 FIRMA_PNG = b"\x89PNG\r\n\x1a\n"
@@ -106,7 +108,7 @@ class Sandbox:
             # il worker si ferma da solo; il margine serve se il codice blocca il suo timer
             risposta = self._chiedi(richiesta, self._secondi + 5)
         except SandboxInterrotta as exc:
-            log.warning("Sandbox interrotta (%s): ne apro una nuova", exc)
+            evento(log, logging.WARNING, "sandbox_riavviata", motivo=str(exc))
             self._chiudi()
             self._avvia()
             return False, (
@@ -196,6 +198,6 @@ class Sandbox:
                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15, check=False,
                     )  # fmt: skip
                 except (OSError, subprocess.TimeoutExpired):
-                    log.error("Impossibile fermare il container %s", self._nome)
+                    evento(log, logging.ERROR, "container_non_fermato", nome=self._nome)
             processo.kill()
             processo.wait(timeout=5)

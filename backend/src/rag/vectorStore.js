@@ -2,6 +2,7 @@
 // e passati esplicitamente a Chroma, così indicizzazione e ricerca usano sempre lo stesso modello.
 import { ChromaClient } from "chromadb";
 import { config, embeddingModelId } from "../config.js";
+import { ErroreStrumento } from "../errors.js";
 import { embed } from "../services/embeddings.js";
 
 const client = new ChromaClient({ host: config.chromaHost, port: config.chromaPort });
@@ -38,7 +39,7 @@ export async function searchDocuments(query, k = config.ragTopK) {
   const collection = await getCollection();
   const indexedWith = collection.metadata?.embedding_model;
   if (indexedWith && indexedWith !== embeddingModelId) {
-    throw new Error(
+    throw new ErroreStrumento(
       `La knowledge base è indicizzata con "${indexedWith}" ma ora è configurato "${embeddingModelId}". Rilancia: npm run ingest`
     );
   }
