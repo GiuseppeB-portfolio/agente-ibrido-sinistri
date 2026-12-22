@@ -33,11 +33,15 @@ def build_llm() -> ChatAnthropic:
     return ChatAnthropic(**kwargs)
 
 
-def build_agent(df: pd.DataFrame, want_chart: bool, chart_path: Path):
+def build_agent(
+    df: pd.DataFrame, want_chart: bool, chart_path: Path, cleaning_report: str
+):
     path = chart_path.as_posix()
     chart_instruction = (CHART_YES if want_chart else CHART_NO).format(path=path)
     prefix = PREFIX_TEMPLATE.format(
-        data_dictionary=DATA_DICTIONARY, chart_instruction=chart_instruction
+        data_dictionary=DATA_DICTIONARY,
+        cleaning_report=cleaning_report,
+        chart_instruction=chart_instruction,
     )
     return create_pandas_dataframe_agent(
         build_llm(),
@@ -102,9 +106,13 @@ def _log_usage(usage_by_model: dict) -> None:
 
 
 def run_analysis(
-    df: pd.DataFrame, question: str, want_chart: bool, chart_path: Path
+    df: pd.DataFrame,
+    question: str,
+    want_chart: bool,
+    chart_path: Path,
+    cleaning_report: str,
 ) -> tuple[str, list[str]]:
-    agent = build_agent(df, want_chart, chart_path)
+    agent = build_agent(df, want_chart, chart_path, cleaning_report)
     usage_cb = UsageMetadataCallbackHandler()
     result = agent.invoke({"input": question}, config={"callbacks": [usage_cb]})
     _log_usage(usage_cb.usage_metadata)

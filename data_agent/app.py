@@ -19,13 +19,13 @@ matplotlib.use(
     "Agg"
 )  # nessuna finestra grafica: i grafici vengono solo salvati su file
 
-import pandas as pd
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from agent import run_analysis
+from cleaning import carica_e_pulisci
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT_DIR / ".env")
@@ -42,10 +42,10 @@ CHARTS_DIR.mkdir(exist_ok=True)
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [data_agent] %(message)s")
 log = logging.getLogger(__name__)
 
-# Il CSV viene letto UNA volta, così com'è (sporco): la pulizia è compito dell'agente.
-# keep_default_na=False: altrimenti pandas legge la sigla "NA" (Napoli) come valore mancante.
-DF = pd.read_csv(DATASET_PATH, keep_default_na=False, na_values=[""])
-log.info("Dataset caricato: %s (%d righe, %d colonne)", DATASET_PATH.name, *DF.shape)
+# Il CSV viene letto e pulito UNA volta, all'avvio: l'agente lavora sul dataframe già pulito.
+DF, REPORT_PULIZIA = carica_e_pulisci(DATASET_PATH)
+log.info("Dataset caricato e pulito: %s (%d righe, %d colonne)", DATASET_PATH.name, *DF.shape)
+log.info("Report di pulizia:\n%s", REPORT_PULIZIA.come_testo())
 
 app = FastAPI(title="Data agent - Sinistri Penisola Assicurazioni")
 
@@ -74,7 +74,12 @@ async def analyze(req: AnalyzeRequest):
     try:
         # l'agente è sincrono: lo eseguiamo in un thread per non bloccare il server
         summary, code = await run_in_threadpool(
-            run_analysis, DF.copy(), req.question, req.chart, chart_path
+            run_analysis,
+            DF.copy(),
+            req.question,
+            req.chart,
+            chart_path,
+            REPORT_PULIZIA.come_testo(),
         )
     except Exception as exc:  # noqa: BLE001
         log.exception("Errore durante l'analisi")
