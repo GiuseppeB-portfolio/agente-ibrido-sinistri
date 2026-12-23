@@ -1,5 +1,5 @@
 import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
+import { MARKDOWN } from '../markdown.js'
 import { shortSection } from '../sezione.js'
 
 // Testo esatto dei paragrafi citati, restituito dall'API insieme alla risposta: rende verificabili le fonti
@@ -12,7 +12,7 @@ export default function Citations({ citations, open, onToggle }) {
           <li key={i}>
             <strong>{shortSection(c.sezione)}</strong> <span className="step-detail">{c.documento}</span>
             <blockquote className="markdown">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{c.testo}</ReactMarkdown>
+              <ReactMarkdown {...MARKDOWN}>{c.testo}</ReactMarkdown>
             </blockquote>
           </li>
         ))}

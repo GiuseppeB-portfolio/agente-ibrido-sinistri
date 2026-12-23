@@ -1,6 +1,6 @@
 import { memo, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
+import { MARKDOWN_CON_RICHIAMI } from '../markdown.js'
 import { shortSection } from '../sezione.js'
 import Citations from './Citations.jsx'
 import ToolSteps from './ToolSteps.jsx'
@@ -31,8 +31,8 @@ export default memo(function ChatMessage({ message }) {
   const [fontiAperte, setFontiAperte] = useState(false)
 
   const link = ({ href, children }) => {
-    if (!href?.startsWith(NOTE)) return <a href={href} target="_blank" rel="noreferrer">{children}</a>
-    const citazione = citazioni[Number(href.slice(NOTE.length)) - 1]
+    const citazione = href?.startsWith(NOTE) && citazioni[Number(href.slice(NOTE.length)) - 1]
+    if (!citazione) return children // un link esterno resta testo semplice
     return (
       <sup>
         <button type="button" className="citation-mark" title={shortSection(citazione.sezione)} onClick={() => setFontiAperte(true)}>
@@ -51,7 +51,7 @@ export default memo(function ChatMessage({ message }) {
           <p>{content}</p>
         ) : (
           <div className="markdown">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ a: link }}>
+            <ReactMarkdown {...MARKDOWN_CON_RICHIAMI} components={{ a: link }}>
               {conRichiami(content, citazioni.length)}
             </ReactMarkdown>
           </div>

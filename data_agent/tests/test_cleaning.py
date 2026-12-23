@@ -14,7 +14,7 @@ from cleaning import COLONNE_DATA, carica_e_pulisci, leggi_csv, pulisci
 DATI = Path(__file__).resolve().parents[2] / "data"
 
 RIGA = {
-    "id_sinistro": "SIN-1", "data_accadimento": "2024-03-01", "data_denuncia": "2024-03-03",
+    "id_sinistro": "SIN-2024-000001", "data_accadimento": "2024-03-01", "data_denuncia": "2024-03-03",
     "data_chiusura": "2024-04-02", "regione": "Lazio", "provincia": "RM", "ramo": "Auto",
     "garanzia": "Kasko", "tipo_danno": "Cose", "canale_denuncia": "App", "stato": "Liquidato",
     "franchigia": 500, "importo_riservato": "2000.0", "importo_liquidato": "1500.0",

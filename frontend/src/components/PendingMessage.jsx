@@ -1,5 +1,5 @@
 import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
+import { MARKDOWN } from '../markdown.js'
 import { descrivi } from '../attesa.js'
 import { Badges } from './ToolSteps.jsx'
 
@@ -11,7 +11,7 @@ export default function PendingMessage({ attesa }) {
         {attesa.strumenti.length > 0 && <div className="tool-steps"><Badges steps={attesa.strumenti} /></div>}
         {attesa.testo && (
           <div className="markdown">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{attesa.testo}</ReactMarkdown>
+            <ReactMarkdown {...MARKDOWN}>{attesa.testo}</ReactMarkdown>
           </div>
         )}
         <div className="typing">

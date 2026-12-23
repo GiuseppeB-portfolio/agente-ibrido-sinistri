@@ -46,6 +46,32 @@ ALIAS_GARANZIE = {
     "danno da acqua": "Danni da acqua",
 }
 STATI = ["Aperto", "Liquidato", "Respinto", "Senza seguito"]
+# Colonne che la pipeline non deve correggere: un valore diverso da questi non è previsto.
+# Le colonne di testo finiscono nel prompt dell'agente: un testo libero sarebbe un canale per istruzioni malevole.
+VALORI_AMMESSI = {
+    "macroarea": {"Nord", "Centro", "Sud"},
+    "regione": {regione for _, regione in PROVINCE.values()},
+    "ramo": {"Auto", "Casa"},
+    "tipo_danno": {"Solo cose", "Lesioni lievi", "Lesioni gravi", "Cose"},
+    "canale_denuncia": {"Agenzia", "App", "Call center", "Email"},
+    "centro_liquidazione": {"Milano", "Roma", "Napoli"},
+    "motivo_rifiuto": {
+        "Apparecchio con più di 10 anni", "Assenza di segni di effrazione", "Attività professionale esclusa",
+        "Chiavi lasciate a bordo del veicolo", "Conducente non abilitato alla guida",
+        "Danno a beni all'aperto non coperti", "Danno a familiari conviventi", "Danno da usura",
+        "Danno non riconducibile a rottura accidentale", "Danno preesistente alla stipula",
+        "Documentazione incompleta", "Dolo dell'assicurato", "Evento atmosferico non documentato",
+        "Guida in stato di ebbrezza", "Infiltrazione lenta e graduale", "Mancata denuncia all'autorità",
+        "Mancata manutenzione dell'impianto", "Massimale annuo esaurito",
+        "Responsabilità esclusiva della controparte",
+    },
+}  # fmt: skip
+FORMATI_CODICE = {
+    "id_sinistro": r"SIN-\d{4}-\d{6}",
+    "numero_polizza": r"(?:AU|CA)\d{7}",
+    "liquidatore": r"LIQ-[A-Z]\d{2}",
+    "franchigia": r"\d+(?:\.0)?",
+}
 FLAG = {"1": 1, "0": 0, "si": 1, "sì": 1, "no": 0, "true": 1, "false": 0}
 
 FORMATI_DATA = ["%Y-%m-%d", "%d/%m/%Y", "%Y/%m/%d"]
@@ -105,6 +131,7 @@ def carica_e_pulisci(path: str | Path) -> tuple[pd.DataFrame, ReportPulizia]:
 def pulisci(grezzo: pd.DataFrame) -> tuple[pd.DataFrame, ReportPulizia]:
     """Applica tutte le regole, in ordine, su una copia del dataframe."""
     report = ReportPulizia(righe_iniziali=len(grezzo))
+    _controlla_valori(grezzo)
     df = grezzo.drop_duplicates().reset_index(drop=True)
     report.registra(
         "duplicati", "riga intera", len(grezzo) - len(df), "duplicati esatti rimossi"
@@ -120,6 +147,26 @@ def pulisci(grezzo: pd.DataFrame) -> tuple[pd.DataFrame, ReportPulizia]:
 
     report.righe_finali = len(df)
     return df, report
+
+
+# --- Valori ammessi --------------------------------------------------------------------
+def _controlla_valori(df: pd.DataFrame) -> None:
+    """Ferma il servizio davanti a colonne o valori non previsti. I mancanti sono ammessi.
+
+    Le altre colonne (provincia, garanzia, stato, date, importi, flag) sono controllate dalle regole che le puliscono.
+    """
+    previste = {*VALORI_AMMESSI, *FORMATI_CODICE, *COLONNE_DATA, *COLONNE_IMPORTO,
+                "provincia", "garanzia", "stato", "giorni_da_inizio_polizza", "flag_antifrode"}  # fmt: skip
+    if ignote := [c for c in df.columns if c not in previste]:
+        raise ValueError(f"Colonne non previste: {ignote[:5]}")
+    for colonna in df.columns.intersection([*VALORI_AMMESSI, *FORMATI_CODICE]):
+        valori = df[colonna].dropna().astype("string")
+        if colonna in VALORI_AMMESSI:
+            validi = valori.isin(VALORI_AMMESSI[colonna])
+        else:
+            validi = valori.str.fullmatch(FORMATI_CODICE[colonna])
+        if not validi.all():
+            raise ValueError(f"Valori non riconosciuti in '{colonna}': {sorted(valori[~validi].unique())[:5]}")
 
 
 # --- Categorie ------------------------------------------------------------------------
