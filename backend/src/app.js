@@ -7,6 +7,7 @@ import { z } from "zod";
 import { config } from "./config.js";
 import { comeRispostaHttp } from "./errors.js";
 import { conRichiesta, idRichiesta, log } from "./logger.js";
+import { senzaRichiami } from "./agent/citazioni.js";
 import { runAgent } from "./agent/orchestrator.js";
 import { leggiRisposta, salvaRisposta } from "./cacheRisposte.js";
 import { appendTurn, creaSessione, getHistory, resetSession } from "./sessions.js";
@@ -65,7 +66,7 @@ export function creaApp({ agente = runAgent } = {}) {
     const { esito, ...risultato } = completa;
     const sessione = sessionId ?? creaSessione();
     // Una richiesta rifiutata resterebbe nel contesto e farebbe rifiutare anche le successive
-    if (esito !== "rifiutata") appendTurn(sessione, message, risultato.reply);
+    if (esito !== "rifiutata") appendTurn(sessione, message, senzaRichiami(risultato.reply));
     log.info("chat", { sessione: sessione.slice(0, 8), esito, cache: Boolean(salvata), strumenti: risultato.steps.map((s) => s.tool) });
     res.json({ ...risultato, sessionId: sessione });
   });

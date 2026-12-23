@@ -16,11 +16,11 @@ mock.timers.enable({ apis: ["Date"], now: Date.now() });
 
 const chiamate = [];
 let prossima;
-const server = creaApp({ agente: async (h, m) => { chiamate.push({ cronologia: h.length, m }); return prossima; } }).listen(0, "127.0.0.1");
+const server = creaApp({ agente: async (h, m) => { chiamate.push({ cronologia: h.length, m, testi: h.map((t) => t.content) }); return prossima; } }).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 after(() => { server.close(); fs.rmSync(config.chartsDir, { recursive: true }); });
 
-const risposta = (extra = {}) => ({ esito: "completata", reply: "r", charts: [], steps: [{ tool: "analizza_dati", ok: true }], ...extra });
+const risposta = (extra = {}) => ({ esito: "completata", reply: "r[^1]", citazioni: [{ testo: "t" }], charts: [], steps: [{ tool: "analizza_dati", ok: true }], ...extra });
 beforeEach(() => { chiamate.length = 0; prossima = risposta(); });
 
 async function chiedi(message, sessionId) {
@@ -93,9 +93,11 @@ test("domanda ripetuta: arriva dalla cache, anche con maiuscole e spazi diversi"
   assert.ok(Date.parse(seconda.dallaCache));
   assert.equal(seconda.esito, undefined);
   assert.notEqual(seconda.sessionId, prima.sessionId);
+  assert.deepEqual(seconda.citazioni, [{ testo: "t" }]);
   // La risposta dalla cache entra nella cronologia: la domanda successiva ha il contesto
   await chiedi("e per il 2025?", seconda.sessionId);
   assert.equal(chiamate.at(-1).cronologia, 2);
+  assert.equal(chiamate.at(-1).testi[1], "r"); // senza i richiami alle citazioni
 });
 
 test("domande simili ma diverse non condividono la risposta", async () => {

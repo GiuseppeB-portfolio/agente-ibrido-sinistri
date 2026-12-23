@@ -18,9 +18,9 @@ export function leggiRisposta(domanda) {
 }
 
 /** Salva solo risposte complete, ottenute con gli strumenti e senza errori: un guasto temporaneo non va ripetuto. */
-export function salvaRisposta(domanda, { esito, reply, charts, steps }) {
+export function salvaRisposta(domanda, { esito, reply, citazioni, charts, steps }) {
   if (esito !== "completata" || steps.length === 0 || !steps.every((s) => s.ok)) return;
-  risposte.set(chiave(domanda), { esito, reply, charts, steps, dallaCache: new Date().toISOString() });
+  risposte.set(chiave(domanda), { esito, reply, citazioni, charts, steps, dallaCache: new Date().toISOString() });
 }
 
 export const pulisciRisposte = () => risposte.pulisci();

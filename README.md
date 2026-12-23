@@ -18,7 +18,7 @@ flowchart LR
     U[Utente] --> FE[Frontend React<br/>Vite :5173]
     FE -->|POST /api/chat| BE[Backend Node.js<br/>Express :3001<br/>orchestratore LLM]
     BE -->|tool use| LLM[(Claude API)]
-    BE -->|embedding| EMB[Modello locale<br/>o Voyage AI]
+    BE -->|embedding e reranking| EMB[Modelli locali<br/>o Voyage AI per gli embedding]
     BE -->|cerca_documenti| CH[(ChromaDB<br/>:8000)]
     BE -->|analizza_dati<br/>POST /analyze| DA[Data agent Python<br/>FastAPI :8001<br/>agente pandas]
     DA -->|codice generato| SB[Sandbox Docker<br/>senza rete, sola lettura]
@@ -30,7 +30,7 @@ flowchart LR
 | Componente | Tecnologia | Ruolo |
 |---|---|---|
 | `frontend/` | React 19 + Vite | Chat con memoria di sessione, indicatore di digitazione, rendering Markdown e grafici, badge degli strumenti usati |
-| `backend/` | Node.js, Express, SDK Anthropic, client ChromaDB, transformers.js | Endpoint `/api/chat`, memoria conversazionale, ciclo ReAct con tool use, RAG con embedding |
+| `backend/` | Node.js, Express, SDK Anthropic, client ChromaDB, transformers.js | Endpoint `/api/chat`, memoria conversazionale, ciclo ReAct con tool use, RAG con ricerca ibrida, reranking e citazioni |
 | `data_agent/` | Python, FastAPI, LangChain (ChatAnthropic), Docker | Pulizia deterministica del CSV, agente pandas che analizza i dati, genera i grafici e scrive la sintesi |
 | ChromaDB | server locale (`chroma run`) | Archivio vettoriale della knowledge base |
 
@@ -61,10 +61,11 @@ claims-hybrid-agent/
 │       ├── sessions.js       # memoria conversazionale per sessione
 │       ├── cacheRisposte.js  # cache delle risposte alle domande ripetute
 │       ├── scadenze.js       # voci in memoria con scadenza (sessioni e cache)
-│       ├── agent/            # system prompt e ciclo ReAct (orchestrator.js)
-│       ├── services/         # client Claude e calcolo degli embedding
+│       ├── agent/            # system prompt, ciclo ReAct (orchestrator.js) e citazioni
+│       ├── services/         # client Claude, embedding e reranker
 │       ├── tools/            # definizione e implementazione dei tool
-│       └── rag/              # chunking, ChromaDB, script di indicizzazione
+│       └── rag/              # chunking, BM25, ricerca ibrida, ChromaDB, indicizzazione
+│   └── valutazione/          # domande con sezione attesa e misura della ricerca
 ├── data_agent/               # microservizio Python
 │   ├── app.py                # API FastAPI: /analyze, /health
 │   ├── cleaning.py           # pulizia deterministica del dataset
@@ -147,7 +148,7 @@ Servono **quattro terminali**, avviati in questo ordine. Nei terminali Python at
 | 3 | Backend | `cd backend && npm start` | 3001 |
 | 4 | Frontend | `cd frontend && npm run dev` | 5173 |
 
-> Per il data agent usa `python -m uvicorn` e non solo `uvicorn`: con l'ambiente virtuale attivo, `python` è quello del `.venv`, mentre il comando `uvicorn` da solo può partire con un'altra installazione di Python presente sul computer. Al primo avvio, e ogni volta che modifichi i documenti o il provider di embedding, indicizza la knowledge base (con ChromaDB già avviato). Con gli embedding locali, la prima esecuzione scarica il modello (circa 120 MB) e lo conserva in cache:
+> Per il data agent usa `python -m uvicorn` e non solo `uvicorn`: con l'ambiente virtuale attivo, `python` è quello del `.venv`, mentre il comando `uvicorn` da solo può partire con un'altra installazione di Python presente sul computer. Al primo avvio, e ogni volta che modifichi i documenti o il provider di embedding, indicizza la knowledge base (con ChromaDB già avviato). Con gli embedding locali, la prima esecuzione scarica il modello di embedding (circa 120 MB) e quello di reranking (circa 300 MB) e li conserva in cache:
 
 ```bash
 cd backend && npm run ingest
@@ -160,14 +161,40 @@ Poi apri **http://localhost:5173**. In alto a destra la chat mostra lo stato dei
 
 1. Il frontend invia il messaggio a `POST /api/chat`. Alla prima domanda il backend crea la sessione e ne restituisce l'identificativo, che il frontend allega alle domande successive.
 2. Il backend recupera la cronologia della sessione e chiama Claude con due tool:
-   - `cerca_documenti(query)`: embedding della domanda, ricerca semantica in ChromaDB, restituzione dei chunk con fonte e sezione;
+   - `cerca_documenti(query)`: ricerca per significato in ChromaDB e per parole con BM25, reranking, scarto dei brani non pertinenti e invio a Claude come blocchi citabili;
    - `analizza_dati(domanda, grafico)`: inoltro al data agent Python, che restituisce sintesi e nome del grafico.
 3. Claude decide quale tool usare (`stop_reason: tool_use`), il backend valida i parametri con zod, esegue i tool (in parallelo se Claude ne chiede più di uno nello stesso turno) e restituisce i risultati (`tool_result`); il ciclo continua fino alla risposta finale o a `MAX_TOOL_ITERATIONS`. Per le domande che confrontano regole e dati usa entrambi.
 4. La risposta finale, i grafici e l'elenco degli strumenti usati tornano al frontend, che li visualizza.
 
+## Ricerca nei documenti
+
+1. **Due ricerche indipendenti**, 10 candidati ciascuna: vettori in ChromaDB (significato) e BM25 (parole esatte come "art. 148" o "KPI-1"). BM25 è scritto in `bm25.js`, senza dipendenze, e si ricostruisce da solo quando la collection cambia.
+2. **Fusione** con Reciprocal Rank Fusion, che usa le posizioni e non i punteggi, non confrontabili tra loro.
+3. **Reranking locale** con `Horizon-Labs/multilingual-reranker-small` (Apache 2.0): legge domanda e brano insieme e assegna un punteggio.
+4. **Soglia** sul punteggio (`RERANKER_MIN_SCORE`): sotto, il brano viene scartato; se non ne resta nessuno, Claude riceve "Nessun documento pertinente trovato".
+5. **Citazioni native**: i brani arrivano a Claude come blocchi `search_result`. Ogni citazione contiene il paragrafo esatto, restituito dall'API e non riscritto dal modello; nella chat si apre con il numero accanto alla frase.
+
+### Misure
+
+Con `npm run valuta-rag` (nella cartella `backend`, senza chiamate a Claude). Le domande di *taratura* hanno guidato la scelta del modello e della soglia. Quelle di *verifica* sono state scritte dopo e hanno portato un solo ritocco, la soglia da -3,5 a -4: la colonna sulla soglia va letta tenendone conto.
+
+| Insieme | Metodo | Sezione giusta al 1° posto | Tra i primi 5 | Fuori tema bloccate |
+|---|---|---|---|---|
+| Taratura (30 + 15) | solo vettori | 25 | 28 | 0 su 15 |
+| | ibrida senza reranking | 24 | 28 | 0 su 15 |
+| | **ibrida + reranking + soglia** | **28** | **29** | **7 su 15** |
+| Verifica (15 + 10) | solo vettori | 12 | 15 | 0 su 10 |
+| | ibrida senza reranking | 13 | 15 | 0 su 10 |
+| | **ibrida + reranking + soglia** | **14** | **15** | **5 su 10** |
+
+- **Perché la soglia non è sulla distanza.** Le distanze di `multilingual-e5-small` si sovrappongono: "franchigia della garanzia infortuni del conducente", assente dal manuale, sta a 0,132; "art. 2952", presente, a 0,189. Una soglia che non scarti domande buone avrebbe fermato 3 domande fuori tema su 15.
+- **Cosa la soglia non fa.** Lascia passare circa metà delle domande fuori tema, soprattutto quelle vicine al settore (garanzie che Penisola non offre). È voluto: scartare un brano utile è peggio che passarne uno inutile, e in quel caso è Claude a dover dire che il manuale non contiene la risposta.
+- **Contributo delle parti.** Con 50 brani i vettori da soli funzionavano già bene. BM25 da solo non migliora i totali, ma recupera i termini esatti; il guadagno principale viene dal reranking.
+- **Costo.** Il reranking è gratuito ma aggiunge attesa: sul PC di sviluppo (Intel i7-1255U) circa 1 secondo per 13 brani con il terminale in primo piano e circa 4 con il terminale sullo sfondo, perché Windows riduce la velocità dei programmi che non sono in primo piano. I brani vengono valutati uno alla volta: in gruppo i più corti verrebbero allungati fino al più lungo, senza guadagno su CPU. Si disattiva lasciando vuoto `RERANKER_MODEL`; se il modello non è disponibile, la ricerca prosegue senza reranking e senza soglia.
+
 ## Esempi
 
-Le schermate vengono dalle prove del 16 dicembre 2026. I badge colorati sopra ogni risposta indicano gli strumenti usati: viola per i documenti, arancione per l'analisi dei dati.
+Le schermate vengono dalle prove del 16 dicembre 2026, precedenti alle citazioni native. I badge colorati sopra ogni risposta indicano gli strumenti usati: viola per i documenti, arancione per l'analisi dei dati.
 
 **Documenti e memoria della conversazione.** La franchigia viene dal manuale, con le sezioni citate e la distinzione tra Auto e Casa. La domanda successiva ("E per la kasko?") viene capita senza ripetere il contesto.
 

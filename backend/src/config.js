@@ -16,6 +16,12 @@ function required(name) {
   return value;
 }
 
+function numero(name, predefinito) {
+  const value = Number(process.env[name] || predefinito);
+  if (!Number.isFinite(value)) throw new Error(`${name} non valido: "${process.env[name]}". Serve un numero.`);
+  return value;
+}
+
 /** Durata letta dal .env. 0 è ammesso; un testo non numerico ferma l'avvio invece di disattivare la scadenza. */
 function durata(name, predefinita, unitaMs) {
   const value = Number(process.env[name] || predefinita);
@@ -49,7 +55,11 @@ export const config = {
   chromaHost: process.env.CHROMA_HOST || "localhost",
   chromaPort: Number(process.env.CHROMA_PORT || 8000),
   chromaCollection: process.env.CHROMA_COLLECTION || "kb_sinistri_penisola",
-  ragTopK: Number(process.env.RAG_TOP_K || 5),
+  ragTopK: numero("RAG_TOP_K", 5),
+  ragCandidates: numero("RAG_CANDIDATES", 10),
+  // Vuoto nel .env = reranking disattivato; variabile assente = modello predefinito
+  rerankerModel: process.env.RERANKER_MODEL ?? "Horizon-Labs/multilingual-reranker-small",
+  rerankerMinScore: numero("RERANKER_MIN_SCORE", -4),
 
   dataAgentUrl: process.env.DATA_AGENT_URL || "http://localhost:8001",
   dataAgentTimeoutMs: Number(process.env.DATA_AGENT_TIMEOUT_MS || 180000),

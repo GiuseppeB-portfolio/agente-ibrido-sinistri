@@ -52,9 +52,9 @@ export default function App() {
     setLoading(true)
     refreshHealth()
     try {
-      const { reply, charts, steps, dallaCache, sessionId: assegnato } = await sendMessage(text, sessionId)
+      const { reply, citazioni, charts, steps, dallaCache, sessionId: assegnato } = await sendMessage(text, sessionId)
       setSessionId(assegnato)
-      setMessages((prev) => [...prev, { role: 'assistant', content: reply, charts, steps, dallaCache }])
+      setMessages((prev) => [...prev, { role: 'assistant', content: reply, citazioni, charts, steps, dallaCache }])
     } catch (err) {
       const scaduta = err.status === 410
       if (scaduta) setSessionId(null)

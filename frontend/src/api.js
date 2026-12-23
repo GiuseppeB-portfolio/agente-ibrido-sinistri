@@ -15,7 +15,7 @@ export async function sendMessage(message, sessionId) {
     errore.status = res.status
     throw errore
   }
-  return data // { reply, charts, steps, sessionId, dallaCache? }
+  return data // { reply, citazioni, charts, steps, sessionId, dallaCache? }
 }
 
 export async function resetConversation(sessionId) {

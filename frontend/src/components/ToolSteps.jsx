@@ -1,3 +1,5 @@
+import { shortSection } from '../sezione.js'
+
 // Mostra quali strumenti ha scelto l'agente: rende visibile il "ragionamento" del router.
 const LABELS = {
   cerca_documenti: 'Documenti',
@@ -18,7 +20,7 @@ export default function ToolSteps({ steps }) {
         {steps.map((s, i) => (
           <li key={i}>
             <strong>{LABELS[s.tool] || s.tool}</strong>: {s.input?.query || s.input?.domanda}
-            {s.fonti && <div className="step-detail">Fonti: {s.fonti.join('; ')}</div>}
+            {s.fonti && <div className="step-detail">Sezioni consultate: {[...new Set(s.fonti.map(shortSection))].join('; ')}</div>}
             {s.errore && <div className="step-detail step-error">{s.errore}</div>}
           </li>
         ))}

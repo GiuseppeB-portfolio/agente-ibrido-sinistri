@@ -27,13 +27,13 @@ const attendi = (ms) => new Promise((r) => setTimeout(r, ms));
 
 test("risposta diretta, senza strumenti", async () => {
   const r = await runAgent([], "ciao", { client: finto(testo("Ciao!")) });
-  assert.deepEqual(r, { reply: "Ciao!", charts: [], steps: [], esito: "completata" });
+  assert.deepEqual(r, { reply: "Ciao!", citazioni: [], charts: [], steps: [], esito: "completata" });
 });
 
 test("strumenti dello stesso turno in parallelo, con i risultati nell'ordine richiesto", async () => {
   const eventi = [];
   const handlers = {
-    cerca_documenti: async () => { eventi.push("doc:inizio"); await attendi(40); eventi.push("doc:fine"); return { risultati: [{ fonte: "manuale" }] }; },
+    cerca_documenti: async () => { eventi.push("doc:inizio"); await attendi(40); eventi.push("doc:fine"); return { risultati: [{ documento: "manuale.md", sezione: "2.6 Kasko", paragrafi: ["500 euro"] }] }; },
     analizza_dati: async () => { eventi.push("dati:inizio"); await attendi(5); eventi.push("dati:fine"); return { sintesi: "1.278", grafici: ["/charts/a.png"] }; },
   };
   const client = finto(chiede(DOC, DATI), testo("Fatto"));
@@ -101,4 +101,18 @@ test("limite di passaggi", async () => {
   const handlers = { cerca_documenti: async () => ({ risultati: [] }) };
   const r = await runAgent([], "domanda", { client: finto(chiede(DOC)), handlers });
   assert.equal(r.esito, "limite");
+});
+
+test("documenti: blocchi search_result citabili, citazioni nella risposta", async () => {
+  const handlers = { cerca_documenti: async () => ({ risultati: [{ documento: "manuale.md", sezione: "2.6 Kasko", paragrafi: ["Cosa copre.", "500 euro"] }] }) };
+  const citazione = { type: "search_result_location", source: "manuale.md", title: "2.6 Kasko", cited_text: "500 euro", search_result_index: 0, start_block_index: 1, end_block_index: 2 };
+  const client = finto(chiede(DOC), { stop_reason: "end_turn", content: [{ type: "text", text: "La franchigia è " }, { type: "text", text: "500 euro", citations: [citazione] }, { type: "text", text: "." }] });
+  const r = await runAgent([], "domanda", { client, handlers });
+  assert.deepEqual(client.ricevuti[1].at(-1).content[0].content, [{
+    type: "search_result", source: "manuale.md", title: "2.6 Kasko", citations: { enabled: true },
+    content: [{ type: "text", text: "Cosa copre." }, { type: "text", text: "500 euro" }],
+  }]);
+  assert.equal(r.reply, "La franchigia è 500 euro[^1].");
+  assert.deepEqual(r.citazioni, [{ documento: "manuale.md", sezione: "2.6 Kasko", testo: "500 euro" }]);
+  assert.deepEqual(r.steps[0].fonti, ["manuale.md - 2.6 Kasko"]);
 });

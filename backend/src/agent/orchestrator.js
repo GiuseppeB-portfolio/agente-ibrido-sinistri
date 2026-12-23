@@ -4,6 +4,7 @@ import { claude } from "../services/claudeClient.js";
 import { config } from "../config.js";
 import { ErroreStrumento } from "../errors.js";
 import { log } from "../logger.js";
+import { contenutoRisultato, testoConCitazioni } from "./citazioni.js";
 import { SYSTEM_PROMPT } from "./prompts.js";
 import { schemi, tools } from "../tools/definitions.js";
 import { cercaDocumenti } from "../tools/ragTool.js";
@@ -19,9 +20,6 @@ const RISPOSTE = {
   rifiutata: "Non posso rispondere a questa richiesta. Se riguarda i sinistri di Penisola Assicurazioni, prova a riformularla.",
   limite: "Non sono riuscito a completare la richiesta entro il numero massimo di passaggi. Prova a riformularla in modo più specifico.",
 };
-
-const textOf = (content) =>
-  content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
 
 /** Esegue uno strumento. Non solleva mai eccezioni: l'errore torna a Claude come risultato. */
 async function eseguiStrumento(block, handlers) {
@@ -49,13 +47,13 @@ async function eseguiStrumento(block, handlers) {
 /**
  * @param {Array<{role: "user"|"assistant", content: string}>} history  conversazione precedente
  * @param {string} userMessage
- * @returns {Promise<{reply: string, charts: string[], steps: Array<object>, esito: "completata"|"troncata"|"rifiutata"|"limite"}>}
+ * @returns {Promise<{reply: string, citazioni: Array<object>, charts: string[], steps: Array<object>, esito: "completata"|"troncata"|"rifiutata"|"limite"}>}
  */
 export async function runAgent(history, userMessage, { client = claude, handlers = HANDLERS } = {}) {
   const messages = [...history, { role: "user", content: userMessage }];
   const steps = [];
   const charts = [];
-  const fine = (esito, reply) => ({ reply, charts, steps, esito });
+  const fine = (esito, reply, citazioni = []) => ({ reply, citazioni, charts, steps, esito });
 
   for (let i = 0; i < config.maxToolIterations; i++) {
     const response = await client.messages.create({
@@ -76,17 +74,18 @@ export async function runAgent(history, userMessage, { client = claude, handlers
       stopReason: response.stop_reason,
     });
 
+    const { testo, citazioni } = testoConCitazioni(response.content);
     switch (response.stop_reason) {
       case "refusal":
         return fine("rifiutata", RISPOSTE.rifiutata);
       case "max_tokens":
       case "model_context_window_exceeded":
         // Un'eventuale richiesta di tool tagliata a metà non va eseguita; il testo parziale va dichiarato tale
-        return fine("troncata", [textOf(response.content), RISPOSTE.troncata].filter(Boolean).join("\n\n"));
+        return fine("troncata", [testo, RISPOSTE.troncata].filter(Boolean).join("\n\n"), citazioni);
     }
 
     const toolUses = response.content.filter((b) => b.type === "tool_use");
-    if (toolUses.length === 0) return fine("completata", textOf(response.content));
+    if (toolUses.length === 0) return fine("completata", testo, citazioni);
 
     // Il turno dell'assistente va rimandato così com'è (testo, eventuale ragionamento e richieste di tool)
     messages.push({ role: "assistant", content: response.content });
@@ -102,13 +101,13 @@ export async function runAgent(history, userMessage, { client = claude, handlers
         tool: block.name,
         input: block.input,
         ok: !result.errore,
-        ...(result.risultati && { fonti: result.risultati.map((r) => r.fonte) }),
+        ...(result.risultati && { fonti: result.risultati.map((r) => `${r.documento} - ${r.sezione}`) }),
         ...(result.errore && { errore: result.errore }),
       });
       return {
         type: "tool_result",
         tool_use_id: block.id,
-        content: JSON.stringify(result),
+        content: contenutoRisultato(result),
         ...(result.errore && { is_error: true }),
       };
     });

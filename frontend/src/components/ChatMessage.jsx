@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { shortSection } from '../sezione.js'
+import Citations from './Citations.jsx'
 import ToolSteps from './ToolSteps.jsx'
 
 // I grafici vecchi vengono eliminati dal server: una conversazione lasciata aperta può puntare a un file che non c'è più
@@ -17,9 +19,27 @@ function Chart({ src }) {
 const quando = (iso) =>
   new Date(iso).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 
+// I richiami [^1] del backend diventano link interni, disegnati come numeri cliccabili
+const NOTE = '#citazione-'
+const conRichiami = (testo, quante) =>
+  testo.replace(/\[\^(\d+)\]/g, (tutto, n) => (Number(n) <= quante ? `[${n}](${NOTE}${n})` : ''))
+
 export default function ChatMessage({ message }) {
-  const { role, content, charts = [], steps = [], dallaCache, error } = message
+  const { role, content, charts = [], citazioni = [], steps = [], dallaCache, error } = message
   const isUser = role === 'user'
+  const [fontiAperte, setFontiAperte] = useState(false)
+
+  const link = ({ href, children }) => {
+    if (!href?.startsWith(NOTE)) return <a href={href} target="_blank" rel="noreferrer">{children}</a>
+    const citazione = citazioni[Number(href.slice(NOTE.length)) - 1]
+    return (
+      <sup>
+        <button type="button" className="citation-mark" title={shortSection(citazione.sezione)} onClick={() => setFontiAperte(true)}>
+          {children}
+        </button>
+      </sup>
+    )
+  }
 
   return (
     <div className={`message-row ${isUser ? 'from-user' : 'from-assistant'}`}>
@@ -30,9 +50,13 @@ export default function ChatMessage({ message }) {
           <p>{content}</p>
         ) : (
           <div className="markdown">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ a: link }}>
+              {conRichiami(content, citazioni.length)}
+            </ReactMarkdown>
           </div>
         )}
+
+        {citazioni.length > 0 && <Citations citations={citazioni} open={fontiAperte} onToggle={setFontiAperte} />}
 
         {charts.map((src) => (
           <Chart key={src} src={src} />

@@ -34,8 +34,8 @@ export async function addChunks(collection, chunks) {
   });
 }
 
-/** Ricerca semantica: restituisce i chunk più vicini alla domanda, con fonte e distanza. */
-export async function searchDocuments(query, k = config.ragTopK) {
+/** Collection pronta per la ricerca: rifiuta un indice creato con un altro modello di embedding. */
+export async function apriIndice() {
   const collection = await getCollection();
   const indexedWith = collection.metadata?.embedding_model;
   if (indexedWith && indexedWith !== embeddingModelId) {
@@ -43,19 +43,7 @@ export async function searchDocuments(query, k = config.ragTopK) {
       `La knowledge base è indicizzata con "${indexedWith}" ma ora è configurato "${embeddingModelId}". Rilancia: npm run ingest`
     );
   }
-  const [queryEmbedding] = await embed([query], "query");
-  const res = await collection.query({
-    queryEmbeddings: [queryEmbedding],
-    nResults: k,
-    include: ["documents", "metadatas", "distances"],
-  });
-  const docs = res.documents?.[0] ?? [];
-  return docs.map((text, i) => ({
-    text,
-    source: res.metadatas[0][i]?.source,
-    section: res.metadatas[0][i]?.section,
-    distance: res.distances?.[0]?.[i],
-  }));
+  return collection;
 }
 
 export async function heartbeat() {
