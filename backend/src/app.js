@@ -6,6 +6,7 @@ import express from "express";
 import { z } from "zod";
 import { config } from "./config.js";
 import { comeRispostaHttp } from "./errors.js";
+import { apriFlusso } from "./flusso.js";
 import { conRichiesta, idRichiesta, log } from "./logger.js";
 import { senzaRichiami } from "./agent/citazioni.js";
 import { runAgent } from "./agent/orchestrator.js";
@@ -58,9 +59,16 @@ export function creaApp({ agente = runAgent } = {}) {
     // Rispondere senza il contesto che l'utente vede ancora a schermo darebbe risposte fuorvianti
     if (!cronologia) return res.status(410).json({ error: SESSIONE_ASSENTE });
 
+    // Streaming solo a chi lo chiede: gli errori qui sopra e i client senza SSE ricevono JSON
+    const flusso = req.accepts(["json", "text/event-stream"]) === "text/event-stream" ? apriFlusso(res) : undefined;
+    res.locals.flusso = flusso;
+    // Se l'utente chiude la pagina è inutile continuare a pagare token
+    const interruzione = new AbortController();
+    res.on("close", () => { if (!res.writableFinished) interruzione.abort(); });
+
     const primaDomanda = cronologia.length === 0;
     const salvata = primaDomanda ? leggiRisposta(message) : undefined;
-    const completa = salvata ?? (await agente(cronologia, message));
+    const completa = salvata ?? (await agente(cronologia, message, { emetti: flusso?.invia, segnale: interruzione.signal }));
     if (primaDomanda && !salvata) salvaRisposta(message, completa);
 
     const { esito, ...risultato } = completa;
@@ -68,7 +76,9 @@ export function creaApp({ agente = runAgent } = {}) {
     // Una richiesta rifiutata resterebbe nel contesto e farebbe rifiutare anche le successive
     if (esito !== "rifiutata") appendTurn(sessione, message, senzaRichiami(risultato.reply));
     log.info("chat", { sessione: sessione.slice(0, 8), esito, cache: Boolean(salvata), strumenti: risultato.steps.map((s) => s.tool) });
-    res.json({ ...risultato, sessionId: sessione });
+    const corpo = { ...risultato, sessionId: sessione };
+    if (flusso) flusso.chiudi("fine", corpo);
+    else res.json(corpo);
   });
 
   app.post("/api/reset", (req, res) => {
@@ -88,12 +98,16 @@ export function creaApp({ agente = runAgent } = {}) {
   });
 
   // Unico punto in cui un errore diventa risposta: Express 5 vi porta anche quelli delle funzioni async
-  app.use((err, _req, res, next) => {
-    if (res.headersSent) return next(err);
+  app.use((err, req, res, next) => {
+    if (res.destroyed) return log.info("richiesta_interrotta", { percorso: req.path });
+    const { flusso } = res.locals;
+    if (res.headersSent && !flusso) return next(err);
     if (err.type?.startsWith("entity.")) return res.status(err.status).json({ error: "Richiesta non valida." });
     const { status, error } = comeRispostaHttp(err);
     log.error("errore", { errore: err, stato: status });
-    res.status(status).json({ error, requestId: idRichiesta() });
+    const corpo = { error, requestId: idRichiesta() };
+    if (flusso) flusso.chiudi("errore", corpo);
+    else res.status(status).json(corpo);
   });
 
   return app;

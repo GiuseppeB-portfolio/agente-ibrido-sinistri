@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { sendMessage, resetConversation, getHealth } from './api.js'
+import { INIZIO, aggiorna } from './attesa.js'
 import ChatMessage from './components/ChatMessage.jsx'
 import ChatInput from './components/ChatInput.jsx'
-import TypingIndicator from './components/TypingIndicator.jsx'
+import PendingMessage from './components/PendingMessage.jsx'
 import ServiceStatus from './components/ServiceStatus.jsx'
 import './App.css'
 
@@ -16,6 +17,9 @@ const SUGGESTIONS = [
 // Ogni quanto ricontrollare lo stato dei servizi (ms)
 const HEALTH_INTERVAL_MS = 30000
 
+// Entro questa distanza dal fondo (px) la chat segue il testo in arrivo
+const FOLLOW_PX = 10
+
 const WELCOME = {
   role: 'assistant',
   content:
@@ -26,9 +30,11 @@ const WELCOME = {
 export default function App() {
   const [sessionId, setSessionId] = useState(null) // assegnato dal server alla prima risposta
   const [messages, setMessages] = useState([WELCOME])
-  const [loading, setLoading] = useState(false)
+  const [attesa, setAttesa] = useState(null) // risposta in arrivo, o null
   const [health, setHealth] = useState(null)
-  const bottomRef = useRef(null)
+  const chatRef = useRef(null)
+  const follow = useRef(true)
+  const loading = attesa !== null
 
   // Stato dei servizi: al caricamento, ogni 30 secondi e prima/dopo ogni invio
   const refreshHealth = useCallback(() => {
@@ -43,16 +49,33 @@ export default function App() {
     return () => clearInterval(id)
   }, [refreshHealth])
 
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, loading])
+  // Segue la risposta, ma si ferma se l'utente è risalito a rileggere
+  useLayoutEffect(() => {
+    const chat = chatRef.current
+    if (follow.current) chat.scrollTop = chat.scrollHeight
+  }, [messages, attesa])
+
+  function handleScroll() {
+    const { scrollHeight, scrollTop, clientHeight } = chatRef.current
+    follow.current = scrollHeight - scrollTop - clientHeight < FOLLOW_PX
+  }
+
+  // L'evento "scroll" arriva in ritardo: senza questo, il testo in arrivo riporterebbe subito in fondo
+  function handleWheel(e) {
+    if (e.deltaY < 0) follow.current = false
+  }
 
   async function handleSend(text) {
     setMessages((prev) => [...prev, { role: 'user', content: text }])
-    setLoading(true)
+    setAttesa(INIZIO)
+    follow.current = true
     refreshHealth()
     try {
-      const { reply, citazioni, charts, steps, dallaCache, sessionId: assegnato } = await sendMessage(text, sessionId)
+      const { reply, citazioni, charts, steps, dallaCache, sessionId: assegnato } = await sendMessage(
+        text,
+        sessionId,
+        (evento, dati) => setAttesa((prev) => aggiorna(prev, evento, dati)),
+      )
       setSessionId(assegnato)
       setMessages((prev) => [...prev, { role: 'assistant', content: reply, citazioni, charts, steps, dallaCache }])
     } catch (err) {
@@ -61,7 +84,7 @@ export default function App() {
       const content = scaduta ? err.message : `Si è verificato un errore: ${err.message}`
       setMessages((prev) => [...prev, { role: 'assistant', content, error: true }])
     } finally {
-      setLoading(false)
+      setAttesa(null)
       refreshHealth()
     }
   }
@@ -90,7 +113,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="chat">
+      <main className="chat" ref={chatRef} onScroll={handleScroll} onWheel={handleWheel}>
         {messages.map((m, i) => (
           <ChatMessage key={i} message={m} />
         ))}
@@ -103,8 +126,7 @@ export default function App() {
             ))}
           </div>
         )}
-        {loading && <TypingIndicator />}
-        <div ref={bottomRef} />
+        {attesa && <PendingMessage attesa={attesa} />}
       </main>
 
       <ChatInput onSend={handleSend} disabled={loading} />

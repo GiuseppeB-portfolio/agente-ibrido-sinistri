@@ -21,6 +21,8 @@ const RISPOSTE = {
   limite: "Non sono riuscito a completare la richiesta entro il numero massimo di passaggi. Prova a riformularla in modo più specifico.",
 };
 
+const ignora = () => {};
+
 /** Esegue uno strumento. Non solleva mai eccezioni: l'errore torna a Claude come risultato. */
 async function eseguiStrumento(block, handlers) {
   const inizio = performance.now();
@@ -47,23 +49,30 @@ async function eseguiStrumento(block, handlers) {
 /**
  * @param {Array<{role: "user"|"assistant", content: string}>} history  conversazione precedente
  * @param {string} userMessage
+ * @param {object} [opzioni]
+ * @param {(evento: string, dati: object) => void} [opzioni.emetti]  avanzamento in tempo reale (vedi flusso.js)
+ * @param {AbortSignal} [opzioni.segnale]  interrompe la generazione se il client se ne va
  * @returns {Promise<{reply: string, citazioni: Array<object>, charts: string[], steps: Array<object>, esito: "completata"|"troncata"|"rifiutata"|"limite"}>}
  */
-export async function runAgent(history, userMessage, { client = claude, handlers = HANDLERS } = {}) {
+export async function runAgent(history, userMessage, { client = claude, handlers = HANDLERS, emetti = ignora, segnale } = {}) {
   const messages = [...history, { role: "user", content: userMessage }];
   const steps = [];
   const charts = [];
   const fine = (esito, reply, citazioni = []) => ({ reply, citazioni, charts, steps, esito });
 
   for (let i = 0; i < config.maxToolIterations; i++) {
-    const response = await client.messages.create({
-      cache_control: { type: "ephemeral" },
-      model: config.claudeModel,
-      max_tokens: config.maxTokens,
-      system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
-      tools,
-      messages,
-    });
+    // Il testo esce man mano; le decisioni si prendono solo sul messaggio completo, come senza streaming
+    const response = await client.messages
+      .stream({
+        cache_control: { type: "ephemeral" },
+        model: config.claudeModel,
+        max_tokens: config.maxTokens,
+        system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
+        tools,
+        messages,
+      }, { signal: segnale })
+      .on("text", (delta) => emetti("testo", { delta }))
+      .finalMessage();
     const u = response.usage ?? {};
     log.info("token", {
       modello: config.claudeModel,
@@ -92,7 +101,12 @@ export async function runAgent(history, userMessage, { client = claude, handlers
 
     // Gli strumenti chiesti nello stesso turno sono indipendenti: partono insieme.
     // Promise.all conserva l'ordine, quindi passi e grafici restano nell'ordine scelto da Claude.
-    const risultati = await Promise.all(toolUses.map((block) => eseguiStrumento(block, handlers)));
+    emetti("strumenti", { nomi: toolUses.map((block) => block.name) });
+    const risultati = await Promise.all(toolUses.map(async (block, indice) => {
+      const result = await eseguiStrumento(block, handlers);
+      emetti("strumento", { indice, ok: !result.errore });
+      return result;
+    }));
 
     const toolResults = toolUses.map((block, n) => {
       const result = risultati[n];

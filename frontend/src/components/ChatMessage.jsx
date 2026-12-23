@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { shortSection } from '../sezione.js'
@@ -24,7 +24,8 @@ const NOTE = '#citazione-'
 const conRichiami = (testo, quante) =>
   testo.replace(/\[\^(\d+)\]/g, (tutto, n) => (Number(n) <= quante ? `[${n}](${NOTE}${n})` : ''))
 
-export default function ChatMessage({ message }) {
+// memo: durante lo streaming i messaggi già completi non si ridisegnano a ogni pezzo di testo
+export default memo(function ChatMessage({ message }) {
   const { role, content, charts = [], citazioni = [], steps = [], dallaCache, error } = message
   const isUser = role === 'user'
   const [fontiAperte, setFontiAperte] = useState(false)
@@ -70,4 +71,4 @@ export default function ChatMessage({ message }) {
       </div>
     </div>
   )
-}
+})

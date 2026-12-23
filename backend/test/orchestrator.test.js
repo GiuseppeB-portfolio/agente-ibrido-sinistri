@@ -9,9 +9,16 @@ function finto(...risposte) {
   return {
     ricevuti,
     messages: {
-      create: async ({ messages }) => {
+      stream: ({ messages }) => {
         ricevuti.push(structuredClone(messages));
-        return risposte.length > 1 ? risposte.shift() : risposte[0];
+        const risposta = risposte.length > 1 ? risposte.shift() : risposte[0];
+        return {
+          on(_evento, ascolta) {
+            for (const b of risposta.content) if (b.type === "text") ascolta(b.text);
+            return this;
+          },
+          finalMessage: async () => risposta,
+        };
       },
     },
   };
@@ -115,4 +122,23 @@ test("documenti: blocchi search_result citabili, citazioni nella risposta", asyn
   assert.equal(r.reply, "La franchigia è 500 euro[^1].");
   assert.deepEqual(r.citazioni, [{ documento: "manuale.md", sezione: "2.6 Kasko", testo: "500 euro" }]);
   assert.deepEqual(r.steps[0].fonti, ["manuale.md - 2.6 Kasko"]);
+});
+
+test("avanzamento: testo, inizio e fine degli strumenti nell'ordine in cui accadono", async () => {
+  const eventi = [];
+  const handlers = {
+    cerca_documenti: async () => { await attendi(30); throw new ErroreStrumento("giù"); },
+    analizza_dati: async () => ({ sintesi: "ok", grafici: [] }),
+  };
+  const richiesta = chiede(DOC, DATI);
+  richiesta.content.unshift({ type: "text", text: "Controllo." });
+  const r = await runAgent([], "domanda", { client: finto(richiesta, testo("Fatto")), handlers, emetti: (evento, dati) => eventi.push([evento, dati]) });
+  assert.deepEqual(eventi, [
+    ["testo", { delta: "Controllo." }],
+    ["strumenti", { nomi: ["cerca_documenti", "analizza_dati"] }],
+    ["strumento", { indice: 1, ok: true }],
+    ["strumento", { indice: 0, ok: false }],
+    ["testo", { delta: "Fatto" }],
+  ]);
+  assert.equal(r.reply, "Fatto"); // il testo che precede gli strumenti non entra nella risposta
 });

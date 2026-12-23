@@ -84,7 +84,8 @@
 
 /* Strumenti usati */
 .tool-steps { margin-bottom: 8px; font-size: 0.82rem; color: var(--muted); }
-.tool-steps summary { cursor: pointer; list-style: none; display: flex; gap: 6px; flex-wrap: wrap; }
+.tool-steps summary { cursor: pointer; list-style: none; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; }
 .tool-steps summary::-webkit-details-marker { display: none; }
 .tool-steps ul { margin: 6px 0 0; padding-left: 18px; }
 .step-detail { font-size: 0.78rem; }
@@ -99,6 +100,8 @@
 .badge.cerca_documenti { background: var(--docs); }
 .badge.analizza_dati { background: var(--data); }
 .badge.failed { background: var(--ko); }
+.badge.running { animation: pulse 1.4s infinite ease-in-out; }
+@keyframes pulse { 50% { opacity: 0.5; } }
 
 /* Citazioni */
 .citation-mark {
@@ -132,8 +135,9 @@
 }
 .suggestion:hover:not(:disabled) { border-color: var(--primary); }
 
-/* Indicatore di digitazione */
+/* Risposta in arrivo */
 .typing { display: flex; align-items: center; gap: 4px; }
+.markdown + .typing { margin-top: 10px; }
 .dot {
   width: 7px;
   height: 7px;

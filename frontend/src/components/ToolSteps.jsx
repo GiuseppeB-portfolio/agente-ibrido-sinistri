@@ -6,15 +6,24 @@ const LABELS = {
   analizza_dati: 'Analisi dati',
 }
 
+/** ok assente = strumento ancora in corso */
+export function Badges({ steps }) {
+  return (
+    <span className="badges">
+      {steps.map((s, i) => (
+        <span key={i} className={`badge ${s.tool} ${s.ok === false ? 'failed' : ''} ${s.ok === undefined ? 'running' : ''}`}>
+          {LABELS[s.tool] || s.tool}
+        </span>
+      ))}
+    </span>
+  )
+}
+
 export default function ToolSteps({ steps }) {
   return (
     <details className="tool-steps">
       <summary>
-        {steps.map((s, i) => (
-          <span key={i} className={`badge ${s.tool} ${s.ok ? '' : 'failed'}`}>
-            {LABELS[s.tool] || s.tool}
-          </span>
-        ))}
+        <Badges steps={steps} />
       </summary>
       <ul>
         {steps.map((s, i) => (

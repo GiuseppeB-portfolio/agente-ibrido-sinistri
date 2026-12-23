@@ -5,6 +5,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { creaApp } from "../src/app.js";
 import { conRichiesta } from "../src/logger.js";
 import { runAgent } from "../src/agent/orchestrator.js";
+import { rispostaSse } from "../tests-api-finta.js";
 
 const aperti = [];
 after(() => aperti.forEach((s) => s.close()));
@@ -65,10 +66,9 @@ async function conApiFinta(stati, maxRetries) {
   const baseURL = await ascolta((req, res) => {
     req.resume();
     const stato = stati[Math.min(chiamate++, stati.length - 1)];
+    if (stato === 200) return res.writeHead(200, { "Content-Type": "text/event-stream" }).end(rispostaSse([{ testo: ["Ecco", "mi"] }]));
     res.writeHead(stato, { "Content-Type": "application/json", "retry-after-ms": "1" });
-    res.end(JSON.stringify(stato === 200
-      ? { type: "message", role: "assistant", content: [{ type: "text", text: "Eccomi" }], stop_reason: "end_turn", usage: {} }
-      : { type: "error", error: { type: "overloaded_error", message: "dettaglio dell'API" } }));
+    res.end(JSON.stringify({ type: "error", error: { type: "overloaded_error", message: "dettaglio dell'API" } }));
   });
   const client = new Anthropic({ apiKey: "x", baseURL, maxRetries });
   const esito = await chat((h, m) => runAgent(h, m, { client }));

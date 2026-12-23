@@ -29,7 +29,7 @@ flowchart LR
 
 | Componente | Tecnologia | Ruolo |
 |---|---|---|
-| `frontend/` | React 19 + Vite | Chat con memoria di sessione, indicatore di digitazione, rendering Markdown e grafici, badge degli strumenti usati |
+| `frontend/` | React 19 + Vite | Chat con memoria di sessione, risposta in streaming con stato di avanzamento, rendering Markdown e grafici, badge degli strumenti usati |
 | `backend/` | Node.js, Express, SDK Anthropic, client ChromaDB, transformers.js | Endpoint `/api/chat`, memoria conversazionale, ciclo ReAct con tool use, RAG con ricerca ibrida, reranking e citazioni |
 | `data_agent/` | Python, FastAPI, LangChain (ChatAnthropic), Docker | Pulizia deterministica del CSV, agente pandas che analizza i dati, genera i grafici e scrive la sintesi |
 | ChromaDB | server locale (`chroma run`) | Archivio vettoriale della knowledge base |
@@ -50,11 +50,16 @@ claims-hybrid-agent/
 │   └── src/
 │       ├── App.jsx           # stato della chat e memoria di sessione
 │       ├── api.js            # chiamate al backend
-│       └── components/       # messaggi, input, indicatore, badge strumenti, stato servizi
+│       ├── sse.js            # lettura del flusso di eventi
+│       ├── attesa.js         # stato e messaggi della risposta in arrivo
+│       └── components/       # messaggi, risposta in arrivo, input, badge strumenti, stato servizi
+│   └── test/                 # test del flusso e dei messaggi di attesa
 ├── backend/                  # orchestratore Node.js
 │   └── src/
 │       ├── server.js         # avvio del server
 │       ├── app.js            # API Express: /api/chat, /api/reset, /api/health, /charts
+│       ├── flusso.js         # risposta in streaming (Server-Sent Events)
+│       ├── preriscaldamento.js # caricamento dei modelli locali all'avvio
 │       ├── errors.js         # errori mostrabili all'utente e traduzione degli errori dell'API
 │       ├── logger.js         # log strutturati con ID della richiesta
 │       ├── config.js         # lettura del file .env
@@ -164,7 +169,24 @@ Poi apri **http://localhost:5173**. In alto a destra la chat mostra lo stato dei
    - `cerca_documenti(query)`: ricerca per significato in ChromaDB e per parole con BM25, reranking, scarto dei brani non pertinenti e invio a Claude come blocchi citabili;
    - `analizza_dati(domanda, grafico)`: inoltro al data agent Python, che restituisce sintesi e nome del grafico.
 3. Claude decide quale tool usare (`stop_reason: tool_use`), il backend valida i parametri con zod, esegue i tool (in parallelo se Claude ne chiede più di uno nello stesso turno) e restituisce i risultati (`tool_result`); il ciclo continua fino alla risposta finale o a `MAX_TOOL_ITERATIONS`. Per le domande che confrontano regole e dati usa entrambi.
-4. La risposta finale, i grafici e l'elenco degli strumenti usati tornano al frontend, che li visualizza.
+4. Durante il ciclo il frontend riceve l'avanzamento e il testo man mano che Claude lo scrive; alla fine riceve la risposta definitiva con citazioni, grafici ed elenco degli strumenti usati.
+
+## Risposta in streaming
+
+Con `Accept: text/event-stream`, `POST /api/chat` risponde con Server-Sent Events; senza, con un unico JSON.
+
+| Evento | Contenuto | Cosa fa la chat |
+|---|---|---|
+| `testo` | pezzo di testo scritto da Claude | lo aggiunge alla risposta |
+| `strumenti` | strumenti avviati in questo turno | mostra i badge e "Sto cercando nei documenti..." o "Sto analizzando i dati..." |
+| `strumento` | uno strumento ha finito, con o senza errori | aggiorna badge e messaggio |
+| `fine` | risposta definitiva, uguale a quella in JSON | sostituisce il testo ricevuto |
+| `errore` | messaggio e codice della richiesta | lo mostra al posto della risposta parziale |
+
+- **Il testo in arrivo è provvisorio.** Le decisioni (strumenti, risposta troncata, rifiuto) si prendono sul messaggio completo, e solo `fine` entra nella cronologia e nella cache. I numeri delle citazioni compaiono alla fine.
+- **Perché SSE e non WebSocket:** il flusso va in una sola direzione e basta HTTP. Il frontend lo legge con `fetch`, perché `EventSource` non può inviare richieste POST.
+- **Pagina chiusa a metà:** il backend interrompe la generazione dell'orchestratore, così non si pagano altri token. Un'analisi già avviata nel data agent invece arriva alla fine.
+- **Modelli locali:** embedding e reranker si caricano all'avvio del backend (evento `modelli_pronti` nel log), non alla prima domanda.
 
 ## Ricerca nei documenti
 
@@ -257,12 +279,18 @@ Per il backend (test runner incluso in Node.js, nessun pacchetto in più):
 cd backend && npm test
 ```
 
+Per il frontend, con lo stesso test runner:
+
+```bash
+cd frontend && npm test
+```
+
 ## Robustezza e gestione degli errori
 
 - **Analisi incomplete:** il data agent distingue analisi completata, limite di passaggi (16, `DATA_AGENT_MAX_ITERATIONS`), tempo massimo (150 secondi, `DATA_AGENT_TIME_LIMIT_S`), risposta troncata e rifiuto del modello. Solo la prima restituisce sintesi e grafico; le altre rispondono 422 con un'indicazione per l'orchestratore.
 - **Codice bloccato o troppo pesante:** ogni blocco ha 30 secondi (`SANDBOX_EXEC_TIMEOUT_S`). Se il container esaurisce la memoria o non risponde, viene sostituito e l'agente può riprovare.
 - **Errori interni:** il dettaglio delle eccezioni resta nei log e non arriva nella risposta, che riporta invece il codice della richiesta.
-- **API di Claude sovraccarica:** su 429, 529, altri 5xx ed errori di rete l'SDK riprova con attesa crescente (`CLAUDE_MAX_RETRIES`, 4 tentativi oltre al primo). Se non basta, la risposta è un 503 con un messaggio chiaro.
+- **API di Claude sovraccarica:** su 429, 529, altri 5xx ed errori di rete l'SDK riprova con attesa crescente (`CLAUDE_MAX_RETRIES`, 4 tentativi oltre al primo). Se non basta, la risposta è un 503 con un messaggio chiaro. Se il guasto arriva a risposta iniziata non ci sono nuovi tentativi: la chat mostra lo stesso messaggio al posto del testo parziale.
 - **Risposte interrotte:** l'orchestratore controlla `stop_reason`. Con `max_tokens` il testo parziale è segnalato come incompleto e un'eventuale richiesta di tool tagliata non viene eseguita; con `refusal` l'utente riceve un messaggio e lo scambio non entra nella cronologia.
 - **Tentativi dell'orchestratore:** dopo un'analisi fallita l'orchestratore può fare al massimo un secondo tentativo, con una richiesta più semplice. Il ciclo complessivo è limitato da `MAX_TOOL_ITERATIONS`.
 - **Formato della risposta:** LangChain a volte restituisce l'output come lista di blocchi Anthropic invece che come testo. `agent.py` estrae solo i blocchi di testo, così un'analisi riuscita non va persa per un errore di validazione.
