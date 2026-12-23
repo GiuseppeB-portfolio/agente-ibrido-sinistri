@@ -3,6 +3,7 @@
 //              al primo avvio il modello viene scaricato e poi resta in cache)
 //  - "voyage": API di Voyage AI, il fornitore indicato nella documentazione Anthropic (richiede VOYAGE_API_KEY)
 import { config } from "../config.js";
+import { log } from "../logger.js";
 
 /**
  * @param {string[]} texts
@@ -16,15 +17,16 @@ export async function embed(texts, inputType = "document") {
 // --- Locale (transformers.js) ---------------------------------------------------------
 let extractorPromise = null;
 
-async function getExtractor() {
-  if (!extractorPromise) {
+/** La promessa si salva subito: chi arriva durante il caricamento la attende, senza caricare un secondo modello. */
+function getExtractor() {
+  extractorPromise ??= (async () => {
     const { pipeline } = await import("@huggingface/transformers");
-    console.log(`[embedding] caricamento del modello locale ${config.localEmbeddingModel} (il primo avvio può richiedere qualche minuto)...`);
-    extractorPromise = pipeline("feature-extraction", config.localEmbeddingModel, { dtype: "q8" }).catch((err) => {
-      extractorPromise = null; // permette un nuovo tentativo alla richiesta successiva
-      throw new Error(`Impossibile caricare il modello di embedding locale (${err.message}). Al primo avvio serve la connessione a Internet per scaricarlo.`);
-    });
-  }
+    log.info("embedding_caricamento", { modello: config.localEmbeddingModel, nota: "il primo avvio può richiedere qualche minuto" });
+    return pipeline("feature-extraction", config.localEmbeddingModel, { dtype: "q8" });
+  })().catch((err) => {
+    extractorPromise = null; // permette un nuovo tentativo alla richiesta successiva
+    throw new Error(`Impossibile caricare il modello di embedding locale (${err.message}). Al primo avvio serve la connessione a Internet per scaricarlo.`);
+  });
   return extractorPromise;
 }
 

@@ -16,6 +16,19 @@ function required(name) {
   return value;
 }
 
+function numero(name, predefinito) {
+  const value = Number(process.env[name] || predefinito);
+  if (!Number.isFinite(value)) throw new Error(`${name} non valido: "${process.env[name]}". Serve un numero.`);
+  return value;
+}
+
+/** Durata letta dal .env. 0 è ammesso; un testo non numerico ferma l'avvio invece di disattivare la scadenza. */
+function durata(name, predefinita, unitaMs) {
+  const value = Number(process.env[name] || predefinita);
+  if (!(value >= 0)) throw new Error(`${name} non valido: "${process.env[name]}". Serve un numero maggiore o uguale a 0.`);
+  return value * unitaMs;
+}
+
 const embeddingProvider = (process.env.EMBEDDING_PROVIDER || "local").toLowerCase();
 if (!["local", "voyage"].includes(embeddingProvider)) {
   throw new Error(`EMBEDDING_PROVIDER non valido: "${embeddingProvider}". Valori ammessi: local, voyage.`);
@@ -26,6 +39,8 @@ export const config = {
   anthropicApiKey: required("ANTHROPIC_API_KEY"),
   claudeModel: process.env.CLAUDE_MODEL || "claude-sonnet-5-5",
   maxTokens: Number(process.env.CLAUDE_MAX_TOKENS || 4096),
+  claudeMaxRetries: Number(process.env.CLAUDE_MAX_RETRIES || 4),
+  claudeTimeoutMs: Number(process.env.CLAUDE_TIMEOUT_MS || 120000),
 
   // Embedding per la RAG (Anthropic non offre un modello di embedding)
   embeddingProvider,
@@ -40,7 +55,11 @@ export const config = {
   chromaHost: process.env.CHROMA_HOST || "localhost",
   chromaPort: Number(process.env.CHROMA_PORT || 8000),
   chromaCollection: process.env.CHROMA_COLLECTION || "kb_sinistri_penisola",
-  ragTopK: Number(process.env.RAG_TOP_K || 5),
+  ragTopK: numero("RAG_TOP_K", 5),
+  ragCandidates: numero("RAG_CANDIDATES", 10),
+  // Vuoto nel .env = reranking disattivato; variabile assente = modello predefinito
+  rerankerModel: process.env.RERANKER_MODEL ?? "Horizon-Labs/multilingual-reranker-small",
+  rerankerMinScore: numero("RERANKER_MIN_SCORE", -4),
 
   dataAgentUrl: process.env.DATA_AGENT_URL || "http://localhost:8001",
   dataAgentTimeoutMs: Number(process.env.DATA_AGENT_TIMEOUT_MS || 180000),
@@ -50,6 +69,9 @@ export const config = {
 
   maxToolIterations: Number(process.env.MAX_TOOL_ITERATIONS || 5),
   maxHistoryMessages: Number(process.env.MAX_HISTORY_MESSAGES || 20),
+
+  sessionTtlMs: durata("SESSION_TTL_MINUTES", 120, 60_000),
+  responseCacheTtlMs: durata("RESPONSE_CACHE_TTL_HOURS", 12, 3_600_000),
 };
 
 /** Nome del modello di embedding in uso: salvato nella collection per evitare indici incoerenti. */

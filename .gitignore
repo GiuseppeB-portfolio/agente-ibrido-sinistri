@@ -23,3 +23,6 @@ data_agent/charts/*
 .DS_Store
 Thumbs.db
 *.log
+
+# Risposte salvate da "npm run regressione"
+backend/valutazione/risultati_regressione.md

@@ -1,31 +1,34 @@
-"""Microservizio di analisi dati (FastAPI + agente pandas di LangChain).
+"""Microservizio di analisi dati (FastAPI + agente pandas in sandbox Docker).
 
-Avvio (dalla cartella data_agent, con l'ambiente virtuale attivo):
-    uvicorn app:app --port 8001 --reload
+Avvio (dalla cartella data_agent, con l'ambiente virtuale attivo e Docker in esecuzione):
+    python -m uvicorn app:app --port 8001
 
 Endpoint:
     POST /analyze  {"question": "...", "chart": true}  ->  {"summary": "...", "charts": ["chart_xxx.png"], "code": [...]}
     GET  /health
 """
 
+import asyncio
 import logging
 import os
+import time
 import uuid
+from contextlib import asynccontextmanager
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use(
-    "Agg"
-)  # nessuna finestra grafica: i grafici vengono solo salvati su file
-
-import pandas as pd
+import anthropic
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from agent import run_analysis
+import sandbox
+from agent import COMPLETATA, LIMITE_PASSAGGI, RIFIUTATA, TEMPO_SCADUTO, TRONCATA
+from agent import build_prompt, run_analysis
+from cleaning import carica_e_pulisci
+from grafici import elimina_vecchi
+from logs import configura_log, evento, imposta_richiesta
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT_DIR / ".env")
@@ -38,16 +41,81 @@ if not os.getenv("ANTHROPIC_API_KEY"):
 DATASET_PATH = ROOT_DIR / os.getenv("DATASET_PATH", "data/sinistri_penisola.csv")
 CHARTS_DIR = Path(__file__).resolve().parent / "charts"
 CHARTS_DIR.mkdir(exist_ok=True)
+CHARTS_TTL_HOURS = float(os.getenv("CHARTS_TTL_HOURS") or 24)
+if not CHARTS_TTL_HOURS > 0:
+    raise ValueError("CHARTS_TTL_HOURS deve essere maggiore di 0.")
+PULIZIA_OGNI_S = 60 * 60
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [data_agent] %(message)s")
+configura_log(os.getenv("LOG_LEVEL", "info"), os.getenv("LOG_FORMAT", "json"))
 log = logging.getLogger(__name__)
 
-# Il CSV viene letto UNA volta, così com'è (sporco): la pulizia è compito dell'agente.
-# keep_default_na=False: altrimenti pandas legge la sigla "NA" (Napoli) come valore mancante.
-DF = pd.read_csv(DATASET_PATH, keep_default_na=False, na_values=[""])
-log.info("Dataset caricato: %s (%d righe, %d colonne)", DATASET_PATH.name, *DF.shape)
+# Il CSV viene letto e pulito UNA volta, all'avvio: l'agente lavora sul dataframe già pulito.
+DF, REPORT_PULIZIA = carica_e_pulisci(DATASET_PATH)
+DATI_SANDBOX = sandbox.prepara_dati(DF)
+evento(
+    log,
+    logging.INFO,
+    "dataset_pulito",
+    file=DATASET_PATH.name,
+    righeIniziali=REPORT_PULIZIA.righe_iniziali,
+    righe=len(DF),
+    interventi={i["regola"] + ":" + i["colonna"]: i["righe"] for i in REPORT_PULIZIA.interventi if i["righe"]},
+)
 
-app = FastAPI(title="Data agent - Sinistri Penisola Assicurazioni")
+SANDBOX_ASSENTE = (
+    "Ambiente isolato non disponibile: avvia Docker e costruisci l'immagine con "
+    "'docker build -t penisola-sandbox:1 data_agent/sandbox_image'."
+)
+if not sandbox.disponibile(timeout=15):
+    evento(log, logging.WARNING, "sandbox_assente", nota=SANDBOX_ASSENTE)
+
+# Messaggi per l'orchestratore quando l'analisi non arriva in fondo
+ESITI_INCOMPLETI = {
+    LIMITE_PASSAGGI: "Analisi interrotta: raggiunto il limite di passaggi senza un risultato finale. "
+    "Semplifica la richiesta (meno dimensioni o un sottoinsieme dei dati).",
+    TEMPO_SCADUTO: "Analisi interrotta: superato il tempo massimo. Semplifica la richiesta.",
+    TRONCATA: "Analisi interrotta: risposta troppo lunga. Chiedi meno misure o meno raggruppamenti.",
+    RIFIUTATA: "Il modello ha rifiutato la richiesta di analisi. Non riprovare con la stessa richiesta.",
+}
+
+
+async def pulizia_periodica():
+    """Elimina i grafici scaduti all'avvio e poi ogni ora, finché il servizio è acceso."""
+    while True:
+        eliminati = await run_in_threadpool(elimina_vecchi, CHARTS_DIR, CHARTS_TTL_HOURS)
+        evento(log, logging.INFO, "pulizia_grafici", eliminati=eliminati, oltreOre=CHARTS_TTL_HOURS)
+        await asyncio.sleep(PULIZIA_OGNI_S)
+
+
+@asynccontextmanager
+async def ciclo_di_vita(_app: FastAPI):
+    pulizia = asyncio.create_task(pulizia_periodica())
+    yield
+    pulizia.cancel()
+
+
+app = FastAPI(title="Data agent - Sinistri Penisola Assicurazioni", lifespan=ciclo_di_vita)
+# Tetto alle analisi contemporanee: ognuna occupa un container
+POSTI = asyncio.Semaphore(int(os.getenv("DATA_AGENT_MAX_PARALLEL", "3")))
+
+
+@app.middleware("http")
+async def traccia_richiesta(request: Request, call_next):
+    """Riprende l'ID assegnato dal backend, così una richiesta si segue in entrambi i log."""
+    request_id = imposta_richiesta(request.headers.get("X-Request-ID"))
+    inizio = time.perf_counter()
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = request_id
+    evento(
+        log,
+        logging.DEBUG if request.url.path == "/health" else logging.INFO,
+        "richiesta",
+        metodo=request.method,
+        percorso=request.url.path,
+        stato=response.status_code,
+        ms=round((time.perf_counter() - inizio) * 1000),
+    )
+    return response
 
 
 class AnalyzeRequest(BaseModel):
@@ -63,41 +131,49 @@ class AnalyzeResponse(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "dataset": DATASET_PATH.name, "rows": len(DF)}
+    pronta = sandbox.disponibile()
+    return JSONResponse(
+        status_code=200 if pronta else 503,
+        content={
+            "status": "ok" if pronta else "sandbox non disponibile",
+            "dataset": DATASET_PATH.name,
+            "rows": len(DF),
+        },
+    )
 
 
 @app.post("/analyze", response_model=AnalyzeResponse)
 async def analyze(req: AnalyzeRequest):
-    chart_name = f"chart_{uuid.uuid4().hex[:12]}.png"
-    chart_path = CHARTS_DIR / chart_name
-    log.info("Richiesta: %s (grafico: %s)", req.question, req.chart)
+    evento(log, logging.DEBUG, "domanda", testo=req.question, grafico=req.chart)
+    prompt = build_prompt(DF, req.chart, REPORT_PULIZIA.come_testo())
     try:
         # l'agente è sincrono: lo eseguiamo in un thread per non bloccare il server
-        summary, code = await run_in_threadpool(
-            run_analysis, DF.copy(), req.question, req.chart, chart_path
-        )
-    except Exception as exc:  # noqa: BLE001
-        log.exception("Errore durante l'analisi")
+        async with POSTI:
+            risultato = await run_in_threadpool(run_analysis, DATI_SANDBOX, prompt, req.question)
+    except sandbox.SandboxNonDisponibile as exc:
+        evento(log, logging.ERROR, "sandbox_non_disponibile", motivo=str(exc))
+        raise HTTPException(status_code=503, detail=SANDBOX_ASSENTE) from exc
+    except anthropic.APIError as exc:
+        log.exception("errore_api_claude")
         raise HTTPException(
-            status_code=500, detail=f"Errore durante l'analisi: {exc}"
+            status_code=503,
+            detail="Il modello di analisi non è raggiungibile o è sovraccarico: riprova più tardi.",
         ) from exc
+    except Exception as exc:  # noqa: BLE001
+        # il dettaglio resta nel log: può contenere percorsi, configurazione o dati
+        log.exception("errore_analisi")
+        raise HTTPException(status_code=500, detail="Errore interno durante l'analisi.") from exc
 
-    # Se l'agente raggiunge il limite di passaggi, LangChain restituisce un messaggio di
-    # interruzione al posto della sintesi: lo trattiamo come errore e scartiamo il grafico,
-    # che deriva da un'analisi incompleta.
-    if summary.strip().startswith("Agent stopped"):
-        chart_path.unlink(missing_ok=True)
-        log.warning(
-            "Analisi interrotta al limite di passaggi (%d passaggi di codice)",
-            len(code),
-        )
-        raise HTTPException(
-            status_code=422,
-            detail="Analisi interrotta: raggiunto il limite di passaggi senza un risultato finale. "
-            "Semplifica la richiesta (meno dimensioni o un sottoinsieme dei dati).",
-        )
-    charts = [chart_name] if chart_path.exists() else []
-    log.info(
-        "Completata: %d passaggi di codice, grafici: %s", len(code), charts or "nessuno"
+    if risultato.esito != COMPLETATA:
+        evento(log, logging.WARNING, "analisi", esito=risultato.esito, passaggi=len(risultato.codice))
+        raise HTTPException(status_code=422, detail=ESITI_INCOMPLETI[risultato.esito])
+
+    charts = []
+    if risultato.grafico:
+        nome = f"chart_{uuid.uuid4().hex[:12]}.png"
+        (CHARTS_DIR / nome).write_bytes(risultato.grafico)
+        charts.append(nome)
+    evento(
+        log, logging.INFO, "analisi", esito=risultato.esito, passaggi=len(risultato.codice), grafici=charts
     )
-    return AnalyzeResponse(summary=summary, charts=charts, code=code)
+    return AnalyzeResponse(summary=risultato.testo, charts=charts, code=risultato.codice)

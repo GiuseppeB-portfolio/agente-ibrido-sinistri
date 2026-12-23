@@ -3,6 +3,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { config } from "../config.js";
+import { valutaPertinenza } from "../services/reranker.js";
 import { chunkDocument } from "./chunker.js";
 import { resetCollection, addChunks } from "./vectorStore.js";
 
@@ -27,6 +28,12 @@ async function main() {
     console.log(`  ${file}: ${chunks.length} chunk`);
   }
   console.log(`Indicizzazione completata: ${total} chunk nella collection "${config.chromaCollection}".`);
+
+  // Scarica subito anche il modello di reranking, così la prima domanda non deve aspettarlo
+  if (config.rerankerModel) {
+    const pronto = await valutaPertinenza("prova", ["prova"]);
+    console.log(pronto ? "Modello di reranking pronto." : "Modello di reranking non disponibile: la ricerca funzionerà senza (dettagli nel log).");
+  }
 }
 
 main().catch((err) => {
