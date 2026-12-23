@@ -16,6 +16,13 @@ function required(name) {
   return value;
 }
 
+/** Durata letta dal .env. 0 è ammesso; un testo non numerico ferma l'avvio invece di disattivare la scadenza. */
+function durata(name, predefinita, unitaMs) {
+  const value = Number(process.env[name] || predefinita);
+  if (!(value >= 0)) throw new Error(`${name} non valido: "${process.env[name]}". Serve un numero maggiore o uguale a 0.`);
+  return value * unitaMs;
+}
+
 const embeddingProvider = (process.env.EMBEDDING_PROVIDER || "local").toLowerCase();
 if (!["local", "voyage"].includes(embeddingProvider)) {
   throw new Error(`EMBEDDING_PROVIDER non valido: "${embeddingProvider}". Valori ammessi: local, voyage.`);
@@ -52,6 +59,9 @@ export const config = {
 
   maxToolIterations: Number(process.env.MAX_TOOL_ITERATIONS || 5),
   maxHistoryMessages: Number(process.env.MAX_HISTORY_MESSAGES || 20),
+
+  sessionTtlMs: durata("SESSION_TTL_MINUTES", 120, 60_000),
+  responseCacheTtlMs: durata("RESPONSE_CACHE_TTL_HOURS", 12, 3_600_000),
 };
 
 /** Nome del modello di embedding in uso: salvato nella collection per evitare indici incoerenti. */

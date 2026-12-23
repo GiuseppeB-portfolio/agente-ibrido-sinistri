@@ -59,6 +59,8 @@ claims-hybrid-agent/
 │       ├── logger.js         # log strutturati con ID della richiesta
 │       ├── config.js         # lettura del file .env
 │       ├── sessions.js       # memoria conversazionale per sessione
+│       ├── cacheRisposte.js  # cache delle risposte alle domande ripetute
+│       ├── scadenze.js       # voci in memoria con scadenza (sessioni e cache)
 │       ├── agent/            # system prompt e ciclo ReAct (orchestrator.js)
 │       ├── services/         # client Claude e calcolo degli embedding
 │       ├── tools/            # definizione e implementazione dei tool
@@ -67,6 +69,7 @@ claims-hybrid-agent/
 │   ├── app.py                # API FastAPI: /analyze, /health
 │   ├── cleaning.py           # pulizia deterministica del dataset
 │   ├── agent.py              # ciclo dell'agente pandas
+│   ├── grafici.py            # eliminazione periodica dei PNG
 │   ├── sandbox.py            # esecuzione isolata del codice generato
 │   ├── sandbox_image/        # immagine Docker della sandbox
 │   ├── tests/                # suite pytest
@@ -149,13 +152,13 @@ Servono **quattro terminali**, avviati in questo ordine. Nei terminali Python at
 ```bash
 cd backend && npm run ingest
 ```
-L'indicizzazione cancella e ricrea la collection, quindi si può rilanciare dopo ogni modifica ai documenti senza creare doppioni.
+L'indicizzazione cancella e ricrea la collection, quindi si può rilanciare dopo ogni modifica ai documenti senza creare doppioni. Se il backend è acceso, riavvialo dopo l'indicizzazione, e anche se cambi il dataset: la cache potrebbe riproporre fino a 12 ore risposte basate sui contenuti precedenti.
 
 Poi apri **http://localhost:5173**. In alto a destra la chat mostra lo stato dei tre servizi, aggiornato ogni 30 secondi e a ogni domanda.
 
 ## Come funziona l'orchestrazione
 
-1. Il frontend invia il messaggio e l'identificativo di sessione a `POST /api/chat`.
+1. Il frontend invia il messaggio a `POST /api/chat`. Alla prima domanda il backend crea la sessione e ne restituisce l'identificativo, che il frontend allega alle domande successive.
 2. Il backend recupera la cronologia della sessione e chiama Claude con due tool:
    - `cerca_documenti(query)`: embedding della domanda, ricerca semantica in ChromaDB, restituzione dei chunk con fonte e sezione;
    - `analizza_dati(domanda, grafico)`: inoltro al data agent Python, che restituisce sintesi e nome del grafico.
@@ -238,6 +241,22 @@ cd backend && npm test
 - **Formato della risposta:** LangChain a volte restituisce l'output come lista di blocchi Anthropic invece che come testo. `agent.py` estrae solo i blocchi di testo, così un'analisi riuscita non va persa per un errore di validazione.
 - **Stato dei servizi:** il frontend interroga `/api/health` ogni 30 secondi e a ogni domanda. Il backend controlla ChromaDB e il data agent, con un timeout di 3 secondi su quest'ultimo, quindi un servizio spento o bloccato diventa rosso senza ricaricare la pagina.
 
+## Sessioni, cache e grafici
+
+Niente cresce senza limite: ogni risorsa ha una scadenza, configurabile da `.env`.
+
+| Risorsa | Scadenza | Variabile |
+|---|---|---|
+| Conversazioni | 2 ore di inattività | `SESSION_TTL_MINUTES` |
+| Cache delle risposte | 12 ore dalla creazione (0 la disattiva) | `RESPONSE_CACHE_TTL_HOURS` |
+| Grafici PNG | 24 ore, con un controllo all'avvio del data agent e poi ogni ora | `CHARTS_TTL_HOURS` |
+
+- **Sessioni:** l'identificativo è casuale e lo crea il server; un ID sconosciuto non viene accettato. Se la conversazione è scaduta la risposta è un 410 e l'utente viene invitato a riscrivere la domanda: rispondere senza il contesto che vede ancora a schermo sarebbe fuorviante.
+- **Cache delle risposte:** vale solo per la prima domanda di una conversazione, perché le successive dipendono dal contesto, e solo a testo identico (maiuscole e spazi a parte). È esclusa la ricerca per somiglianza: "franchigia eventi atmosferici Auto" e "franchigia eventi atmosferici Casa" sono quasi uguali ma sono due domande diverse. Si salvano solo risposte complete, ottenute con gli strumenti e senza errori. La chat segnala quando una risposta viene dalla cache; per ricalcolarla basta ripetere la domanda nella stessa conversazione.
+- **Perché in memoria e non su Redis:** con una sola istanza del backend un servizio in più non porterebbe vantaggi. Servirebbe con più istanze o per conservare la cache tra un riavvio e l'altro.
+- **Cache e grafici:** se il grafico di una risposta salvata non esiste più, la risposta viene ricalcolata, qualunque siano le durate configurate.
+- **Limite:** la cache è comune a tutti gli utenti, corretto finché tutti vedono gli stessi dati. Con permessi diversi per utente, la chiave dovrebbe includerli.
+
 ## Log
 
 Backend e data agent scrivono una riga JSON per evento, con gli stessi campi: `ts`, `livello`, `servizio`, `requestId`, `evento`. L'ID nasce nel backend, passa al data agent nell'header `X-Request-ID` e compare nei messaggi di errore della chat: cercandolo nei due log si ricostruisce l'intera richiesta.
@@ -252,7 +271,7 @@ A livello `info` compaiono tempi, token, strumenti ed esiti, ma non il testo del
 ## Note tecniche
 
 - **Agente pandas senza `langchain-experimental`:** il pacchetto è in dismissione ed eseguiva il codice nel processo del servizio. Il ciclo è ora in `agent.py`: usa `ChatAnthropic` di LangChain con un solo strumento, `esegui_python`, collegato alla sandbox.
-- **Memoria conversazionale:** è tenuta in memoria dal backend per sessione e si azzera al riavvio del server. Il pulsante "Nuova conversazione" apre una nuova sessione. La cronologia conserva il testo delle domande e delle risposte, non i risultati degli strumenti: una domanda di seguito ("E solo per il ramo Casa?") viene capita, ma la ricerca o l'analisi si rifà da capo. È una scelta per contenere i token inviati a ogni chiamata.
+- **Memoria conversazionale:** è tenuta in memoria dal backend per sessione e si azzera al riavvio del server o dopo 2 ore di inattività. Il pulsante "Nuova conversazione" apre una nuova sessione. La cronologia conserva il testo delle domande e delle risposte, non i risultati degli strumenti: una domanda di seguito ("E solo per il ramo Casa?") viene capita, ma la ricerca o l'analisi si rifà da capo. È una scelta per contenere i token inviati a ogni chiamata.
 - **Modelli:** sono configurabili da `.env`. Si può usare un modello più economico per l'orchestratore (`CLAUDE_MODEL`) e uno più capace per il data agent (`DATA_AGENT_MODEL`), che deve scrivere codice pandas.
 - **Embedding:** Anthropic non offre un proprio modello di embedding. Il progetto supporta un modello multilingue locale (`Xenova/multilingual-e5-small` con transformers.js: nessuna chiave, nessun costo, dati che restano sul computer) oppure Voyage AI, il fornitore indicato nella documentazione Anthropic. Il modello usato viene salvato nella collection: se si cambia provider senza reindicizzare, la ricerca segnala l'incoerenza.
 - **Dimensione delle dipendenze:** il pacchetto per gli embedding locali include il runtime ONNX, quindi `backend/node_modules` occupa circa 600 MB.

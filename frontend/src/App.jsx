@@ -6,9 +6,6 @@ import TypingIndicator from './components/TypingIndicator.jsx'
 import ServiceStatus from './components/ServiceStatus.jsx'
 import './App.css'
 
-const newSessionId = () =>
-  (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`)
-
 const SUGGESTIONS = [
   'Qual è la franchigia per gli eventi atmosferici sulle auto?',
   'Come è cambiato il numero di sinistri per eventi atmosferici nel tempo?',
@@ -27,7 +24,7 @@ const WELCOME = {
 }
 
 export default function App() {
-  const [sessionId, setSessionId] = useState(newSessionId)
+  const [sessionId, setSessionId] = useState(null) // assegnato dal server alla prima risposta
   const [messages, setMessages] = useState([WELCOME])
   const [loading, setLoading] = useState(false)
   const [health, setHealth] = useState(null)
@@ -55,19 +52,24 @@ export default function App() {
     setLoading(true)
     refreshHealth()
     try {
-      const { reply, charts, steps } = await sendMessage(text, sessionId)
-      setMessages((prev) => [...prev, { role: 'assistant', content: reply, charts, steps }])
+      const { reply, charts, steps, dallaCache, sessionId: assegnato } = await sendMessage(text, sessionId)
+      setSessionId(assegnato)
+      setMessages((prev) => [...prev, { role: 'assistant', content: reply, charts, steps, dallaCache }])
     } catch (err) {
-      setMessages((prev) => [...prev, { role: 'assistant', content: `Si è verificato un errore: ${err.message}`, error: true }])
+      const scaduta = err.status === 410
+      if (scaduta) setSessionId(null)
+      const content = scaduta ? err.message : `Si è verificato un errore: ${err.message}`
+      setMessages((prev) => [...prev, { role: 'assistant', content, error: true }])
     } finally {
       setLoading(false)
       refreshHealth()
     }
   }
 
-  async function handleReset() {
-    await resetConversation(sessionId)
-    setSessionId(newSessionId())
+  function handleReset() {
+    // Senza attendere il server: altrimenti una domanda inviata subito dopo andrebbe persa
+    if (sessionId) resetConversation(sessionId)
+    setSessionId(null)
     setMessages([WELCOME])
   }
 

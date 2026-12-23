@@ -13,6 +13,7 @@ import logging
 import os
 import time
 import uuid
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import anthropic
@@ -26,6 +27,7 @@ import sandbox
 from agent import COMPLETATA, LIMITE_PASSAGGI, RIFIUTATA, TEMPO_SCADUTO, TRONCATA
 from agent import build_prompt, run_analysis
 from cleaning import carica_e_pulisci
+from grafici import elimina_vecchi
 from logs import configura_log, evento, imposta_richiesta
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -39,6 +41,10 @@ if not os.getenv("ANTHROPIC_API_KEY"):
 DATASET_PATH = ROOT_DIR / os.getenv("DATASET_PATH", "data/sinistri_penisola.csv")
 CHARTS_DIR = Path(__file__).resolve().parent / "charts"
 CHARTS_DIR.mkdir(exist_ok=True)
+CHARTS_TTL_HOURS = float(os.getenv("CHARTS_TTL_HOURS") or 24)
+if not CHARTS_TTL_HOURS > 0:
+    raise ValueError("CHARTS_TTL_HOURS deve essere maggiore di 0.")
+PULIZIA_OGNI_S = 60 * 60
 
 configura_log(os.getenv("LOG_LEVEL", "info"), os.getenv("LOG_FORMAT", "json"))
 log = logging.getLogger(__name__)
@@ -72,7 +78,23 @@ ESITI_INCOMPLETI = {
     RIFIUTATA: "Il modello ha rifiutato la richiesta di analisi. Non riprovare con la stessa richiesta.",
 }
 
-app = FastAPI(title="Data agent - Sinistri Penisola Assicurazioni")
+
+async def pulizia_periodica():
+    """Elimina i grafici scaduti all'avvio e poi ogni ora, finché il servizio è acceso."""
+    while True:
+        eliminati = await run_in_threadpool(elimina_vecchi, CHARTS_DIR, CHARTS_TTL_HOURS)
+        evento(log, logging.INFO, "pulizia_grafici", eliminati=eliminati, oltreOre=CHARTS_TTL_HOURS)
+        await asyncio.sleep(PULIZIA_OGNI_S)
+
+
+@asynccontextmanager
+async def ciclo_di_vita(_app: FastAPI):
+    pulizia = asyncio.create_task(pulizia_periodica())
+    yield
+    pulizia.cancel()
+
+
+app = FastAPI(title="Data agent - Sinistri Penisola Assicurazioni", lifespan=ciclo_di_vita)
 # Tetto alle analisi contemporanee: ognuna occupa un container
 POSTI = asyncio.Semaphore(int(os.getenv("DATA_AGENT_MAX_PARALLEL", "3")))
 

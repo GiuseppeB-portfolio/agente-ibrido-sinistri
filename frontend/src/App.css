@@ -80,6 +80,8 @@
   background: #fff;
 }
 
+.message-note { margin: 10px 0 0; font-size: 0.78rem; color: var(--muted); }
+
 /* Strumenti usati */
 .tool-steps { margin-bottom: 8px; font-size: 0.82rem; color: var(--muted); }
 .tool-steps summary { cursor: pointer; list-style: none; display: flex; gap: 6px; flex-wrap: wrap; }

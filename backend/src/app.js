@@ -8,13 +8,19 @@ import { config } from "./config.js";
 import { comeRispostaHttp } from "./errors.js";
 import { conRichiesta, idRichiesta, log } from "./logger.js";
 import { runAgent } from "./agent/orchestrator.js";
-import { getHistory, appendTurn, resetSession } from "./sessions.js";
+import { leggiRisposta, salvaRisposta } from "./cacheRisposte.js";
+import { appendTurn, creaSessione, getHistory, resetSession } from "./sessions.js";
 import { heartbeat } from "./rag/vectorStore.js";
 
 const RichiestaChat = z.object({
   message: z.string().trim().min(1).max(4000),
-  sessionId: z.string().min(1).max(100),
+  // Assente alla prima domanda: la sessione la crea il server
+  sessionId: z.string().min(1).max(100).nullish(),
 });
+
+const SESSIONE_ASSENTE =
+  "La conversazione non è più disponibile: è scaduta per inattività o il server è stato riavviato. " +
+  "Scrivi di nuovo la domanda in modo completo: inizierà una nuova conversazione.";
 
 export function creaApp({ agente = runAgent } = {}) {
   const app = express();
@@ -42,16 +48,26 @@ export function creaApp({ agente = runAgent } = {}) {
   app.post("/api/chat", async (req, res) => {
     const input = RichiestaChat.safeParse(req.body);
     if (!input.success) {
-      return res.status(400).json({ error: "Servono 'message' (testo, massimo 4000 caratteri) e 'sessionId'." });
+      return res.status(400).json({ error: "Serve 'message' (testo, massimo 4000 caratteri)." });
     }
     const { message, sessionId } = input.data;
     // Il testo delle domande può contenere dati personali: compare solo a livello debug
     log.debug("domanda", { testo: message });
-    const { esito, ...risultato } = await agente(getHistory(sessionId), message);
+    const cronologia = sessionId ? getHistory(sessionId) : [];
+    // Rispondere senza il contesto che l'utente vede ancora a schermo darebbe risposte fuorvianti
+    if (!cronologia) return res.status(410).json({ error: SESSIONE_ASSENTE });
+
+    const primaDomanda = cronologia.length === 0;
+    const salvata = primaDomanda ? leggiRisposta(message) : undefined;
+    const completa = salvata ?? (await agente(cronologia, message));
+    if (primaDomanda && !salvata) salvaRisposta(message, completa);
+
+    const { esito, ...risultato } = completa;
+    const sessione = sessionId ?? creaSessione();
     // Una richiesta rifiutata resterebbe nel contesto e farebbe rifiutare anche le successive
-    if (esito !== "rifiutata") appendTurn(sessionId, message, risultato.reply);
-    log.info("chat", { sessione: sessionId.slice(0, 8), esito, strumenti: risultato.steps.map((s) => s.tool) });
-    res.json(risultato);
+    if (esito !== "rifiutata") appendTurn(sessione, message, risultato.reply);
+    log.info("chat", { sessione: sessione.slice(0, 8), esito, cache: Boolean(salvata), strumenti: risultato.steps.map((s) => s.tool) });
+    res.json({ ...risultato, sessionId: sessione });
   });
 
   app.post("/api/reset", (req, res) => {

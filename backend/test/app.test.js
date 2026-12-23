@@ -15,7 +15,7 @@ async function ascolta(gestore) {
   await new Promise((r) => server.once("listening", r));
   return `http://127.0.0.1:${server.address().port}`;
 }
-async function chat(agente, body = { message: "ciao", sessionId: crypto.randomUUID() }) {
+async function chat(agente, body = { message: "ciao" }) {
   const url = await ascolta(creaApp({ agente }));
   const res = await fetch(`${url}/api/chat`, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: typeof body === "string" ? body : JSON.stringify(body),
@@ -28,12 +28,14 @@ test("risposta e ID della richiesta", async () => {
   const { res, corpo } = await chat(async () => risposta("ok"));
   assert.equal(res.status, 200);
   assert.match(res.headers.get("x-request-id"), /^[0-9a-f-]{36}$/);
-  assert.deepEqual(corpo, { reply: "ok", charts: [], steps: [] });
+  const { sessionId, ...resto } = corpo;
+  assert.match(sessionId, /^[0-9a-f-]{36}$/);
+  assert.deepEqual(resto, { reply: "ok", charts: [], steps: [] });
 });
 
 test("input non validi", async () => {
   const agente = async () => assert.fail("l'agente non deve partire");
-  for (const body of [{}, { message: "  ", sessionId: "s" }, { message: "ciao" }, { message: "x".repeat(4001), sessionId: "s" }, "{non json"]) {
+  for (const body of [{}, { message: "  " }, { message: "ciao", sessionId: 5 }, { message: "x".repeat(4001) }, "{non json"]) {
     assert.equal((await chat(agente, body)).res.status, 400);
   }
 });
@@ -49,8 +51,10 @@ test("una richiesta rifiutata non resta nella cronologia", async () => {
   const cronologie = [];
   const esiti = ["completata", "rifiutata", "completata"];
   const url = await ascolta(creaApp({ agente: async (h) => { cronologie.push(h.length); return risposta("r", esiti.shift()); } }));
+  let sessionId;
   for (const message of ["a", "b", "c"]) {
-    await fetch(`${url}/api/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, sessionId: "rifiuto" }) });
+    const res = await fetch(`${url}/api/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, sessionId }) });
+    ({ sessionId } = await res.json());
   }
   assert.deepEqual(cronologie, [0, 2, 2]);
 });
