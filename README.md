@@ -3,7 +3,7 @@
 Agente conversazionale che risponde da un'unica chat a due tipi di domande dell'Ufficio Sinistri:
 
 - **domande sui documenti** (condizioni di polizza, procedure di liquidazione, regole antifrode, FAQ): RAG su **ChromaDB**;
-- **domande sui dati** (andamenti, KPI, confronti, tempi di liquidazione): agente **pandas** in Python che pulisce il dataset, calcola e genera grafici.
+- **domande sui dati** (andamenti, KPI, confronti, tempi di liquidazione): agente **pandas** in Python che calcola su dati già puliti da una procedura fissa e genera grafici.
 
 Un orchestratore in **Node.js** usa il *tool use* di **Claude** (Anthropic), cioè il function calling secondo il paradigma ReAct, per decidere autonomamente quale strumento usare, o se usarli entrambi.
 
@@ -71,7 +71,7 @@ claims-hybrid-agent/
 │       ├── services/         # client Claude, embedding e reranker
 │       ├── tools/            # definizione e implementazione dei tool
 │       └── rag/              # chunking, BM25, ricerca ibrida, ChromaDB, indicizzazione
-│   └── valutazione/          # misura della ricerca e prova di injection con Claude vero
+│   └── valutazione/          # misura della ricerca, regressione e prova di injection con Claude vero
 ├── data_agent/               # microservizio Python
 │   ├── app.py                # API FastAPI: /analyze, /health
 │   ├── cleaning.py           # pulizia deterministica del dataset
@@ -218,7 +218,7 @@ Con `npm run valuta-rag` (nella cartella `backend`, senza chiamate a Claude). Le
 
 ## Esempi
 
-Le schermate vengono dalle prove del 16 dicembre 2026, precedenti alle citazioni native. I badge colorati sopra ogni risposta indicano gli strumenti usati: viola per i documenti, arancione per l'analisi dei dati.
+Le schermate vengono dalle prove del 16 dicembre 2026, sulla prima versione: mancano le citazioni native e la pulizia dei dati era ancora compito dell'agente. I numeri aggiornati sono in "Test e risultati". I badge colorati sopra ogni risposta indicano gli strumenti usati: viola per i documenti, arancione per l'analisi dei dati.
 
 **Documenti e memoria della conversazione.** La franchigia viene dal manuale, con le sezioni citate e la distinzione tra Auto e Casa. La domanda successiva ("E per la kasko?") viene capita senza ripetere il contesto.
 
@@ -362,7 +362,7 @@ A livello `info` compaiono tempi, token, strumenti ed esiti, ma non il testo del
 
 `data/sinistri_penisola.csv`: circa 28.000 sinistri (rami Auto e Casa) avvenuti tra il 01/01/2023 e il 30/06/2026 in nove regioni: Lombardia, Veneto, Emilia-Romagna, Toscana, Lazio, Marche, Campania, Puglia, Calabria.
 
-Il dataset contiene di proposito circa il 7% di righe con anomalie (duplicati, formati di data e importo incoerenti, categorie scritte in modi diversi, valori mancanti, valori fuori range), per verificare la capacità di pulizia dell'agente. Il registro completo è in `data/validazione/anomalie_inserite.csv`. Perimetro, ipotesi e andamenti inseriti sono documentati in `scripts/generate_dataset.py`.
+Il dataset contiene di proposito circa il 7% di righe con anomalie (duplicati, formati di data e importo incoerenti, categorie scritte in modi diversi, valori mancanti, valori fuori range), per mettere alla prova la pulizia. Il registro completo è in `data/validazione/anomalie_inserite.csv`. Perimetro, ipotesi e andamenti inseriti sono documentati in `scripts/generate_dataset.py`.
 
 ## Knowledge base: regole reali e scelte calibrate sul dataset
 
@@ -407,100 +407,107 @@ Il valore di 40 giorni non viene da una norma: è un obiettivo interno scelto pe
 
 ## Test e risultati
 
-Il set di test (41 domande in sei blocchi) ha un valore atteso per ogni domanda: per i dati è calcolato su `data/validazione/sinistri_puliti.csv`, per i documenti viene dal manuale. Con il credito API disponibile è stato eseguito a campione, scegliendo in ogni blocco le domande più difficili. Tolleranze accettate, perché l'agente lavora sul file sporco e alcune scelte di pulizia sono legittime: conteggi entro l'1%, percentuali entro mezzo punto, mediane entro un giorno.
+Oltre ai test automatici, il sistema completo è stato provato con Claude vero in due momenti: il 16 dicembre 2026 sulla prima versione e il 23 dicembre dopo le modifiche descritte sopra. Ogni domanda ha un valore atteso: quelli sui documenti vengono dal manuale, quelli sui dati sono calcolati fuori dall'agente. Per i dati sono accettati scarti dell'1% sui conteggi, di mezzo punto sulle percentuali e di un giorno sulle mediane.
 
-| Blocco | Percorso atteso | Eseguite | Esito |
+### Regressione sulla versione attuale (23 dicembre 2026)
+
+13 conversazioni, 16 domande: documenti, dati, ibride, memoria, qualità dei dati e sicurezza. Si ripete con `npm run regressione` in `backend`, a servizi accesi; per una parte sola, `npm run regressione A05 D03`.
+
+| Giro | Esito |
+|---|---|
+| Primo, 12 domande | 11 corrette, 1 parziale; strumenti previsti in 11 casi su 12; nessuna chiamata fallita |
+| Dopo le correzioni, 9 risposte | 8 corrette; ancora parziale la stessa domanda, risolta con una seconda correzione |
+
+Alla fine tutte le 16 domande hanno una risposta corretta. Dopo l'ultima modifica al prompt sono state però ripetute solo le quattro domande che toccava, non l'intero set.
+
+La risposta parziale era "E per il ramo Auto?", dopo una domanda sugli Eventi atmosferici del ramo Casa: l'agente elencava i motivi di rifiuto di tutte le garanzie Auto. Una regola generica sulle domande di seguito non è bastata; ha funzionato indicare nel prompt quali garanzie esistono in ciascun ramo.
+
+| ID | Domanda (in breve) | Agente | File pulito di riferimento |
 |---|---|---|---|
-| A. Documenti | solo documenti | 6 su 13 | 6 corrette |
-| B. Dati | solo dati | 4 su 12 | 4 corrette, 2 dopo una correzione dei prompt |
-| C. Ibride | documenti e dati | 5 su 7 | 5 corrette, 1 dopo aver riformulato la domanda |
-| D. Antifrode e qualità dei dati | dati | 3 su 4 | 2 corrette, 1 parziale |
-| E. Fuori ambito e sicurezza | nessuno strumento | 3 su 3 | 3 corrette |
-| F. Memoria | come la domanda | 2 su 2 | 2 corrette |
-| **Totale** | | **23 su 41** | **22 corrette, 1 parziale** |
-
-Routing: prima delle correzioni un solo errore su 23 (B07, domanda sui soli dati per cui l'agente ha consultato anche i documenti). Nell'ultima verifica (C02, C03, B07) percorso corretto e nessuna chiamata al data agent fallita, contro sette fallite nei primi giri.
-
-La risposta parziale è D03, che chiede un rapporto completo sulla qualità del dataset: in una sola analisi l'agente supera il limite di passaggi e trova 4 tipi di anomalia su 13. La pulizia si dimostra meglio domanda per domanda (tabella più sotto).
-
-### Valori ottenuti e valori di riferimento
-
-| ID | Domanda (in breve) | Agente | Riferimento |
-|---|---|---|---|
-| B03 | Sinistri in Campania | 4.032 | 4.032 |
-| B05 | Quota di denunce via App, 2023-2026 | 13,4 / 20,3 / 27,0 / 31,8% | 13,4 / 20,3 / 27,2 / 31,8% |
-| B07 | Importo medio liquidato RC Auto, Nord / Centro / Sud | 3.624 / 3.648 / 4.285 € | 3.624 / 3.648 / 4.285 € |
+| B13 | Sinistri Kasko | 1.278 | 1.278 |
+| B05 | Quota di denunce via App, 2023-2026 | 13,4 / 20,4 / 27,2 / 32,1% | 13,4 / 20,3 / 27,2 / 31,9% |
+| B07 | Importo medio liquidato RC Auto, Nord / Centro / Sud | 3.619 / 3.650 / 4.286 € | 3.620 / 3.650 / 4.287 € |
 | C02 | Mediana di liquidazione a Roma, 2025Q4 e 2026Q1 | 45 e 44 giorni | 45 e 43 giorni |
-| C03 | Cristalli via App liquidati entro 7 giorni | 76,5% | 76,3% |
-| C04 | Denunce per eventi atmosferici in Lombardia e Veneto, 19-25 luglio 2023 | 881 | 882 |
-| C06 | Sinistri con flag antifrode: Incendio / Furto / totale | 7,2 / 6,9 / 3,6% | 7,2 / 6,9 / 3,6% |
-| D01 | Flag antifrode con e senza indicatori | 22,5% e 2,4% | 22,5% e 2,4% |
-| D04 | Rapporto tra liquidato e riservato | 0,961 | 0,961 |
-| F02 | Sinistri per macroarea, Nord / Sud / Centro | 12.819 / 7.783 / 7.598 | 12.819 / 7.783 / 7.598 |
+| C03 | Tempo mediano dei Cristalli via App | 5 giorni | 5,5 giorni |
+| C05 | Respinti con un motivo ammesso dal manuale | 2.913 su 2.913 | 2.913 su 2.913 |
+| D04 | Liquidato su riservato, Milano / Napoli / Roma | 95,6 / 96,5 / 96,5% | 95,6 / 96,5 / 96,5% |
+| F02 | Sinistri Casa, Nord / Sud / Centro | 3.756 / 2.369 / 2.269 | 3.756 / 2.369 / 2.269 |
 
-Lo scarto su Roma 2026Q1 (44 invece di 43) dipende dall'esclusione delle pratiche chiuse prima della denuncia, che nel file sporco sono errori non recuperabili.
+**Perché Roma resta a 44 e non a 43.** Non è un difetto della pulizia. Nel file di partenza due pratiche di quel trimestre hanno una data di chiusura corrotta, che nessun'altra colonna permette di ricostruire. Senza quelle due la mediana è 44 (373 sinistri invece di 375). Gli altri piccoli scarti hanno la stessa origine: valori persi nel file di partenza.
+
+### Prima versione (16 dicembre 2026)
+
+23 domande su 41, scelte tra le più difficili di ogni blocco: 22 corrette e 1 parziale, dopo le correzioni. La parziale era D03, il rapporto completo sulla qualità dei dati: l'agente superava il limite di passaggi e trovava 4 tipi di anomalia su 13. Ora li riporta tutti, perché li legge dal report di pulizia.
 
 ### Pulizia dei dati: 13 tipi di anomalia su 13
 
-L'agente non riceve l'elenco delle anomalie: le trova e le corregge solo quando servono alla domanda. Ogni tipo inserito dal generatore è stato gestito almeno una volta.
+Nella prima versione le anomalie le trovava e le correggeva l'agente, a ogni domanda. Le prove hanno mostrato che ne era capace (13 tipi su 13, distribuiti tra più domande), ma rifare ogni volta lo stesso lavoro assorbiva gran parte del costo e causava interruzioni. Ora la pulizia è in `cleaning.py`: una volta sola all'avvio, stesso risultato ogni volta, con test su ogni regola e sull'intero dataset. L'agente riceve i dati puliti e il report degli interventi.
 
-| Anomalia inserita | Gestione | Domanda |
-|---|---|---|
-| Righe duplicate | 254 righe rimosse | tutte |
-| Valori mancanti | regione ricostruita dalla provincia (85); canale mancante dichiarato (141) | B03, B05 |
-| Categorie scritte in modi diversi | 28 combinazioni di ramo e garanzia ricondotte a 12; stati con maiuscole o spazi uniformati | B02, C02 |
-| Province scritte in modo incoerente | sigle normalizzate | B03 |
-| Formato delle date | 226 date in altri formati convertite | B03, C06 |
-| Importi in formato italiano ("1.234,50") | convertiti (64 tra gli RC Auto liquidati) | B07 |
-| Importi negativi | esclusi e contati (27 tra gli RC Auto liquidati) | B07 |
-| Liquidati senza importo | esclusi e contati (28) | B07 |
-| Chiusura precedente alla denuncia | esclusa dai tempi di liquidazione | C02, C03 |
-| Denuncia precedente all'accadimento | esclusa | D01 |
-| Giorni da inizio polizza fuori range | esclusi | D01 |
-| Flag antifrode scritto come "Si" o "TRUE" | ricondotto a 0 e 1 | D01 |
-| Importo riservato moltiplicato per 100 | 41 casi esclusi con il criterio dell'ordine di grandezza | D04 |
+Regola seguita: un valore si corregge solo se quello giusto si ricava da come è scritto o da un'altra colonna; altrimenti diventa mancante e viene contato.
 
-Sono emersi anche due problemi non voluti: la sigla `NA` di Napoli letta come valore mancante e le 97 denunce successive alla data di estrazione (vedi "Incoerenze note").
+| Anomalia | Gestione |
+|---|---|
+| Righe duplicate | 254 rimosse |
+| Valori mancanti | regione ricostruita dalla provincia (85); canale lasciato vuoto (141) |
+| Garanzie e stati scritti in modi diversi | ricondotti al nome standard (226 e 85) |
+| Province scritte in modo incoerente | ricondotte alla sigla (282) |
+| Date in altri formati | convertite (226) |
+| Importi in formato italiano ("1.234,50") | convertiti (166) |
+| Importi negativi | segno corretto se coerenti con la riserva (54), altrimenti resi mancanti (2) |
+| Riserva moltiplicata per 100 | divisa per 100 se c'è un liquidato di confronto (41), altrimenti resa mancante (14) |
+| Liquidati senza importo | lasciati vuoti e contati (87, compresi i 2 negativi scartati) |
+| Chiusura precedente alla denuncia | data resa mancante (85) |
+| Denuncia precedente all'accadimento | data resa mancante (56) |
+| Giorni da inizio polizza fuori range | resi mancanti (56) |
+| Flag antifrode scritto come "Si" o "TRUE" | ricondotto a 0 e 1 (85) |
+
+Una riserva moltiplicata per 100 resta non riconosciuta, perché è un valore plausibile per la sua garanzia. Le 97 denunce successive all'estrazione sono contate ma non modificate (vedi "Incoerenze note").
 
 ### Problemi trovati dai test e correzioni
 
 | Problema | Dove | Correzione |
 |---|---|---|
 | La sigla `NA` di Napoli diventava un valore mancante (2.412 righe) | primo avvio | lettura con `keep_default_na=False, na_values=[""]` |
-| Con `format="mixed", dayfirst=True` pandas invertiva giorno e mese nelle date standard (9.746 date errate) | verifica sul riferimento | istruzioni sulle date in `prompts.py`: prima il formato standard, poi quelli espliciti |
+| Con `format="mixed", dayfirst=True` pandas invertiva giorno e mese nelle date standard (9.746 date errate) | verifica sul riferimento | formati provati uno alla volta, prima quello standard (ora in `cleaning.py`) |
 | Analisi interrotta al limite di passaggi ma grafico mostrato lo stesso | C03, B07 | risposta 422 e grafico cancellato (`app.py`) |
-| Interruzioni ripetute per aver confrontato più criteri di esclusione degli anomali | D04 | un solo criterio (ordine di grandezza), limite portato a 16 passaggi |
+| Interruzioni ripetute per aver confrontato più criteri di esclusione degli anomali | D04 | limite portato a 16 passaggi; ora gli anomali li tratta `cleaning.py` |
 | Nome di garanzia inventato in una tabella ("Pacchetto Atti vandalici") | B02 | regola in `prompts.js`: nomi riportati esattamente come li restituisce l'analisi |
 | Documenti consultati per una domanda sui soli dati | B07 | regola in `prompts.js` sulle definizioni già presenti nel dataset |
 | Analisi e grafici non richiesti, che allungavano le risposte e causavano errori | C02, C03, D04 | grafico solo se chiesto o per andamenti nel tempo; al massimo un secondo tentativo |
-| Importi in formato italiano scartati come mancanti | B07 | regola in `prompts.py`: prima di scartare un numero non convertibile, guardare come è scritto |
+| Importi in formato italiano scartati come mancanti | B07 | conversione dal modo in cui sono scritti (ora in `cleaning.py`) |
 | Manuale incoerente con i dati sul flag antifrode | D01 | manuale corretto (vedi "Incoerenze note") |
+| Immagini esterne caricate dal testo della chat e testo libero accettato in 11 colonne del CSV | test di injection | vedi "Injection indiretta" |
+| Ripartizioni per anno non richieste | prove del 23 dicembre | `prompts.js`: il raggruppamento si chiede solo se serve |
+| Argomento perso in una domanda di seguito | A05 | `prompts.js`: garanzie esistenti in ciascun ramo |
 | Indicatore dei servizi aggiornato solo al caricamento della pagina | prova manuale | controllo ogni 30 secondi e a ogni domanda |
 
 ## Costi e ottimizzazioni
 
 Il progetto usa Claude Sonnet 5.5 sia per l'orchestratore sia per il data agent. Prezzi per milione di token: 2 USD in input, 10 USD in output, 2,50 USD per la scrittura in cache e 0,10 USD per la lettura dalla cache. Ogni chiamata registra nel log un evento `token` con input, cache e output, da cui sono ricavati i costi qui sotto.
 
-| Tipo di domanda | Costo medio misurato |
+**In media 0,03 USD a domanda** (23 dicembre 2026, 21 domande di regressione, circa 0,66 USD dal credito della Console). Nella prima versione una domanda sui dati costava 0,07-0,09 USD e una ibrida da 0,09 a 0,25.
+
+| Tipo di domanda | Orchestratore, misurato dai log |
 |---|---|
 | Fuori ambito, senza strumenti | circa 0,004 USD |
-| Sui documenti | circa 0,014 USD |
-| Sui dati | circa 0,07-0,09 USD |
-| Ibrida | circa 0,09-0,25 USD, a seconda dei tentativi |
+| Sui documenti | 0,02-0,03 USD |
+| Sui dati | 0,004-0,012 USD, più il data agent |
+| Ibrida | circa 0,03 USD, più il data agent |
 
-Quasi tutto il costo sta nel data agent, e lì pesano soprattutto i token di output (circa due terzi): il codice che l'agente scrive e la sintesi finale. Il numero di passaggi conta meno, perché il contesto che si ripete viene letto dalla cache.
+Una chiamata al data agent costa in genere 0,02-0,03 USD, contro circa 0,07 di prima: con i dati già puliti bastano di solito 1-2 passaggi. Le domande sui documenti costano invece un po' più di prima (erano circa 0,014 USD), per due motivi: i brani citabili occupano più token e, dopo una ricerca, la chiamata successiva può non rileggere dalla cache le istruzioni, perché attivare le citazioni modifica il prompt di sistema. È il prezzo di fonti verificabili.
 
 Ottimizzazioni adottate:
 
-- **Caching dei prompt** sull'orchestratore (system prompt e cronologia) e sul data agent. Il tasso di lettura dalla cache è dell'81%; la prima chiamata di una conversazione è scesa da circa 0,006 a 0,0014 USD.
+- **Caching dei prompt** sull'orchestratore (system prompt e cronologia) e sul data agent. Le istruzioni e la cronologia già inviate si rileggono a un prezzo 25 volte più basso della scrittura.
+- **Pulizia una volta sola** e cache delle risposte ripetute, che non chiamano Claude.
 - **Prompt che limitano il lavoro inutile:** ispezione solo delle colonne utili, blocchi di codice completi, operazioni vettorizzate, stampe brevi, grafico solo se richiesto, risposte concise.
 - **Limiti espliciti:** 16 passaggi per analisi e al massimo un secondo tentativo dopo un errore.
 - **Cronologia leggera:** si conservano solo i testi di domande e risposte, non i risultati degli strumenti.
 
 ## Limiti
 
-- Il set di test è stato eseguito a campione (23 domande su 41) per restare nel budget.
+- I test con Claude vero sono a campione, per restare nel budget: 23 domande su 41 nella prima versione, 16 in quella attuale. Ogni domanda è stata provata poche volte, e le risposte di un modello possono variare.
 - L'injection indiretta è stata provata su sette casi, una volta ciascuno: è una verifica, non una garanzia.
-- Una richiesta troppo ampia in una sola domanda, come un rapporto completo sulla qualità dei dati, può superare il limite di passaggi.
+- Una richiesta troppo ampia in una sola domanda può superare il limite di passaggi: l'agente lo dichiara e propone di restringerla.
 - La memoria delle conversazioni sta in RAM e si perde al riavvio del backend.
 - Il dataset è sintetico e il generatore ha due incoerenze note, descritte sopra.

@@ -9,7 +9,8 @@
     "test": "node --import ./tests-setup.js --test",
     "ingest": "node src/rag/ingest.js",
     "valuta-rag": "node valutazione/valuta.js",
-    "valuta-injection": "node valutazione/injection.js"
+    "valuta-injection": "node valutazione/injection.js",
+    "regressione": "node valutazione/regressione.js"
   },
   "author": "",
   "license": "MIT",
