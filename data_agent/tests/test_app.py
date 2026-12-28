@@ -1,5 +1,7 @@
 """Test dell'API con l'agente simulato: nessuna chiamata a Claude e nessun container."""
 
+import re
+
 import anthropic
 import httpx
 import pytest
@@ -7,6 +9,7 @@ from fastapi.testclient import TestClient
 
 import agent
 import app as servizio
+from cleaning import impronta
 from sandbox import SandboxNonDisponibile
 
 PNG = b"\x89PNG\r\n\x1a\nprova"
@@ -42,6 +45,13 @@ def test_health_segue_la_sandbox(client, monkeypatch, pronta, codice):
     risposta = client.get("/health")
     assert risposta.status_code == codice
     assert risposta.json()["rows"] == 28_200
+
+
+def test_version_non_dipende_da_docker(client, monkeypatch):
+    monkeypatch.setattr(servizio.sandbox, "disponibile", lambda: pytest.fail("controllo lento e inutile"))
+    versione = client.get("/version").json()["dati"]
+    assert re.fullmatch("[0-9a-f]{16}", versione)
+    assert versione == impronta(servizio.DF, servizio.REPORT_PULIZIA)
 
 
 def test_analisi_riuscita_con_grafico(client, monkeypatch, tmp_path):

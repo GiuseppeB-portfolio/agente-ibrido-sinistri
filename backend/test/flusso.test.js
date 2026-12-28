@@ -31,7 +31,7 @@ async function backend(turni, handlers) {
     await turni[richieste.length - 1](res);
   });
   const client = new Anthropic({ apiKey: "x", baseURL, maxRetries: 0 });
-  const url = await ascolta(creaApp({ agente: (h, m, opzioni) => runAgent(h, m, { ...opzioni, client, handlers }) }));
+  const url = await ascolta(creaApp({ agente: (h, m, opzioni) => runAgent(h, m, { ...opzioni, client, handlers }), leggiVersione: async () => ({ documenti: "d", dati: "x" }) }));
   return { url, richieste };
 }
 

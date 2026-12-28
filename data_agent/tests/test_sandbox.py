@@ -1,7 +1,7 @@
 """Test della sandbox.
 
 I primi verificano il lato servizio con un finto worker e girano ovunque.
-Quelli in fondo usano il container vero: se Docker è spento o l'immagine manca vengono saltati.
+Quelli in fondo (marcatore "docker") usano il container vero: vedi conftest.py.
 """
 
 import sys
@@ -67,9 +67,7 @@ def test_file_che_non_e_un_png_viene_scartato():
 
 
 # --- Container vero -----------------------------------------------------------------------
-con_docker = pytest.mark.skipif(
-    not sandbox.disponibile(timeout=15), reason="Docker spento o immagine della sandbox non costruita"
-)
+con_docker = pytest.mark.docker
 
 
 @pytest.fixture(scope="module")

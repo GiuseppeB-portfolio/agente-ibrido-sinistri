@@ -1,5 +1,7 @@
 # Agente AI ibrido per l'Ufficio Sinistri - Penisola Assicurazioni
 
+[![Test](https://github.com/GiuseppeB-portfolio/agente-ibrido-sinistri/actions/workflows/test.yml/badge.svg)](https://github.com/GiuseppeB-portfolio/agente-ibrido-sinistri/actions/workflows/test.yml)
+
 Agente conversazionale che risponde da un'unica chat a due tipi di domande dell'Ufficio Sinistri:
 
 - **domande sui documenti** (condizioni di polizza, procedure di liquidazione, regole antifrode, FAQ): RAG su **ChromaDB**;
@@ -66,6 +68,7 @@ claims-hybrid-agent/
 │       ├── config.js         # lettura del file .env
 │       ├── sessions.js       # memoria conversazionale per sessione
 │       ├── cacheRisposte.js  # cache delle risposte alle domande ripetute
+│       ├── versioni.js       # versione di documenti e dati, per svuotare la cache quando cambiano
 │       ├── scadenze.js       # voci in memoria con scadenza (sessioni e cache)
 │       ├── agent/            # system prompt, ciclo ReAct (orchestrator.js) e citazioni
 │       ├── services/         # client Claude, embedding e reranker
@@ -73,11 +76,11 @@ claims-hybrid-agent/
 │       └── rag/              # chunking, BM25, ricerca ibrida, ChromaDB, indicizzazione
 │   └── valutazione/          # misura della ricerca, regressione e prova di injection con Claude vero
 ├── data_agent/               # microservizio Python
-│   ├── app.py                # API FastAPI: /analyze, /health
+│   ├── app.py                # API FastAPI: /analyze, /health, /version, /metrics
 │   ├── cleaning.py           # pulizia deterministica del dataset
 │   ├── agent.py              # ciclo dell'agente pandas
 │   ├── valuta_injection.py   # prova di injection dal CSV, con Claude vero
-│   ├── grafici.py            # eliminazione periodica dei PNG
+│   ├── grafici.py            # eliminazione periodica dei PNG e metriche
 │   ├── sandbox.py            # esecuzione isolata del codice generato
 │   ├── sandbox_image/        # immagine Docker della sandbox
 │   ├── tests/                # suite pytest
@@ -90,6 +93,7 @@ claims-hybrid-agent/
 │   └── validazione/          # versione pulita e registro anomalie (solo per la verifica, NON per l'agente)
 ├── scripts/
 │   └── generate_dataset.py   # generatore riproducibile del dataset
+├── .github/workflows/        # test automatici su GitHub Actions
 ├── .env.example              # modello delle variabili d'ambiente
 └── README.md
 ```
@@ -160,7 +164,7 @@ Servono **quattro terminali**, avviati in questo ordine. Nei terminali Python at
 ```bash
 cd backend && npm run ingest
 ```
-L'indicizzazione cancella e ricrea la collection, quindi si può rilanciare dopo ogni modifica ai documenti senza creare doppioni. Se il backend è acceso, riavvialo dopo l'indicizzazione, e anche se cambi il dataset: la cache potrebbe riproporre fino a 12 ore risposte basate sui contenuti precedenti.
+L'indicizzazione cancella e ricrea la collection, quindi si può rilanciare dopo ogni modifica ai documenti senza creare doppioni. Si può fare anche a backend acceso: la cache delle risposte si svuota da sola. Se invece cambi il dataset, **riavvia il data agent**, che legge il CSV solo all'avvio.
 
 Poi apri **http://localhost:5173**. In alto a destra la chat mostra lo stato dei tre servizi, aggiornato ogni 30 secondi e a ogni domanda.
 
@@ -293,7 +297,7 @@ Il progetto funziona con la versione di Docker Desktop senza abbonamento, nei ca
 
 ## Test automatici
 
-I test non chiamano Claude, quindi non costano nulla. Quelli sull'isolamento usano il container vero e vengono saltati se Docker è spento o l'immagine manca.
+I test non chiamano Claude, quindi non costano nulla. 18 test del data agent usano il container vero: 14 sull'isolamento e 4 sul percorso completo di `/analyze`, in cui è simulata solo l'API di Claude (codice eseguito nel container, numeri nella sintesi, PNG salvato in `charts`, container eliminato). Senza Docker, o senza l'immagine, vengono saltati; con `DOCKER_OBBLIGATORIO=1` falliscono.
 
 ```bash
 pip install -r data_agent/requirements-dev.txt
@@ -311,6 +315,8 @@ Per il frontend, con lo stesso test runner:
 ```bash
 cd frontend && npm test
 ```
+
+**GitHub Actions** (`.github/workflows/test.yml`) esegue le tre suite a ogni pull request e a ogni push su `main`, costruendo l'immagine della sandbox da zero. Lì Docker è obbligatorio, così un test sull'isolamento non può essere saltato in silenzio. Non serve nessuna chiave API.
 
 ## Robustezza e gestione degli errori
 
@@ -335,8 +341,12 @@ Niente cresce senza limite: ogni risorsa ha una scadenza, configurabile da `.env
 
 - **Sessioni:** l'identificativo è casuale e lo crea il server; un ID sconosciuto non viene accettato. Se la conversazione è scaduta la risposta è un 410 e l'utente viene invitato a riscrivere la domanda: rispondere senza il contesto che vede ancora a schermo sarebbe fuorviante.
 - **Cache delle risposte:** vale solo per la prima domanda di una conversazione, perché le successive dipendono dal contesto, e solo a testo identico (maiuscole e spazi a parte). È esclusa la ricerca per somiglianza: "franchigia eventi atmosferici Auto" e "franchigia eventi atmosferici Casa" sono quasi uguali ma sono due domande diverse. Si salvano solo risposte complete, ottenute con gli strumenti e senza errori. La chat segnala quando una risposta viene dalla cache; per ricalcolarla basta ripetere la domanda nella stessa conversazione.
+- **Invalidazione:** le risposte salvate valgono solo per i documenti e i dati con cui sono state calcolate. A ogni prima domanda il backend legge due versioni: l'ID della collection di ChromaDB, che `npm run ingest` ricrea, con il numero di brani; e l'impronta dei dati puliti e del report di pulizia, che il data agent espone in `GET /version`. Se una è cambiata, la cache si svuota (evento `cache_svuotata` nel log, con ciò che è cambiato). Una risposta calcolata a cavallo di un cambiamento non viene riusata.
+- **Se ChromaDB o il data agent non rispondono** entro un secondo, la versione non è nota: la domanda viene elaborata senza cache, invece di rischiare una risposta superata (evento `cache_non_usata`).
+- **Cosa non viene rilevato:** un documento modificato ma non ancora indicizzato, o un CSV modificato senza riavviare il data agent. In entrambi i casi anche una risposta nuova userebbe i contenuti precedenti.
 - **Perché in memoria e non su Redis:** con una sola istanza del backend un servizio in più non porterebbe vantaggi. Servirebbe con più istanze o per conservare la cache tra un riavvio e l'altro.
 - **Cache e grafici:** se il grafico di una risposta salvata non esiste più, la risposta viene ricalcolata, qualunque siano le durate configurate.
+- **Metriche dei grafici:** `GET http://localhost:8001/metrics` restituisce in JSON i grafici presenti e lo spazio occupato, quelli eliminati e lo spazio liberato, le eliminazioni fallite e l'ora dell'ultima pulizia. I totali partono dall'avvio del data agent (`totaliDal`) e si azzerano a ogni riavvio; un file bloccato conta come fallito a ogni tentativo. Le stesse cifre, giro per giro, sono nel log (`pulizia_grafici`).
 - **Limite:** la cache è comune a tutti gli utenti, corretto finché tutti vedono gli stessi dati. Con permessi diversi per utente, la chiave dovrebbe includerli.
 
 ## Log

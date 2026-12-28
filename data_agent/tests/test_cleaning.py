@@ -4,12 +4,13 @@ Prima parte: una regola alla volta, su dataframe minimi.
 Seconda parte: dataset completo, confrontato con la versione pulita di riferimento.
 """
 
+import copy
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
-from cleaning import COLONNE_DATA, carica_e_pulisci, leggi_csv, pulisci
+from cleaning import COLONNE_DATA, carica_e_pulisci, impronta, leggi_csv, pulisci
 
 DATI = Path(__file__).resolve().parents[2] / "data"
 
@@ -186,3 +187,16 @@ def test_risultato_ripetibile():
     primo, _ = carica_e_pulisci(DATI / "sinistri_penisola.csv")
     secondo, _ = carica_e_pulisci(DATI / "sinistri_penisola.csv")
     pd.testing.assert_frame_equal(primo, secondo)
+
+
+def test_impronta_cambia_con_i_dati_e_con_il_report(completo):
+    df, _, report = completo
+    prima = impronta(df, report)
+    assert impronta(df.copy(), report) == prima
+    modificato = df.copy()
+    modificato.loc[modificato.index[0], "importo_riservato"] += 0.01
+    assert impronta(modificato, report) != prima
+    # stessi dati puliti ma anomalie diverse nel file: cambia la risposta sulla qualità dei dati
+    altro = copy.deepcopy(report)
+    altro.registra("prova", "stato", 1, "prova")
+    assert impronta(df, altro) != prima

@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app as servizio
-from grafici import elimina_vecchi
+from grafici import MetricheGrafici, Pulizia, elimina_vecchi
 
 
 def crea(cartella, nome, ore_fa):
@@ -28,7 +28,7 @@ def test_elimina_solo_i_grafici_scaduti(tmp_path):
     crea(tmp_path, "chart_recente.png", 23)
     crea(tmp_path, ".gitkeep", 1000)
     crea(tmp_path, "altro.png", 1000)
-    assert elimina_vecchi(tmp_path, 24) == 1
+    assert elimina_vecchi(tmp_path, 24) == Pulizia(eliminati=1, byte_liberati=1)
     assert nomi(tmp_path) == {"chart_recente.png", ".gitkeep", "altro.png"}
 
 
@@ -43,12 +43,12 @@ def test_un_file_bloccato_non_ferma_la_pulizia(tmp_path, monkeypatch):
         elimina(file, *args, **kwargs)
 
     monkeypatch.setattr(Path, "unlink", finto)
-    assert elimina_vecchi(tmp_path, 24) == 1
+    assert elimina_vecchi(tmp_path, 24) == Pulizia(eliminati=1, byte_liberati=1, falliti=1)
     assert nomi(tmp_path) == {"chart_bloccato.png"}
 
 
 def test_cartella_assente(tmp_path):
-    assert elimina_vecchi(tmp_path / "manca", 24) == 0
+    assert elimina_vecchi(tmp_path / "manca", 24) == Pulizia()
 
 
 @pytest.mark.parametrize("creato_dopo_avvio", [False, True])
@@ -65,3 +65,33 @@ def test_pulizia_all_avvio_e_poi_periodica(tmp_path, monkeypatch, creato_dopo_av
         while nomi(tmp_path) and time.time() < scadenza:
             time.sleep(0.01)
     assert nomi(tmp_path) == set()
+
+
+def test_metriche_sommano_i_giri_e_leggono_la_cartella(tmp_path):
+    metriche = MetricheGrafici()
+    prima = metriche.leggi(tmp_path / "manca")
+    assert prima.pop("totaliDal").endswith("Z")
+    assert prima == {
+        "presenti": 0, "byteOccupati": 0, "eliminati": 0, "byteLiberati": 0,
+        "eliminazioniFallite": 0, "ultimaPulizia": None,
+    }  # fmt: skip
+    metriche.registra(Pulizia(2, 300, 1))
+    metriche.registra(Pulizia(1, 50, 0))
+    crea(tmp_path, "chart_a.png", 1)
+    crea(tmp_path, "altro.png", 1)
+    dopo = metriche.leggi(tmp_path)
+    assert (dopo["eliminati"], dopo["byteLiberati"], dopo["eliminazioniFallite"]) == (3, 350, 1)
+    assert (dopo["presenti"], dopo["byteOccupati"]) == (1, 1)
+
+
+def test_metrics_dopo_la_pulizia_all_avvio(tmp_path, monkeypatch):
+    monkeypatch.setattr(servizio, "CHARTS_DIR", tmp_path)
+    monkeypatch.setattr(servizio, "METRICHE", MetricheGrafici())
+    crea(tmp_path, "chart_vecchio.png", 48)
+    crea(tmp_path, "chart_recente.png", 1)
+    with TestClient(servizio.app) as client:
+        scadenza = time.time() + 5
+        while not (grafici := client.get("/metrics").json()["grafici"])["ultimaPulizia"]:
+            assert time.time() < scadenza
+            time.sleep(0.01)
+    assert (grafici["presenti"], grafici["eliminati"], grafici["byteLiberati"]) == (1, 1, 1)

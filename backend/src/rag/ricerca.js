@@ -9,7 +9,7 @@ import { log } from "../logger.js";
 import { embed } from "../services/embeddings.js";
 import { valutaPertinenza } from "../services/reranker.js";
 import { creaBm25 } from "./bm25.js";
-import { apriIndice } from "./vectorStore.js";
+import { apriIndice, versioneDi } from "./vectorStore.js";
 
 const RRF_K = 60;
 
@@ -34,7 +34,7 @@ export function creaRicerca({
 
   /** Indice BM25 in memoria. Si ricostruisce se la collection cambia, cioè dopo "npm run ingest". */
   async function indiceLessicale(collection) {
-    const versione = `${collection.id}:${await collection.count()}`;
+    const versione = await versioneDi(collection);
     if (lessicale?.versione !== versione) {
       const { ids, documents, metadatas } = await collection.get({ include: ["documents", "metadatas"] });
       const brani = new Map(ids.map((id, i) => [id, { id, testo: documents[i], documento: metadatas[i].source, sezione: metadatas[i].section }]));
