@@ -13,6 +13,7 @@ Endpoint:
 import asyncio
 import logging
 import os
+import sqlite3
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -55,7 +56,8 @@ log = logging.getLogger(__name__)
 DF, REPORT_PULIZIA = carica_e_pulisci(DATASET_PATH)
 DATI_SANDBOX = sandbox.prepara_dati(DF)
 VERSIONE_DATI = impronta(DF, REPORT_PULIZIA)
-METRICHE = MetricheGrafici()
+# Fuori da charts/, che il backend rende pubblica
+METRICHE = MetricheGrafici(ROOT_DIR / (os.getenv("METRICS_DB_PATH") or "data_agent/stato/metriche.db"))
 evento(
     log,
     logging.INFO,
@@ -88,7 +90,7 @@ async def pulizia_periodica():
     """Elimina i grafici scaduti all'avvio e poi ogni ora, finché il servizio è acceso."""
     while True:
         giro = await run_in_threadpool(elimina_vecchi, CHARTS_DIR, CHARTS_TTL_HOURS)
-        METRICHE.registra(giro)
+        await run_in_threadpool(METRICHE.registra, giro)
         evento(
             log,
             logging.INFO,
@@ -164,7 +166,11 @@ async def version():
 
 @app.get("/metrics")
 def metrics():
-    return {"grafici": METRICHE.leggi(CHARTS_DIR)}
+    try:
+        return {"grafici": METRICHE.leggi(CHARTS_DIR)}
+    except (sqlite3.Error, OSError) as exc:
+        evento(log, logging.ERROR, "metriche_non_leggibili", motivo=str(exc))
+        raise HTTPException(status_code=503, detail="Metriche non disponibili: vedi il log del servizio.") from exc
 
 
 @app.post("/analyze", response_model=AnalyzeResponse)

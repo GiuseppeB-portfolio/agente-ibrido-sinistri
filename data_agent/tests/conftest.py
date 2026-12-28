@@ -1,7 +1,11 @@
 import os
+import tempfile
+from pathlib import Path
 
 # Il servizio si rifiuta di partire senza chiave: nei test ne basta una finta, l'API non viene chiamata.
 os.environ["ANTHROPIC_API_KEY"] = "chiave-finta-per-i-test"
+# I test non devono toccare le metriche vere del servizio.
+os.environ["METRICS_DB_PATH"] = str(Path(tempfile.mkdtemp(prefix="metriche-")) / "metriche.db")
 
 from functools import cache  # noqa: E402
 

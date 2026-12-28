@@ -86,6 +86,7 @@ claims-hybrid-agent/
 │   ├── tests/                # suite pytest
 │   ├── prompts.py            # dizionario dei dati e istruzioni di metodo
 │   ├── charts/               # grafici generati (non versionati)
+│   ├── stato/                # metriche dei grafici in SQLite (creata all'avvio, non versionata)
 │   └── requirements.txt
 ├── data/
 │   ├── sinistri_penisola.csv # dataset "sporco" usato dall'agente
@@ -346,7 +347,8 @@ Niente cresce senza limite: ogni risorsa ha una scadenza, configurabile da `.env
 - **Cosa non viene rilevato:** un documento modificato ma non ancora indicizzato, o un CSV modificato senza riavviare il data agent. In entrambi i casi anche una risposta nuova userebbe i contenuti precedenti.
 - **Perché in memoria e non su Redis:** con una sola istanza del backend un servizio in più non porterebbe vantaggi. Servirebbe con più istanze o per conservare la cache tra un riavvio e l'altro.
 - **Cache e grafici:** se il grafico di una risposta salvata non esiste più, la risposta viene ricalcolata, qualunque siano le durate configurate.
-- **Metriche dei grafici:** `GET http://localhost:8001/metrics` restituisce in JSON i grafici presenti e lo spazio occupato, quelli eliminati e lo spazio liberato, le eliminazioni fallite e l'ora dell'ultima pulizia. I totali partono dall'avvio del data agent (`totaliDal`) e si azzerano a ogni riavvio; un file bloccato conta come fallito a ogni tentativo. Le stesse cifre, giro per giro, sono nel log (`pulizia_grafici`).
+- **Metriche dei grafici:** `GET http://localhost:8001/metrics` restituisce in JSON i grafici presenti e lo spazio occupato, quelli eliminati e lo spazio liberato, le eliminazioni fallite e l'ora dell'ultima pulizia. I totali sono salvati in un file SQLite (`METRICS_DB_PATH`) e **si conservano al riavvio**; `totaliDal` indica da quando si conta, e per ripartire da zero basta eliminare il file a servizio spento. Un file bloccato conta come fallito a ogni tentativo. Le stesse cifre, giro per giro, sono nel log (`pulizia_grafici`).
+- **Perché SQLite:** è incluso in Python, non richiede un servizio in più e aggiorna i totali in un'unica transazione, quindi un'interruzione a metà scrittura non lascia un file incoerente. Se la scrittura fallisce la pulizia prosegue e il giro viene aggiunto al successivo; si perde solo se il servizio si ferma prima. Con più istanze del data agent servirebbe un sistema condiviso, per esempio Prometheus.
 - **Limite:** la cache è comune a tutti gli utenti, corretto finché tutti vedono gli stessi dati. Con permessi diversi per utente, la chiave dovrebbe includerli.
 
 ## Log

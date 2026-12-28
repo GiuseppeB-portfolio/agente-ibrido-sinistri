@@ -68,7 +68,7 @@ def test_pulizia_all_avvio_e_poi_periodica(tmp_path, monkeypatch, creato_dopo_av
 
 
 def test_metriche_sommano_i_giri_e_leggono_la_cartella(tmp_path):
-    metriche = MetricheGrafici()
+    metriche = MetricheGrafici(tmp_path / "stato" / "metriche.db")
     prima = metriche.leggi(tmp_path / "manca")
     assert prima.pop("totaliDal").endswith("Z")
     assert prima == {
@@ -86,7 +86,7 @@ def test_metriche_sommano_i_giri_e_leggono_la_cartella(tmp_path):
 
 def test_metrics_dopo_la_pulizia_all_avvio(tmp_path, monkeypatch):
     monkeypatch.setattr(servizio, "CHARTS_DIR", tmp_path)
-    monkeypatch.setattr(servizio, "METRICHE", MetricheGrafici())
+    monkeypatch.setattr(servizio, "METRICHE", MetricheGrafici(tmp_path / "metriche.db"))
     crea(tmp_path, "chart_vecchio.png", 48)
     crea(tmp_path, "chart_recente.png", 1)
     with TestClient(servizio.app) as client:
@@ -95,3 +95,37 @@ def test_metrics_dopo_la_pulizia_all_avvio(tmp_path, monkeypatch):
             assert time.time() < scadenza
             time.sleep(0.01)
     assert (grafici["presenti"], grafici["eliminati"], grafici["byteLiberati"]) == (1, 1, 1)
+
+
+def test_i_totali_sopravvivono_al_riavvio(tmp_path):
+    file = tmp_path / "stato" / "metriche.db"
+    MetricheGrafici(file).registra(Pulizia(2, 300, 1))
+    prima = MetricheGrafici(file).leggi(tmp_path)
+    riavviato = MetricheGrafici(file)
+    assert riavviato.leggi(tmp_path) == prima  # anche totaliDal e ultimaPulizia
+    riavviato.registra(Pulizia(1, 50, 0))
+    dopo = MetricheGrafici(file).leggi(tmp_path)
+    assert (dopo["eliminati"], dopo["byteLiberati"], dopo["eliminazioniFallite"]) == (3, 350, 1)
+    assert dopo["totaliDal"] == prima["totaliDal"]
+
+
+def test_scrittura_fallita_si_recupera_al_giro_dopo(tmp_path):
+    ostacolo = tmp_path / "stato"
+    ostacolo.write_text("un file al posto della cartella")
+    metriche = MetricheGrafici(ostacolo / "metriche.db")
+    metriche.registra(Pulizia(2, 300, 0))  # non solleva eccezioni: la pulizia deve continuare
+    ostacolo.unlink()
+    metriche.registra(Pulizia(1, 50, 0))
+    metriche.registra(Pulizia(1, 50, 0))  # il recupero non viene contato due volte
+    assert metriche.leggi(tmp_path)["eliminati"] == 4
+    assert metriche.leggi(tmp_path)["byteLiberati"] == 400
+
+
+def test_file_delle_metriche_danneggiato(tmp_path, monkeypatch):
+    file = tmp_path / "metriche.db"
+    file.write_bytes(b"non e un database" * 100)
+    monkeypatch.setattr(servizio, "METRICHE", MetricheGrafici(file))
+    risposta = TestClient(servizio.app).get("/metrics")
+    assert risposta.status_code == 503
+    assert str(tmp_path) not in risposta.text
+    assert file.read_bytes().startswith(b"non e")  # non viene sovrascritto

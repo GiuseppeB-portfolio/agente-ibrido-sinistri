@@ -79,7 +79,7 @@ def claude(monkeypatch):
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(servizio, "CHARTS_DIR", tmp_path)
-    monkeypatch.setattr(servizio, "METRICHE", MetricheGrafici())
+    monkeypatch.setattr(servizio, "METRICHE", MetricheGrafici(tmp_path / "stato" / "metriche.db"))
     return TestClient(servizio.app)
 
 
@@ -117,7 +117,7 @@ def test_analisi_con_grafico(client, claude, tmp_path):
     # il PNG è arrivato nella cartella dei grafici, intero
     [nome] = corpo["charts"]
     png = (tmp_path / nome).read_bytes()
-    assert [f.name for f in tmp_path.iterdir()] == [nome]
+    assert [f.name for f in tmp_path.glob("*.png")] == [nome]
     assert png.startswith(sandbox.FIRMA_PNG) and png.endswith(b"IEND\xaeB`\x82")
     assert client.get("/metrics").json()["grafici"]["presenti"] == 1
 
@@ -135,4 +135,4 @@ def test_analisi_interrotta_non_lascia_grafici(client, claude, tmp_path, monkeyp
     monkeypatch.setenv("DATA_AGENT_MAX_ITERATIONS", "2")
     claude(esegui(CODICE_GRAFICO))  # non conclude mai: il grafico esiste solo dentro il container
     assert client.post("/analyze", json={"question": "Sinistri per macroarea", "chart": True}).status_code == 422
-    assert list(tmp_path.iterdir()) == []
+    assert list(tmp_path.glob("*.png")) == []

@@ -18,6 +18,7 @@ __pycache__/
 chroma_data/
 data_agent/charts/*
 !data_agent/charts/.gitkeep
+data_agent/stato/
 
 # Sistema operativo / editor
 .DS_Store
