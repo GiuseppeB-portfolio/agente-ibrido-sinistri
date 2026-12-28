@@ -7,6 +7,7 @@ import { conRichiesta } from "../src/logger.js";
 import { runAgent } from "../src/agent/orchestrator.js";
 import { rispostaSse } from "../tests-api-finta.js";
 
+const senzaVersione = { leggiVersione: async () => undefined }; // la cache qui non serve
 const aperti = [];
 after(() => aperti.forEach((s) => s.close()));
 
@@ -17,7 +18,7 @@ async function ascolta(gestore) {
   return `http://127.0.0.1:${server.address().port}`;
 }
 async function chat(agente, body = { message: "ciao" }) {
-  const url = await ascolta(creaApp({ agente }));
+  const url = await ascolta(creaApp({ agente, ...senzaVersione }));
   const res = await fetch(`${url}/api/chat`, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: typeof body === "string" ? body : JSON.stringify(body),
   });
@@ -51,7 +52,7 @@ test("errore interno: messaggio generico con il codice della richiesta", async (
 test("una richiesta rifiutata non resta nella cronologia", async () => {
   const cronologie = [];
   const esiti = ["completata", "rifiutata", "completata"];
-  const url = await ascolta(creaApp({ agente: async (h) => { cronologie.push(h.length); return risposta("r", esiti.shift()); } }));
+  const url = await ascolta(creaApp({ agente: async (h) => { cronologie.push(h.length); return risposta("r", esiti.shift()); }, ...senzaVersione }));
   let sessionId;
   for (const message of ["a", "b", "c"]) {
     const res = await fetch(`${url}/api/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, sessionId }) });

@@ -8,6 +8,7 @@ dal modo in cui è scritto o da un'altra colonna; altrimenti diventa mancante. N
 eliminata, tranne i duplicati esatti. Ogni intervento è contato nel report.
 """
 
+import hashlib
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -114,6 +115,12 @@ class ReportPulizia:
             if i["righe"] > 0
         ]
         return "\n".join([testa, *voci])
+
+
+def impronta(df: pd.DataFrame, report: ReportPulizia) -> str:
+    """Identifica ciò che l'agente vede: dati puliti e report. Cambia se cambiano il CSV o le regole di pulizia."""
+    contenuto = df.to_csv(index=False) + report.come_testo()
+    return hashlib.sha256(contenuto.encode("utf-8")).hexdigest()[:16]
 
 
 def leggi_csv(path: str | Path) -> pd.DataFrame:

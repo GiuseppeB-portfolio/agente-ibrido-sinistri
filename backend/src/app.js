@@ -13,6 +13,7 @@ import { runAgent } from "./agent/orchestrator.js";
 import { leggiRisposta, salvaRisposta } from "./cacheRisposte.js";
 import { appendTurn, creaSessione, getHistory, resetSession } from "./sessions.js";
 import { heartbeat } from "./rag/vectorStore.js";
+import { versioneContenuti } from "./versioni.js";
 
 const RichiestaChat = z.object({
   message: z.string().trim().min(1).max(4000),
@@ -24,7 +25,7 @@ const SESSIONE_ASSENTE =
   "La conversazione non è più disponibile: è scaduta per inattività o il server è stato riavviato. " +
   "Scrivi di nuovo la domanda in modo completo: inizierà una nuova conversazione.";
 
-export function creaApp({ agente = runAgent } = {}) {
+export function creaApp({ agente = runAgent, leggiVersione = versioneContenuti } = {}) {
   const app = express();
   app.use(cors({ origin: config.frontendOrigin, exposedHeaders: ["X-Request-ID"] }));
 
@@ -67,9 +68,10 @@ export function creaApp({ agente = runAgent } = {}) {
     res.on("close", () => { if (!res.writableFinished) interruzione.abort(); });
 
     const primaDomanda = cronologia.length === 0;
-    const salvata = primaDomanda ? leggiRisposta(message) : undefined;
+    const versione = primaDomanda ? await leggiVersione() : undefined;
+    const salvata = leggiRisposta(message, versione);
     const completa = salvata ?? (await agente(cronologia, message, { emetti: flusso?.invia, segnale: interruzione.signal }));
-    if (primaDomanda && !salvata) salvaRisposta(message, completa);
+    if (!salvata) salvaRisposta(message, completa, versione);
 
     const { esito, ...risultato } = completa;
     const sessione = sessionId ?? creaSessione();

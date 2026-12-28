@@ -1,6 +1,7 @@
 // Sessioni, scadenze e cache delle risposte.
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { after, beforeEach, mock, test } from "node:test";
@@ -8,6 +9,7 @@ import { creaApp } from "../src/app.js";
 import { config } from "../src/config.js";
 import { leggiRisposta, pulisciRisposte, salvaRisposta } from "../src/cacheRisposte.js";
 import { MappaConScadenza } from "../src/scadenze.js";
+import { versioneContenuti } from "../src/versioni.js";
 import { appendTurn, creaSessione, getHistory, pulisciSessioni, resetSession } from "../src/sessions.js";
 
 const MINUTO = 60_000;
@@ -16,12 +18,19 @@ mock.timers.enable({ apis: ["Date"], now: Date.now() });
 
 const chiamate = [];
 let prossima;
-const server = creaApp({ agente: async (h, m) => { chiamate.push({ cronologia: h.length, m, testi: h.map((t) => t.content) }); return prossima; } }).listen(0, "127.0.0.1");
+let versione = { documenti: "d1", dati: "x1" };
+let durante = () => {}; // cosa succede mentre l'agente sta rispondendo
+const agente = async (h, m) => {
+  chiamate.push({ cronologia: h.length, m, testi: h.map((t) => t.content) });
+  await durante();
+  return prossima;
+};
+const server = creaApp({ agente, leggiVersione: async () => versione }).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 after(() => { server.close(); fs.rmSync(config.chartsDir, { recursive: true }); });
 
 const risposta = (extra = {}) => ({ esito: "completata", reply: "r[^1]", citazioni: [{ testo: "t" }], charts: [], steps: [{ tool: "analizza_dati", ok: true }], ...extra });
-beforeEach(() => { chiamate.length = 0; prossima = risposta(); });
+beforeEach(() => { chiamate.length = 0; prossima = risposta(); durante = () => {}; versione = { documenti: "d1", dati: "x1" }; });
 
 async function chiedi(message, sessionId) {
   const res = await fetch(`http://127.0.0.1:${server.address().port}/api/chat`, {
@@ -129,9 +138,12 @@ test("non si salvano risposte incomplete, con errori o senza strumenti", () => {
     { esito: "troncata" }, { esito: "rifiutata" }, { esito: "limite" }, { steps: [] },
     { steps: [{ tool: "analizza_dati", ok: false }, { tool: "analizza_dati", ok: true }] },
   ];
+  leggiRisposta("caso", versione); // come in app.js: prima si legge, poi si salva
+  salvaRisposta("controllo", risposta(), versione);
+  assert.ok(leggiRisposta("controllo", versione));
   for (const caso of casi) {
-    salvaRisposta("caso", risposta(caso));
-    assert.equal(leggiRisposta("caso"), undefined, JSON.stringify(caso));
+    salvaRisposta("caso", risposta(caso), versione);
+    assert.equal(leggiRisposta("caso", versione), undefined, JSON.stringify(caso));
   }
 });
 
@@ -145,4 +157,82 @@ test("se il grafico è stato eliminato la risposta si ricalcola", async () => {
   fs.rmSync(file);
   assert.equal((await chiedi("domanda con grafico")).dallaCache, undefined);
   assert.equal(chiamate.length, 2);
+});
+
+for (const [cosa, nuova] of [["documenti", { documenti: "d2" }], ["dati", { dati: "x2" }]]) {
+  test(`se cambiano i ${cosa} la cache si svuota e non torna indietro`, async () => {
+    await chiedi(`prima ${cosa}`);
+    await chiedi(`seconda ${cosa}`);
+    versione = { ...versione, ...nuova };
+    assert.equal((await chiedi(`prima ${cosa}`)).dallaCache, undefined);
+    assert.ok((await chiedi(`prima ${cosa}`)).dallaCache); // ricalcolata e salvata con la versione nuova
+    // anche tornando alla versione di partenza, le vecchie risposte non ci sono più
+    versione = { documenti: "d1", dati: "x1" };
+    assert.equal((await chiedi(`seconda ${cosa}`)).dallaCache, undefined);
+  });
+}
+
+test("se i contenuti cambiano mentre l'agente risponde, la risposta non si salva", async () => {
+  // Il cambio viene notato da un'altra domanda, prima che la prima finisca
+  durante = async () => {
+    durante = () => {};
+    versione = { documenti: "d2", dati: "x1" };
+    await chiedi("altra domanda nel frattempo");
+  };
+  await chiedi("domanda a cavallo");
+  assert.equal((await chiedi("domanda a cavallo")).dallaCache, undefined);
+  // Il cambio non viene notato da nessuno: la risposta resta legata alla versione vecchia
+  versione = { documenti: "d1", dati: "x1" };
+  durante = () => { durante = () => {}; versione = { documenti: "d3", dati: "x1" }; };
+  await chiedi("domanda a cavallo, bis");
+  assert.equal((await chiedi("domanda a cavallo, bis")).dallaCache, undefined);
+});
+
+test("versione non nota: si risponde senza cache, che torna utile appena la versione è di nuovo nota", async () => {
+  await chiedi("domanda con servizio spento");
+  const nota = versione;
+  versione = undefined;
+  const senza = await chiedi("domanda con servizio spento");
+  assert.equal(senza.stato, 200);
+  assert.equal(senza.dallaCache, undefined);
+  versione = nota;
+  assert.ok((await chiedi("domanda con servizio spento")).dallaCache);
+});
+
+test("versione dei contenuti: nota solo se rispondono in tempo entrambi i servizi", async () => {
+  const indice = async () => "id:50";
+  const dataset = async () => "abc";
+  const guasto = async () => { throw new Error("spento"); };
+  const fermo = () => new Promise(() => {});
+  assert.deepEqual(await versioneContenuti({ indice, dataset }), { documenti: "id:50", dati: "abc" });
+  assert.equal(await versioneContenuti({ indice: guasto, dataset }), undefined);
+  assert.equal(await versioneContenuti({ indice, dataset: guasto }), undefined);
+  assert.equal(await versioneContenuti({ indice, dataset: fermo, attesaMs: 20 }), undefined);
+});
+
+test("la versione dei dati si legge da GET /version del data agent", async () => {
+  let risponde = (res) => res.end(JSON.stringify({ dati: "impronta" }));
+  const percorsi = [];
+  const finto = http.createServer((req, res) => { percorsi.push(req.url); risponde(res); }).listen(0, "127.0.0.1");
+  await new Promise((r) => finto.once("listening", r));
+  const precedente = config.dataAgentUrl;
+  config.dataAgentUrl = `http://127.0.0.1:${finto.address().port}`;
+  try {
+    const indice = async () => "id:50";
+    assert.deepEqual(await versioneContenuti({ indice }), { documenti: "id:50", dati: "impronta" });
+    assert.deepEqual(percorsi, ["/version"]);
+    risponde = (res) => { res.statusCode = 404; res.end("{}"); }; // data agent di una versione precedente
+    assert.equal(await versioneContenuti({ indice }), undefined);
+  } finally {
+    config.dataAgentUrl = precedente;
+    finto.close();
+  }
+});
+
+test("cache disattivata: la versione non viene nemmeno chiesta", async () => {
+  const precedente = config.responseCacheTtlMs;
+  config.responseCacheTtlMs = 0;
+  const mai = async () => assert.fail("chiamata inutile");
+  try { assert.equal(await versioneContenuti({ indice: mai, dataset: mai }), undefined); }
+  finally { config.responseCacheTtlMs = precedente; }
 });

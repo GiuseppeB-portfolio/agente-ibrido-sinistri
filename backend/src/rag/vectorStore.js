@@ -46,6 +46,14 @@ export async function apriIndice() {
   return collection;
 }
 
+/** Cambia a ogni "npm run ingest", che ricrea la collection. Il conteggio distingue un'indicizzazione ancora in corso. */
+export const versioneDi = async (collection) => `${collection.id}:${await collection.count()}`;
+
+/** Versione dei documenti indicizzati. Se la collection non esiste solleva un errore, senza crearla. */
+export async function versioneIndice() {
+  return versioneDi(await client.getCollection({ name: config.chromaCollection, embeddingFunction: null }));
+}
+
 export async function heartbeat() {
   return client.heartbeat();
 }

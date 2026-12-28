@@ -6,6 +6,8 @@ Avvio (dalla cartella data_agent, con l'ambiente virtuale attivo e Docker in ese
 Endpoint:
     POST /analyze  {"question": "...", "chart": true}  ->  {"summary": "...", "charts": ["chart_xxx.png"], "code": [...]}
     GET  /health
+    GET  /version  impronta dei dati caricati: il backend la usa per svuotare la cache quando cambiano
+    GET  /metrics  grafici presenti ed eliminati
 """
 
 import asyncio
@@ -26,8 +28,8 @@ from pydantic import BaseModel, Field
 import sandbox
 from agent import COMPLETATA, LIMITE_PASSAGGI, RIFIUTATA, TEMPO_SCADUTO, TRONCATA
 from agent import build_prompt, run_analysis
-from cleaning import carica_e_pulisci
-from grafici import elimina_vecchi
+from cleaning import carica_e_pulisci, impronta
+from grafici import MetricheGrafici, elimina_vecchi
 from logs import configura_log, evento, imposta_richiesta
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -52,6 +54,8 @@ log = logging.getLogger(__name__)
 # Il CSV viene letto e pulito UNA volta, all'avvio: l'agente lavora sul dataframe già pulito.
 DF, REPORT_PULIZIA = carica_e_pulisci(DATASET_PATH)
 DATI_SANDBOX = sandbox.prepara_dati(DF)
+VERSIONE_DATI = impronta(DF, REPORT_PULIZIA)
+METRICHE = MetricheGrafici()
 evento(
     log,
     logging.INFO,
@@ -59,6 +63,7 @@ evento(
     file=DATASET_PATH.name,
     righeIniziali=REPORT_PULIZIA.righe_iniziali,
     righe=len(DF),
+    versione=VERSIONE_DATI,
     interventi={i["regola"] + ":" + i["colonna"]: i["righe"] for i in REPORT_PULIZIA.interventi if i["righe"]},
 )
 
@@ -82,8 +87,17 @@ ESITI_INCOMPLETI = {
 async def pulizia_periodica():
     """Elimina i grafici scaduti all'avvio e poi ogni ora, finché il servizio è acceso."""
     while True:
-        eliminati = await run_in_threadpool(elimina_vecchi, CHARTS_DIR, CHARTS_TTL_HOURS)
-        evento(log, logging.INFO, "pulizia_grafici", eliminati=eliminati, oltreOre=CHARTS_TTL_HOURS)
+        giro = await run_in_threadpool(elimina_vecchi, CHARTS_DIR, CHARTS_TTL_HOURS)
+        METRICHE.registra(giro)
+        evento(
+            log,
+            logging.INFO,
+            "pulizia_grafici",
+            eliminati=giro.eliminati,
+            byteLiberati=giro.byte_liberati,
+            falliti=giro.falliti,
+            oltreOre=CHARTS_TTL_HOURS,
+        )
         await asyncio.sleep(PULIZIA_OGNI_S)
 
 
@@ -108,7 +122,7 @@ async def traccia_richiesta(request: Request, call_next):
     response.headers["X-Request-ID"] = request_id
     evento(
         log,
-        logging.DEBUG if request.url.path == "/health" else logging.INFO,
+        logging.DEBUG if request.url.path in ("/health", "/version", "/metrics") else logging.INFO,
         "richiesta",
         metodo=request.method,
         percorso=request.url.path,
@@ -140,6 +154,17 @@ def health():
             "rows": len(DF),
         },
     )
+
+
+@app.get("/version")
+async def version():
+    """Senza controlli su Docker, a differenza di /health: il backend la chiede a ogni prima domanda."""
+    return {"dati": VERSIONE_DATI}
+
+
+@app.get("/metrics")
+def metrics():
+    return {"grafici": METRICHE.leggi(CHARTS_DIR)}
 
 
 @app.post("/analyze", response_model=AnalyzeResponse)

@@ -26,6 +26,13 @@ export class MappaConScadenza {
     this.#voci.delete(chiave);
   }
 
+  /** Elimina tutte le voci e dice quante erano, comprese le scadute non ancora rimosse. */
+  svuota() {
+    const rimosse = this.#voci.size;
+    this.#voci.clear();
+    return rimosse;
+  }
+
   /** Libera la memoria occupata dalle voci scadute e dice quante erano. */
   pulisci() {
     let rimosse = 0;

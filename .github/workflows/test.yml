@@ -1,0 +1,54 @@
+# Test automatici a ogni push su main e a ogni pull request. Nessuna chiave API: Claude è sempre simulato.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  data-agent:
+    name: Data agent (pytest con Docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: data_agent/requirements*.txt
+      - run: pip install -r data_agent/requirements-dev.txt
+      - run: docker build -t penisola-sandbox:1 data_agent/sandbox_image
+      - run: python -m pytest
+        working-directory: data_agent
+        env:
+          # Senza Docker i test sul container falliscono, invece di essere saltati
+          DOCKER_OBBLIGATORIO: "1"
+
+  node:
+    name: ${{ matrix.parte }} (Node.js)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [backend, frontend]
+    defaults:
+      run:
+        working-directory: ${{ matrix.parte }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.parte }}/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        if: matrix.parte == 'frontend'
