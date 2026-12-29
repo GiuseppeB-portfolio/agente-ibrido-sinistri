@@ -296,6 +296,26 @@ Un container non è una macchina virtuale: condivide il kernel con il sistema ch
 
 Il progetto funziona con la versione di Docker Desktop senza abbonamento, nei casi in cui la licenza di Docker ne consente l'uso gratuito.
 
+## Privacy e dati reali
+
+Il dataset è sintetico e la compagnia è fittizia: nessun assicurato reale è coinvolto. L'unico dato personale che può entrare nel sistema è quello scritto da un utente nella chat, che viene inviato a Claude.
+
+**Già presente:**
+
+- nessun nome, codice fiscale, targa o indirizzo nel dataset;
+- embedding e reranking in locale, con la configurazione predefinita;
+- testo delle domande escluso dai log a livello `info`;
+- scadenza di sessioni, cache e grafici;
+- backend raggiungibile solo dal computer su cui gira (`127.0.0.1`).
+
+**Il prototipo non è pronto per dati reali.** Prima servirebbero:
+
+- **Accessi:** login e ruoli, oggi assenti. Chi usa il computer può interrogare tutto il dataset.
+- **Minimizzazione:** ogni analisi invia a Claude tre righe di esempio complete e l'output del codice. Il limite ai soli aggregati è un'istruzione nel prompt, non un controllo tecnico.
+- **Pseudonimizzazione:** numero di polizza, ID del sinistro e codice del liquidatore andrebbero sostituiti prima del caricamento. Non basta a rendere anonimi i dati: nel dataset di riferimento il 79% dei sinistri è unico per provincia, data di accadimento e garanzia.
+- **Dati delicati:** lesioni, motivi di rifiuto e flag antifrode richiedono tutele specifiche.
+- **Adempimenti:** base giuridica, informativa, accordo con il fornitore del modello, verifica dei trasferimenti extra UE e valutazione d'impatto (DPIA).
+
 ## Test automatici
 
 I test non chiamano Claude, quindi non costano nulla. 18 test del data agent usano il container vero: 14 sull'isolamento e 4 sul percorso completo di `/analyze`, in cui è simulata solo l'API di Claude (codice eseguito nel container, numeri nella sintesi, PNG salvato in `charts`, container eliminato). Senza Docker, o senza l'immagine, vengono saltati; con `DOCKER_OBBLIGATORIO=1` falliscono.
