@@ -11,7 +11,8 @@ setInterval(() => {
   log.info("pulizia_memoria", { sessioni: pulisciSessioni(), risposte: pulisciRisposte() });
 }, OGNI_ORA_MS).unref();
 
-creaApp().listen(config.port, (err) => {
+// Solo da questo computer: non c'è un controllo degli accessi, quindi la rete locale resta esclusa
+creaApp().listen(config.port, "127.0.0.1", (err) => {
   if (err) {
     log.error("avvio_fallito", { errore: err });
     process.exit(1);
