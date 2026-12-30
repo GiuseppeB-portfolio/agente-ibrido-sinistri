@@ -10,6 +10,8 @@ Agente conversazionale che risponde da un'unica chat a due tipi di domande dell'
 Un orchestratore in **Node.js** usa il *tool use* di **Claude** (Anthropic), cioè il function calling secondo il paradigma ReAct, per decidere autonomamente quale strumento usare, o se usarli entrambi.
 
 > **Nota:** Penisola Assicurazioni è una compagnia **fittizia**. Il dataset è **sintetico**, generato con uno script riproducibile e calibrato su ordini di grandezza realistici del mercato RC auto italiano (bollettini statistici IVASS).
+>
+> **Sviluppo:** codice, test e documentazione sono stati scritti con il supporto di Claude come assistente. Requisiti, scelte di progetto e prove sul sistema reale sono dell'autore.
 
 ---
 
